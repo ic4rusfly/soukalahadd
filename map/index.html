@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souk El Had Agadir — 3D Interactive Map</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  :root { --ink:#1d3557; --acc:#e63946; --sand:#fdf6ec; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--sand); color:var(--ink); overflow:hidden; height:100vh; }
+  header { background:var(--ink); color:#fff; padding:10px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; position:relative; z-index:10; }
+  header h1 { font-size:1.1rem; }
+  nav a { color:#fff; text-decoration:none; margin-left:12px; font-size:.82rem; opacity:.9; }
+  nav a:hover, nav a.active { opacity:1; text-decoration:underline; }
+  #canvas-wrap { width:100%; height:calc(100vh - 52px); position:relative; background:#b8d4e8; }
+  canvas { display:block; }
+
+  /* Legend panel */
+  #legend {
+    position:absolute; top:12px; right:12px; background:rgba(255,255,255,.94);
+    border-radius:10px; padding:14px 16px; font-size:.82rem; box-shadow:0 2px 10px rgba(0,0,0,.18);
+    z-index:5; min-width:180px; backdrop-filter:blur(4px);
+  }
+  #legend h3 { font-size:.95rem; margin-bottom:8px; border-bottom:2px solid var(--acc); padding-bottom:4px; }
+  .leg-row { display:flex; align-items:center; gap:8px; margin:5px 0; }
+  .leg-swatch { width:18px; height:14px; border-radius:3px; flex-shrink:0; }
+
+  /* Itinerary panel */
+  #itin-panel {
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+    background:rgba(255,255,255,.95); border-radius:14px; padding:14px 22px;
+    box-shadow:0 4px 20px rgba(0,0,0,.2); z-index:5; display:flex; gap:14px; align-items:center;
+    font-size:.85rem; backdrop-filter:blur(4px); flex-wrap:wrap; justify-content:center;
+  }
+  #itin-panel button { padding:7px 18px; border:none; border-radius:20px; cursor:pointer; font-weight:600; font-size:.82rem; }
+  .btn-start { background:#2a9d8f; color:#fff; }
+  .btn-end { background:var(--acc); color:#fff; }
+  .btn-clear { background:#888; color:#fff; }
+  .btn-go { background:var(--ink); color:#fff; }
+  .btn-clear:hover, .btn-go:hover, .btn-start:hover, .btn-end:hover { opacity:.85; }
+  #itin-status { font-size:.8rem; color:#555; min-width:180px; text-align:center; }
+  #itin-status.active { color:var(--ink); font-weight:600; }
+  #mode-indicator {
+    position:absolute; top:12px; left:12px; padding:8px 16px; border-radius:20px;
+    font-size:.82rem; font-weight:600; z-index:5; display:none;
+  }
+  #mode-indicator.start-mode { display:block; background:#2a9d8f; color:#fff; }
+  #mode-indicator.end-mode { display:block; background:var(--acc); color:#fff; }
+
+  /* Gate labels rendered via Three.js sprites — no extra CSS needed */
+</style>
+</head>
+<body>
+<header>
+  <h1>Souk El Had d'Agadir — 3D Model</h1>
+  <nav>
+    <a href="../index.html">Home</a><a href="../souk/">The Souk</a><a class="active" href="#">3D Map</a>
+    <a href="../history/">History</a><a href="../agriculture/">Agriculture</a>
+    <a href="../nearby/">Nearby</a><a href="../culture/">Culture</a>
+  </nav>
+</header>
+
+<div id="canvas-wrap">
+  <div id="legend">
+    <h3>Legend</h3>
+    <div class="leg-row"><div class="leg-swatch" style="background:#9c4f9c"></div> Market shed blocks (131)</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#c98a4b"></div> Buildings / shops (37)</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#5fb3b3"></div> Annex structures (44)</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#ffe066"></div> Plazas / parking (5)</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#e63946"></div> Gate markers (13)</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#2a9d8f"></div> Start point</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#e63946"></div> End point</div>
+    <div class="leg-row"><div class="leg-swatch" style="background:#ffd700"></div> Navigation path</div>
+    <p style="margin-top:10px;font-size:.75rem;color:#777;">Drag to rotate · Scroll to zoom · Right-drag to pan<br>Click ground to place navigation points</p>
+  </div>
+
+  <div id="mode-indicator">Click on the ground to place point...</div>
+
+  <div id="itin-panel">
+    <button class="btn-start" id="btnSetStart">📍 Set Start</button>
+    <button class="btn-end" id="btnSetEnd">🏁 Set End</button>
+    <button class="btn-go" id="btnFindPath">Find Path</button>
+    <button class="btn-clear" id="btnClear">✕ Clear</button>
+    <span id="itin-status">Set start &amp; end, then find a path through the souk</span>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ── Data ── */
+const local = await (await fetch('data/souk_local.json')).then(r=>r.json());
+const W = 510, H = 530; // scene bounds (meters), slightly larger than data
+const COLORS = {
+  market:   { color:0x9c4f9c, h:4.5, label:'Market shed' },
+  building: { color:0xc98a4b, h:7,   label:'Building' },
+  teal:     { color:0x5fb3b3, h:3.5, label:'Annex' },
+  plaza:    { color:0xffe066, h:0.2, label:'Plaza' }
+};
+
+/* ── Scene setup ── */
+const container = document.getElementById('canvas-wrap');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd4eaf7);
+scene.fog = new THREE.FogExp2(0xd4eaf7, 0.0008);
+
+const camera = new THREE.PerspectiveCamera(50, container.clientWidth/container.clientHeight, 1, 5000);
+camera.position.set(W*0.6, W*0.9, W*0.8);
+
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.maxPolarAngle = Math.PI/2 - 0.02;
+controls.minDistance = 30; controls.maxDistance = 1800;
+controls.target.set(W/2, 0, H/2);
+
+/* ── Lights ── */
+scene.add(new THREE.HemisphereLight(0xffffff, 0xaaaa66, 0.7));
+const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+sun.position.set(W*0.8, W*1.2, W*0.5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+const sc = sun.shadow.camera;
+sc.left=-W; sc.right=W; sc.top=W; sc.bottom=-W; sc.far=W*3;
+scene.add(sun);
+
+/* ── Ground ── */
+const groundMat = new THREE.MeshStandardMaterial({ color:0xe8dcc8, roughness:0.95 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(W*1.2, H*1.2), groundMat);
+ground.rotation.x = -Math.PI/2;
+ground.position.set(W/2, -0.05, H/2);
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ── Grid lines (subtle alley guides) ── */
+const gridH = new THREE.GridHelper(Math.max(W,H)*1.1, 60, 0xccccbb, 0xddddcc);
+gridH.position.set(W/2, 0.01, H/2);
+gridH.material.opacity = 0.25; gridH.material.transparent = true;
+scene.add(gridH);
+
+/* ── Build polygons ── */
+function addPoly(pts, height, color){
+  const shape = new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(x, H-y)));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth:height, bevelEnabled:false });
+  geo.rotateX(-Math.PI/2);
+  geo.scale(1,-1,1);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness:0.75, metalness:0.05 }));
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  scene.add(mesh);
+}
+for(const p of local){
+  const cfg = COLORS[p.c];
+  if(!cfg) continue;
+  addPoly(p.o, cfg.h, cfg.color);
+}
+
+/* ── 13 Gate markers ── */
+const GATE_NAMES = [
+  'Bab Tombouctou','Bab Taroudant','Bab Sijilmassa','Bab Tamdoult','Bab Igli',
+  'Gate 6','Bab Oued Noun','Bab Tanger','Bab Imouzzar','Bab Oujda',
+  'Bab Tiznit','Gate 12','Bab Demnat'
+];
+const GATE_POS = [
+  [40,0],[100,0],[170,0],[240,0],[310,0],
+  [380,0],[450,0],[W,40],[W,120],[W,200],
+  [W,290],[W,370],[W,450]
+];
+const gateMat = new THREE.MeshStandardMaterial({ color:0xe63946, emissive:0x880000 });
+const gateMeshes = [];
+GATE_POS.forEach(([gx,gz],i) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(3,3,8,12), gateMat);
+  m.position.set(gx, 4, gz);
+  m.castShadow = true;
+  scene.add(m);
+  gateMeshes.push(m);
+  const sp = makeLabel(GATE_NAMES[i], '#e63946', '#fff');
+  sp.position.set(gx, 12, gz);
+  scene.add(sp);
+});
+
+/* ── Compass ── */
+{const sp = makeLabel('N ↑', '#1d3557', '#fff'); sp.position.set(-20,15,0); scene.add(sp);}
+
+function makeLabel(text, bg, fg){
+  const c = document.createElement('canvas'); c.width=512; c.height=96;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bg||'rgba(29,53,87,.85)';
+  roundRect(ctx,4,4,504,88,16); ctx.fill();
+  ctx.fillStyle = fg||'#fff'; ctx.font='bold 44px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(text, 256, 50);
+  const tex = new THREE.CanvasTexture(c);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:tex, depthTest:false }));
+  sp.scale.set(50,10,1); return sp;
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r); ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath(); }
+
+/* ══════════════════════════════════════════
+   A* PATHFINDING
+   ══════════════════════════════════════════ */
+const CELL = 3; // meters per grid cell
+const COLS = Math.ceil(W/CELL), ROWS = Math.ceil(H/CELL);
+const grid = new Uint8Array(COLS*ROWS); // 0=free, 1=blocked
+
+// Rasterize polygons into grid
+function rasterizePoly(ring){
+  const pts = ring.map(([x,y])=>[x/CELL, (H-y)/CELL]);
+  let minR=ROWS, maxR=0, minC=COLS, maxC=0;
+  for(const [c,r] of pts){ minR=Math.min(minR,Math.floor(r)); maxR=Math.max(maxR,Math.ceil(r)); minC=Math.min(minC,Math.floor(c)); maxC=Math.max(maxC,Math.ceil(c)); }
+  for(let r=minR;r<=maxR;r++) for(let c=minC;c<=maxC;c++){
+    if(pointInPoly(c+0.5, r+0.5, pts)) grid[r*COLS+c]=1;
+  }
+}
+function pointInPoly(x,y,poly){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) inside=!inside;
+  }
+  return inside;
+}
+for(const p of local){
+  if(p.c==='plaza') continue; // plazas are walkable
+  rasterizePoly(p.o);
+}
+
+function worldToGrid(wx,wz){ return [Math.floor(wx/CELL), Math.floor((H-wz)/CELL)]; }
+function gridToWorld(c,r){ return [c*CELL+CELL/2, H-(r*CELL+CELL/2)]; }
+function inGrid(c,r){ return c>=0&&c<COLS&&r>=0&&r<ROWS; }
+function walkable(c,r){ return inGrid(c,r)&&grid[r*COLS+c]===0; }
+
+// A* search
+function astar(sc,sr,ec,er){
+  if(!walkable(sc,sr)||!walkable(ec,er)) return null;
+  if(sc===ec&&sr===er) return [[sc,sr]];
+  const key=(c,r)=>r*COLS+c;
+  const open = new Map(); // key -> {c,r,g,f,parent}
+  const closed = new Set();
+  const h=(c,r)=>Math.abs(c-ec)+Math.abs(r-er);
+  const start = {c:sc,r:sr,g:0,f:h(sc,sr),parent:null};
+  open.set(key(sc,sr), start);
+  while(open.size>0){
+    // find lowest f
+    let best=null, bestKey=0;
+    for(const [k,n] of open) if(!best||n.f<best.f){ best=n; bestKey=k; }
+    open.delete(bestKey);
+    if(best.c===ec&&best.r===er){
+      const path=[]; let cur=best;
+      while(cur){ path.push([cur.c,cur.r]); cur=cur.parent; }
+      return path.reverse();
+    }
+    closed.add(key(best.c,best.r));
+    // 8-directional neighbours
+    const dirs = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+    for(const [dc,dr] of dirs){
+      const nc=best.c+dc, nr=best.r+dr;
+      if(!inGrid(nc,nr)||closed.has(key(nc,nr))) continue;
+      // diagonal: check both adjacent cells are free
+      if(dc!==0&&dr!==0){ if(!walkable(best.c+dc,best.r)||!walkable(best.c,best.r+dr)) continue; }
+      if(!walkable(nc,nr)) continue;
+      const cost = (dc!==0&&dr!==0)?1.414:1;
+      const g = best.g+cost;
+      const existing = open.get(key(nc,nr));
+      if(existing&&g>=existing.g) continue;
+      open.set(key(nc,nr), {c:nc,r:nr,g,f:g+h(nc,nr),parent:best});
+    }
+  }
+  return null; // no path
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION UI
+   ══════════════════════════════════════════ */
+let mode = null; // 'start' | 'end' | null
+let startMarker = null, endMarker = null;
+let pathLine = null;
+const statusEl = document.getElementById('itin-status');
+const modeEl = document.getElementById('mode-indicator');
+
+function setMode(m){
+  mode = m;
+  modeEl.className = m ? (m==='start'?'start-mode':'end-mode') : '';
+  modeEl.style.display = m ? 'block' : 'none';
+  modeEl.textContent = m==='start' ? '📍 Click on the ground to set START point' : '🏁 Click on the ground to set END point';
+}
+
+document.getElementById('btnSetStart').onclick = ()=> setMode('start');
+document.getElementById('btnSetEnd').onclick = ()=> setMode('end');
+document.getElementById('btnClear').onclick = ()=>{
+  if(startMarker){ scene.remove(startMarker); startMarker=null; }
+  if(endMarker){ scene.remove(endMarker); endMarker=null; }
+  if(pathLine){ scene.remove(pathLine); pathLine=null; }
+  setMode(null);
+  statusEl.textContent = 'Set start & end, then find a path through the souk';
+  statusEl.className = '';
+};
+
+document.getElementById('btnFindPath').onclick = ()=>{
+  if(!startMarker||!endMarker){
+    statusEl.textContent = '⚠️ Set both start and end points first';
+    statusEl.className = 'active'; return;
+  }
+  const [sc,sr] = worldToGrid(startMarker.position.x, startMarker.position.z);
+  const [ec,er] = worldToGrid(endMarker.position.x, endMarker.position.z);
+  // snap to nearest walkable
+  function snap(c,r){
+    if(walkable(c,r)) return [c,r];
+    for(let rad=1;rad<30;rad++) for(let dc=-rad;dc<=rad;dc++) for(let dr=-rad;dr<=rad;dr++){
+      if(walkable(c+dc,r+dr)) return [c+dc,r+dr];
+    }
+    return null;
+  }
+  const s = snap(sc,sr), e = snap(ec,er);
+  if(!s||!e){ statusEl.textContent='⚠️ Could not find walkable point near marker'; statusEl.className='active'; return; }
+  const path = astar(s[0],s[1],e[0],e[1]);
+  if(!path||path.length<2){
+    statusEl.textContent='⚠️ No path found between these points'; statusEl.className='active'; return;
+  }
+  // Simplify path (Douglas-Peucker lite)
+  const simp = simplify(path, 2.0);
+  // Build 3D line
+  if(pathLine) scene.remove(pathLine);
+  const pts = simp.map(([c,r])=>{ const [wx,wz]=gridToWorld(c,r); return new THREE.Vector3(wx,1.2,wz); });
+  const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+  pathLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color:0xffd700, linewidth:2 }));
+  scene.add(pathLine);
+  // Also add a tube for visibility
+  const tubeGeo = new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5),
+    Math.max(pts.length*4, 64), 0.6, 6, false
+  );
+  const tube = new THREE.Mesh(tubeGeo, new THREE.MeshStandardMaterial({ color:0xffd700, emissive:0xaa8800, roughness:0.4 }));
+  pathLine.add(tube);
+
+  const dist = pathLength(simp) * CELL;
+  statusEl.textContent = `✅ Path found: ${Math.round(dist)}m through ${simp.length} waypoints`;
+  statusEl.className = 'active';
+  setMode(null);
+};
+
+function simplify(path, tol){
+  if(path.length<=2) return path;
+  let maxD=0, idx=0;
+  const first=path[0], last=path[path.length-1];
+  for(let i=1;i<path.length-1;i++){
+    const d = perpDist(path[i], first, last);
+    if(d>maxD){ maxD=d; idx=i; }
+  }
+  if(maxD>tol) return [...simplify(path.slice(0,idx+1),tol), ...simplify(path.slice(idx),tol)];
+  return [first, last];
+}
+function perpDist(p,a,b){
+  const dx=b[0]-a[0], dy=b[1]-a[1], len2=dx*dx+dy*dy;
+  if(len2===0) return Math.hypot(p[0]-a[0],p[1]-a[1]);
+  return Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/Math.sqrt(len2);
+}
+function pathLength(pts){ let d=0; for(let i=1;i<pts.length;i++) d+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); return d; }
+
+/* ── Raycaster for ground clicks ── */
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+renderer.domElement.addEventListener('click', (e)=>{
+  if(!mode) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  mouse.x = ((e.clientX-rect.left)/rect.width)*2-1;
+  mouse.y = -((e.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(mouse, camera);
+  // intersect ground plane y=0
+  const planeNormal = new THREE.Vector3(0,1,0);
+  const planePoint = new THREE.Vector3(0,0,0);
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(planeNormal, planePoint);
+  const hit = new THREE.Vector3();
+  raycaster.ray.intersectPlane(plane, hit);
+  if(!hit) return;
+  if(hit.x<0||hit.x>W||hit.z<0||hit.z>H) return;
+
+  const isStart = mode==='start';
+  const marker = new THREE.Mesh(
+    new THREE.ConeGeometry(2.5, 7, 8),
+    new THREE.MeshStandardMaterial({ color: isStart?0x2a9d8f:0xe63946, emissive: isStart?0x1a6b5f:0x880000 })
+  );
+  marker.position.set(hit.x, 3.5, hit.z);
+  marker.castShadow = true;
+  scene.add(marker);
+  // base ring
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(4, 0.5, 8, 24),
+    new THREE.MeshStandardMaterial({ color: isStart?0x2a9d8f:0xe63946 })
+  );
+  ring.rotation.x = -Math.PI/2; ring.position.set(hit.x, 0.3, hit.z);
+  marker.add(ring);
+  // label
+  const lbl = makeLabel(isStart?'START':'END', isStart?'#2a9d8f':'#e63946', '#fff');
+  lbl.position.set(0, 8, 0);
+  marker.add(lbl);
+
+  if(isStart){
+    if(startMarker) scene.remove(startMarker);
+    startMarker = marker;
+    statusEl.textContent = `📍 Start set at (${Math.round(hit.x)}, ${Math.round(hit.z)})m — now set end`;
+  } else {
+    if(endMarker) scene.remove(endMarker);
+    endMarker = marker;
+    statusEl.textContent = `🏁 End set at (${Math.round(hit.x)}, ${Math.round(hit.z)})m — click Find Path`;
+  }
+  statusEl.className = 'active';
+  setMode(null);
+});
+
+/* ── Animate ── */
+function onResize(){
+  camera.aspect = container.clientWidth/container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+}
+addEventListener('resize', onResize);
+(function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>
