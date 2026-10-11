@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Uncurated research images and deployment archives are not source assets.
+/image-search/
+/downloads/
