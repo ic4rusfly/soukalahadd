@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-
-# Apache rewrites /robots.txt to robots.php to advertise the absolute sitemap URL.
-# On a static host, add the real absolute Sitemap URL during deployment.
