@@ -1,31 +1,10 @@
-# Dependencies
 node_modules/
-
-# Local configuration — never commit credentials.
-# config.php holds the MySQL user, password and admin settings.
+dist/
+dist-ssr/
 .env
 .env.*
 !.env.example
-soukalahadd-private/config/config.php
-
-# Local runtime state written by the private app
-soukalahadd-private/storage/*.sqlite
-soukalahadd-private/storage/*.sqlite-journal
-soukalahadd-private/storage/sessions/*
-!soukalahadd-private/storage/sessions/.gitkeep
-soukalahadd-private/storage/cache/*
-!soukalahadd-private/storage/cache/.gitkeep
-soukalahadd-private/storage/logs/*
-!soukalahadd-private/storage/logs/.gitkeep
-
-# Uploaded images live on the server, not in the repository
-public/uploads/*
-!public/uploads/.gitkeep
-
-# OS noise
+*.local
 .DS_Store
-Thumbs.db
-
-# Uncurated research images and deployment archives are not source assets.
-/image-search/
-/downloads/
+.vercel
+npm-debug.log*

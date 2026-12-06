@@ -1,0 +1,26 @@
+/**
+ * Site structure shared by the router, prerenderer and sitemap generator.
+ * Plain JS — importable from Node and the browser bundle alike.
+ */
+export const PAGE_LANG_CODES = ['en', 'fr', 'ar', 'es', 'de', 'it'];
+
+/** Static guide paths (relative to the language prefix). */
+export const STATIC_PATHS = [
+  '',
+  '/map',
+  '/route',
+  '/visit',
+  '/finds',
+  '/explore',
+  '/notes',
+  '/history',
+  '/culture',
+  '/agriculture',
+  '/nearby',
+  '/faq',
+  '/privacy',
+  '/terms',
+];
+
+/** Languages that carry markdown guides. */
+export const ARTICLE_LANG_CODES = ['en', 'fr', 'ar'];

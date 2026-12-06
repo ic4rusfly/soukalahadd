@@ -1,0 +1,31 @@
+{
+  "_source": "Overpass API (maps.mail.ru mirror), 2026-12-06 — named nodes in the Souk El Had bbox 30.4099058,-9.5829395,30.4156925,-9.5756044. Duplicates of data/raw/pois.json ids are skipped by build-map-data.mjs.",
+  "nodes": [
+    { "type": "node", "id": 2907751304, "lat": 30.4129, "lon": -9.5794, "tags": { "amenity": "post_office", "name": "Agadir Souk El Had", "operator": "Barid Al Maghrib" } },
+    { "type": "node", "id": 5651919210, "lat": 30.4154659, "lon": -9.5824948, "tags": { "amenity": "pharmacy", "name": "Pharmacie Al Moukaouama صيدلية المقاومة" } },
+    { "type": "node", "id": 6183332069, "lat": 30.4151186, "lon": -9.5786618, "tags": { "amenity": "pharmacy", "name": "Pharmacie Amsernat صيدلية امصرنات" } },
+    { "type": "node", "id": 6183332070, "lat": 30.4134465, "lon": -9.5821857, "tags": { "amenity": "pharmacy", "name": "Pharmacie Souk Al Had et صيدلية سوق الاحد" } },
+    { "type": "node", "id": 8425851491, "lat": 30.4122733, "lon": -9.5771392, "tags": { "amenity": "pharmacy", "name": "Pharmacie Al Hamra صيدلية الحمرى" } },
+    { "type": "node", "id": 6265297741, "lat": 30.4137611, "lon": -9.578265, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk El Had Entree 6" } },
+    { "type": "node", "id": 6265297742, "lat": 30.4144782, "lon": -9.5784313, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk El Had Entree 6" } },
+    { "type": "node", "id": 6265662904, "lat": 30.4100138, "lon": -9.5760924, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Sidi Youssef - Mosquée", "name:fr": "Sidi Youssef - Mosquée" } },
+    { "type": "node", "id": 6265662905, "lat": 30.4102035, "lon": -9.5763981, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Sidi Youssef - Mosquée", "name:fr": "Sidi Youssef - Mosquée" } },
+    { "type": "node", "id": 6266262221, "lat": 30.411182, "lon": -9.5792306, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk Lhad Porte 2" } },
+    { "type": "node", "id": 6266262222, "lat": 30.4111496, "lon": -9.5801103, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk Lhad Porte 2" } },
+    { "type": "node", "id": 6266262223, "lat": 30.4124473, "lon": -9.5762962, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk Lhad - Amsernat" } },
+    { "type": "node", "id": 6266366212, "lat": 30.4146031, "lon": -9.5793217, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk Lhad Terminus" } },
+    { "type": "node", "id": 6266366213, "lat": 30.4147373, "lon": -9.5792949, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk Lhad Terminus" } },
+    { "type": "node", "id": 12475932646, "lat": 30.4116176, "lon": -9.5774583, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk El Had", "operator": "Amalway Agadir" } },
+    { "type": "node", "id": 12475932647, "lat": 30.4116233, "lon": -9.5774836, "tags": { "highway": "bus_stop", "public_transport": "platform", "bus": "yes", "name": "Souk El Had", "operator": "Amalway Agadir" } },
+    { "type": "node", "id": 6030557986, "lat": 30.4115109, "lon": -9.5802585, "tags": { "amenity": "restaurant", "name": "Rasta Pasta" } },
+    { "type": "node", "id": 6416577685, "lat": 30.4138611, "lon": -9.5803938, "tags": { "amenity": "bar", "name": "poort 10" } },
+    { "type": "node", "id": 10121392627, "lat": 30.4144344, "lon": -9.5789127, "tags": { "amenity": "restaurant", "name": "Restaurants" } },
+    { "type": "node", "id": 13942604007, "lat": 30.4155705, "lon": -9.5768918, "tags": { "amenity": "fast_food", "name": "Tamaynoute" } },
+    { "type": "node", "id": 13986914069, "lat": 30.4156534, "lon": -9.5789965, "tags": { "amenity": "cafe", "name": "Café Anis", "shop": "coffee" } },
+    { "type": "node", "id": 10119267806, "lat": 30.4142948, "lon": -9.5805313, "tags": { "amenity": "bank", "atm": "yes", "name": "Banque Populaire البنك الشعبي", "operator": "Banque Populaire" } },
+    { "type": "node", "id": 4530414792, "lat": 30.4154799, "lon": -9.5824451, "tags": { "office": "ngo", "name": "دار سي حماد", "name:en": "Dar Si Hmad", "opening_hours": "Mo-Fr 09:00-18:00" } },
+    { "type": "node", "id": 4532555592, "lat": 30.4135224, "lon": -9.5821538, "tags": { "amenity": "community_centre", "name": "تبوقالت", "name:en": "Taboqalt", "opening_hours": "Mo-Fr 09:00-18:00" } },
+    { "type": "node", "id": 13986894891, "lat": 30.4155882, "lon": -9.5789749, "tags": { "shop": "convenience", "name": "Minimarkt" } },
+    { "type": "node", "id": 14456057901, "lat": 30.4126355, "lon": -9.580119, "tags": { "shop": "mobile_phone", "name": "Hafid Store", "opening_hours": "Tu-Su 09:00-22:00" } }
+  ]
+}
