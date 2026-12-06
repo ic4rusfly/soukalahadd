@@ -12,6 +12,7 @@ import { getMapData } from '../lib/mapData.js';
 import { route as computeRoute, haversine } from '~shared/routing.js';
 import { BASES, loadBase, saveBase } from '../lib/basemaps.js';
 import MapView from '../components/MapView.vue';
+import LookAround3D from '../components/LookAround3D.vue';
 
 const { t, lang } = useI18n();
 const route = useRoute();
@@ -422,8 +423,17 @@ function stopGuidance(hideArrived = true) {
 /* ---------- map ---------- */
 const mapRef = ref(null);
 const base = ref('streets');
+const view = ref('2d');
+const mount3d = ref(false); // three.js loads only on first "Look around"
 
 watch(base, (v) => saveBase(v));
+
+function setView(v) {
+  if (view.value === v) return;
+  view.value = v;
+  if (v === '3d') mount3d.value = true;
+  else nextTick(() => mapRef.value?.invalidateSize?.());
+}
 
 onMounted(() => {
   base.value = loadBase();
@@ -678,10 +688,28 @@ onBeforeUnmount(() => stopGuidance());
       <!-- MAP -->
       <div class="map-canvas" style="min-height: 620px; border: 1px solid var(--line); border-radius: var(--radius-lg); position: sticky; top: calc(var(--header-h) + 12px)">
         <div class="map-toolbar">
-          <span v-if="pickMode" style="padding: 0.35em 0.8em; font-size: 0.85rem">
+          <span v-if="pickMode && view === '2d'" style="padding: 0.35em 0.8em; font-size: 0.85rem">
             🖱️ {{ t('map.modeStart') }}
           </span>
-          <div class="seg" role="group" :aria-label="t('map.baseAria')">
+          <div class="seg" role="group" :aria-label="t('map.viewAria')">
+            <button
+              type="button"
+              :class="{ active: view === '2d' }"
+              :aria-pressed="view === '2d'"
+              @click="setView('2d')"
+            >
+              {{ t('map.view2d') }}
+            </button>
+            <button
+              type="button"
+              :class="{ active: view === '3d' }"
+              :aria-pressed="view === '3d'"
+              @click="setView('3d')"
+            >
+              {{ t('map.view3d') }}
+            </button>
+          </div>
+          <div v-if="view === '2d'" class="seg" role="group" :aria-label="t('map.baseAria')">
             <button
               v-for="b in BASES"
               :key="b.id"
@@ -695,16 +723,21 @@ onBeforeUnmount(() => stopGuidance());
           </div>
         </div>
 
-        <MapView
-          ref="mapRef"
-          :route="routeResult"
-          :start="fromPoint?.latlng || null"
-          :end="toPoint?.latlng || null"
-          :pick="pickMode"
-          :filter="null"
-          :base="base"
-          @pick="onPick"
-        />
+        <div v-show="view === '2d'" class="view-2d">
+          <MapView
+            ref="mapRef"
+            :route="routeResult"
+            :start="fromPoint?.latlng || null"
+            :end="toPoint?.latlng || null"
+            :pick="pickMode"
+            :filter="null"
+            :base="base"
+            @pick="onPick"
+          />
+        </div>
+        <div v-show="view === '3d'" class="view-3d">
+          <LookAround3D v-if="mount3d" :route="routeResult" />
+        </div>
       </div>
     </div>
 

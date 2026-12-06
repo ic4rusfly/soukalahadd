@@ -19,6 +19,7 @@ const { t } = useI18n();
 const props = defineProps({
   showLayers: { type: Object, default: null },
   autoRotate: { type: Boolean, default: true },
+  route: { type: Object, default: null }, // { coords: [[lat,lon],…] } — A→B itinerary
 });
 const emit = defineEmits(['select', 'unsupported', 'ready']);
 
@@ -35,6 +36,8 @@ let disposables = [];
 let alleyGroup = null;
 let gateGroup = null;
 let poiGroup = null;
+let routeGroup = null;
+let project = null;
 let raycaster = null;
 let pointerDown = null;
 let destroyed = false;
@@ -212,7 +215,7 @@ async function init() {
   sc.far = 1400;
   scene.add(sun);
 
-  const project = makeProjector(json.center);
+  project = makeProjector(json.center);
 
   /* Ground */
   const groundMat = track(new THREE.MeshStandardMaterial({ color: 0xe7ddcb, roughness: 0.95 }));
@@ -367,6 +370,7 @@ async function init() {
   };
   tick();
   applyLayers();
+  drawRoute3d(props.route?.coords);
   emit('ready');
 }
 
@@ -376,6 +380,69 @@ function applyLayers() {
   if (gateGroup) gateGroup.visible = s.gates !== false;
   if (poiGroup) poiGroup.visible = s.pois !== false;
 }
+
+/** A→B itinerary floating above the alleys: terracotta ribbon + endpoints. */
+function drawRoute3d(coords) {
+  if (routeGroup) {
+    routeGroup.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
+    scene.remove(routeGroup);
+    routeGroup = null;
+  }
+  if (!coords || coords.length < 2 || !THREE || !scene || !project) return;
+  routeGroup = new THREE.Group();
+
+  const pos = [];
+  const idx = [];
+  let v = 0;
+  const w = 2.2;
+  const y = 2.4;
+  for (let i = 0; i < coords.length - 1; i++) {
+    const [x1, z1] = project(coords[i]);
+    const [x2, z2] = project(coords[i + 1]);
+    let dx = x2 - x1;
+    let dz = z2 - z1;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.01) continue;
+    dx /= len;
+    dz /= len;
+    const px = -dz * w * 0.5;
+    const pz = dx * w * 0.5;
+    pos.push(x1 + px, y, z1 + pz, x1 - px, y, z1 - pz, x2 + px, y, z2 + pz, x2 - px, y, z2 - pz);
+    idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
+    v += 4;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xb95b3f,
+    transparent: true,
+    opacity: 0.96,
+    side: THREE.DoubleSide,
+  });
+  routeGroup.add(new THREE.Mesh(geo, mat));
+
+  const pinMat = (color) => new THREE.MeshBasicMaterial({ color });
+  const mkPin = (c, color) => {
+    const [x, z] = project(c);
+    const pin = new THREE.Group();
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 16, 10), pinMat(color));
+    stem.position.set(x, 8, z);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(3.2, 14, 12), pinMat(color));
+    head.position.set(x, 17.5, z);
+    pin.add(stem, head);
+    return pin;
+  };
+  routeGroup.add(mkPin(coords[0], 0x34483a));
+  routeGroup.add(mkPin(coords[coords.length - 1], 0xb95b3f));
+
+  scene.add(routeGroup);
+}
+
+watch(() => props.route, (r) => drawRoute3d(r?.coords), { deep: true });
 
 watch(() => props.showLayers, applyLayers, { deep: true, immediate: true });
 

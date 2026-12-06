@@ -15,6 +15,7 @@ const paths = read('data/raw/paths-interior.json');
 const streets = read('data/raw/streets.json');
 const pois = read('data/raw/pois.json');
 const namedExtra = read('data/raw/named-extra.json');
+const placementsWays = read('data/raw/placements-ways.json');
 const streetLabels = read('data/raw/street-labels.json');
 const gates = read('data/gates.json');
 const polygons = read('data/souk_polygons.geojson');
@@ -39,10 +40,20 @@ const CATEGORY = {
   baby_goods: 'clothes', second_hand: 'clothes', variety_store: 'household',
   household: 'household', electronics: 'electronics', toys: 'toilets',
   community_centre: 'services', museum: 'services', hotel: 'services',
+  // area features (ways) + crafts
+  parking: 'parking', place_of_worship: 'mosque', key_cutter: 'services',
+  handicraft: 'crafts', green: 'fruits',
 };
 
-function catOf(tags) {
+function catOf(tags, name = '') {
   const v = tags.shop || tags.amenity || tags.tourism || tags.craft || tags.office;
+  if (v === 'marketplace') {
+    // Market halls — split by their OSM names (Fruits & Vegetables / Spices and Olives)
+    if (tags.fish === 'yes') return 'fish';
+    const hay = `${name} ${tags['name:en'] || ''}`.toLowerCase();
+    if (/spice|olive/.test(hay)) return 'spices';
+    return 'fruits';
+  }
   if (v) return CATEGORY[v] || null;
   if (tags.highway === 'bus_stop' || tags.public_transport === 'platform') return 'transport';
   return null;
@@ -57,9 +68,9 @@ function insideSouk(p) {
 
 const seen = new Set();
 const outPois = [];
-for (const list of [pois.shops, pois.amenities, namedExtra.nodes]) {
+for (const list of [pois.shops, pois.amenities, namedExtra.nodes, placementsWays.elements]) {
   for (const el of list) {
-    const cat = catOf(el.tags || {});
+    const cat = catOf(el.tags || {}, el.tags?.name || el.tags?.['name:en'] || '');
     if (!cat) continue;
     const id = `${el.type}/${el.id}`;
     if (seen.has(id)) continue;

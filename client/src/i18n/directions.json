@@ -131,7 +131,10 @@
     "cat.food": "Food",
     "cat.fashion": "Fashion",
     "cat.transport": "Bus stops",
-    "misc.streetNames": "Street names"
+    "misc.streetNames": "Street names",
+    "cat.parking": "Parking",
+    "cat.taxi": "Taxis",
+    "cat.mosque": "Mosque"
   },
   "fr": {
     "dir.N": "nord",
@@ -265,7 +268,10 @@
     "cat.food": "Alimentation",
     "cat.fashion": "Mode",
     "cat.transport": "Arrêts de bus",
-    "misc.streetNames": "Noms de rues"
+    "misc.streetNames": "Noms de rues",
+    "cat.parking": "Parking",
+    "cat.taxi": "Taxis",
+    "cat.mosque": "Mosquée"
   },
   "ar": {
     "dir.N": "شمالاً",
@@ -399,7 +405,10 @@
     "cat.food": "مواد غذائية",
     "cat.fashion": "أزياء",
     "cat.transport": "موقف الحافلات",
-    "misc.streetNames": "أسماء الشوارع"
+    "misc.streetNames": "أسماء الشوارع",
+    "cat.parking": "مواقف السيارات",
+    "cat.taxi": "الطاكسي",
+    "cat.mosque": "المسجد"
   },
   "es": {
     "dir.N": "norte",
@@ -533,7 +542,10 @@
     "cat.food": "Comida",
     "cat.fashion": "Moda",
     "cat.transport": "Paradas de autobús",
-    "misc.streetNames": "Nombres de calles"
+    "misc.streetNames": "Nombres de calles",
+    "cat.parking": "Aparcamiento",
+    "cat.taxi": "Taxis",
+    "cat.mosque": "Mezquita"
   },
   "de": {
     "dir.N": "Norden",
@@ -667,7 +679,10 @@
     "cat.food": "Lebensmittel",
     "cat.fashion": "Mode",
     "cat.transport": "Bushaltestellen",
-    "misc.streetNames": "Straßennamen"
+    "misc.streetNames": "Straßennamen",
+    "cat.parking": "Parkplatz",
+    "cat.taxi": "Taxis",
+    "cat.mosque": "Moschee"
   },
   "it": {
     "dir.N": "nord",
@@ -801,6 +816,9 @@
     "cat.food": "Cibo",
     "cat.fashion": "Moda",
     "cat.transport": "Fermate autobus",
-    "misc.streetNames": "Nomi delle strade"
+    "misc.streetNames": "Nomi delle strade",
+    "cat.parking": "Parcheggio",
+    "cat.taxi": "Taxi",
+    "cat.mosque": "Moschea"
   }
 }
