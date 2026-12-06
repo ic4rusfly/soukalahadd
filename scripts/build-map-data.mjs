@@ -17,6 +17,7 @@ const pois = read('data/raw/pois.json');
 const namedExtra = read('data/raw/named-extra.json');
 const placementsWays = read('data/raw/placements-ways.json');
 const streetLabels = read('data/raw/street-labels.json');
+const soukmapCapture = read('data/raw/soukmap-capture.json');
 const gates = read('data/gates.json');
 const polygons = read('data/souk_polygons.geojson');
 
@@ -123,7 +124,14 @@ const data = {
   bounds: [[30.4108, -9.5825], [30.4147, -9.5774]],
   ways,
   pois: [...gatePois, ...outPois],
-  labels: streetLabels.labels,
+  labels: [
+    ...streetLabels.labels,
+    // soukmap.com interior names (factual place names captured from the
+    // public page; positions approximated on the OSM plan — see the
+    // capture file's _note)
+    ...soukmapCapture.alleys.map((a) => ({ name: a.name, kind: 'alley', lat: a.lat, lon: a.lon })),
+    ...soukmapCapture.squares.map((s) => ({ name: s.name, kind: 'square', lat: s.lat, lon: s.lon })),
+  ],
   gates: gates.gates,
   products: read('data/products.json'),
   polygons,

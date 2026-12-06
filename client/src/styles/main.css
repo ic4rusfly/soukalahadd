@@ -782,6 +782,10 @@ img {
 .view-2d {
   background: #dfe6d8;
 }
+/* the vector plan page uses paper instead of the leaflet-tile green */
+.view-2d.view-plan {
+  background: var(--paper);
+}
 
 /* info card for selections made inside the 3D view */
 .look-info {

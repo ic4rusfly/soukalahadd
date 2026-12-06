@@ -1,13 +1,13 @@
 <script setup>
-import { ref, computed, watch, onMounted, nextTick } from 'vue';
+import { ref, computed, watch, nextTick, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs } from '../composables/useSeo.js';
 import { getMapData } from '../lib/mapData.js';
 import { articleEntry } from '../lib/articles.js';
-import { BASES, loadBase, saveBase } from '../lib/basemaps.js';
-import { CATEGORIES, emojiOf } from '~shared/categories.js';
-import MapView from '../components/MapView.vue';
+import { emojiOf } from '~shared/categories.js';
+import { SOUKMAP_LAYERS } from '~shared/soukmap-layers.js';
+import SoukPlan from '../components/SoukPlan.vue';
 import LookAround3D from '../components/LookAround3D.vue';
 
 const { t, lang } = useI18n();
@@ -16,14 +16,12 @@ const router = useRouter();
 const { json } = getMapData();
 
 const q = ref('');
-const cat = ref('all');
+const layer = ref('all');
 const focus = ref(null);
 const showLayers = ref({ plan: true, alleys: true, pois: true, gates: true, labels: true });
 const view = ref('2d');
-const base = ref('streets');
 const mount3d = ref(false); // three.js loads only on first "Look around"
-const mapRef = ref(null);
-const sel3d = ref(null); // { title, meta, latlng, article? }
+const selCard = ref(null); // { title, meta, latlng, article? } — shared by 2D plan + 3D view
 
 useSeo({
   title: t('map.title'),
@@ -38,7 +36,7 @@ const results = computed(() => {
   const query = q.value.trim().toLowerCase();
   const out = [];
   for (const g of json.gates) {
-    if (cat.value !== 'all' && cat.value !== 'gate') continue;
+    if (layer.value !== 'all' && layer.value !== 'gate') continue;
     const hay = `${g.n} ${g.name.en} ${g.name[lang.value] || ''} ${g.specialty.en}`.toLowerCase();
     if (query && !hay.includes(query)) continue;
     out.push({
@@ -53,7 +51,8 @@ const results = computed(() => {
   }
   for (const p of json.pois) {
     if (p.cat === 'gate') continue;
-    if (cat.value !== 'all' && cat.value !== p.cat) continue;
+    if (layer.value !== 'all' && !SOUKMAP_LAYERS.find((l) => l.id === layer.value)?.match.includes(p.cat))
+      continue;
     const hay = `${p.name} ${t(`cat.${p.cat}`)}`.toLowerCase();
     if (query && !hay.includes(query)) continue;
     out.push({
@@ -66,14 +65,14 @@ const results = computed(() => {
     });
   }
   (json.labels || []).forEach((l, i) => {
-    if (cat.value !== 'all') return;
-    const name = lang.value === 'ar' && l.ar ? l.ar : l.name;
+    if (layer.value !== 'all' || !['alley', 'square'].includes(l.kind)) return;
+    const name = l.name;
     if (query && !name.toLowerCase().includes(query)) return;
     out.push({
       key: `label-${i}`,
-      emoji: l.kind === 'place' ? '🏛️' : '🛣️',
+      emoji: l.kind === 'square' ? '🏛️' : '🛣️',
       name,
-      meta: t('misc.streetNames'),
+      meta: t('misc.interiorNames'),
       focus: { type: 'label', id: i },
       latlng: [l.lat, l.lon],
     });
@@ -84,9 +83,9 @@ const results = computed(() => {
 function setView(v) {
   if (view.value === v) return;
   view.value = v;
-  sel3d.value = null;
+  selCard.value = null;
   if (v === '3d') mount3d.value = true;
-  else nextTick(() => mapRef.value?.invalidateSize());
+  else nextTick(() => window.dispatchEvent(new Event('resize')));
 }
 
 function focusItem(item) {
@@ -116,12 +115,12 @@ function openArticle(slug) {
   if (e) router.push(`/${lang.value}/${e.category}/${slug}`);
 }
 
-/** Sprite click inside the 3D view → corner info card. */
-function on3dSelect(sel) {
+/** Pin click in the plan or sprite click in the 3D view → shared info card. */
+function onSelect(sel) {
   if (!sel) return;
   if (sel.kind === 'gate') {
     const g = sel.data;
-    sel3d.value = {
+    selCard.value = {
       title: `${g.n} · ${g.name[lang.value] || g.name.en}`,
       meta: g.specialty[lang.value] || g.specialty.en,
       latlng: [g.lat, g.lng],
@@ -129,8 +128,8 @@ function on3dSelect(sel) {
     };
   } else {
     const p = sel.data;
-    sel3d.value = {
-      title: p.name,
+    selCard.value = {
+      title: p.name || t(`cat.${p.cat}`),
       meta: t(`cat.${p.cat}`) + (p.gate ? ` · Gate ${p.gate}` : ''),
       latlng: [p.lat, p.lon],
       article: null,
@@ -138,24 +137,11 @@ function on3dSelect(sel) {
   }
 }
 
-function locate() {
-  if (!navigator.geolocation) return;
-  if (view.value !== '2d') setView('2d');
-  navigator.geolocation.getCurrentPosition(
-    (pos) => mapRef.value?.flyTo([pos.coords.latitude, pos.coords.longitude], 17),
-    () => {},
-    { enableHighAccuracy: true, timeout: 8000 },
-  );
-}
-
 onMounted(() => {
   const gate = Number(route.query.gate);
   if (gate) focus.value = { type: 'gate', id: gate };
   if (route.query.q) q.value = String(route.query.q);
-  base.value = loadBase();
 });
-
-watch(base, (v) => saveBase(v));
 
 const legend = [
   { key: 'map.legendMarket', color: '#f2e3c2', border: '#c9a86a' },
@@ -190,16 +176,36 @@ const legend = [
 
         <div class="chip-row" role="group" :aria-label="t('misc.categories')">
           <button
-            v-for="c in CATEGORIES"
+            type="button"
+            class="chip"
+            :class="{ active: layer === 'all' }"
+            :aria-pressed="layer === 'all'"
+            @click="layer = 'all'"
+          >
+            <span aria-hidden="true">🧺</span>
+            {{ t('cat.all') }}
+          </button>
+          <button
+            v-for="c in SOUKMAP_LAYERS"
             :key="c.id"
             type="button"
             class="chip"
-            :class="{ active: cat === c.id }"
-            :aria-pressed="cat === c.id"
-            @click="cat = cat === c.id ? 'all' : c.id"
+            :class="{ active: layer === c.id }"
+            :aria-pressed="layer === c.id"
+            @click="layer = layer === c.id ? 'all' : c.id"
           >
             <span aria-hidden="true">{{ c.emoji }}</span>
-            {{ t(`cat.${c.id}`) }}
+            {{ t(c.key) }}
+          </button>
+          <button
+            type="button"
+            class="chip"
+            :class="{ active: layer === 'gate' }"
+            :aria-pressed="layer === 'gate'"
+            @click="layer = layer === 'gate' ? 'all' : 'gate'"
+          >
+            <span aria-hidden="true">🚪</span>
+            {{ t('cat.gate') }}
           </button>
         </div>
 
@@ -263,7 +269,7 @@ const legend = [
               :aria-pressed="showLayers.labels"
               @click="showLayers.labels = !showLayers.labels"
             >
-              {{ t('misc.streetNames') }}
+              {{ t('misc.interiorNames') }}
             </button>
           </div>
         </div>
@@ -287,6 +293,7 @@ const legend = [
         </div>
 
         <p class="hero-footnote">{{ t('map.planDisclaimer') }}</p>
+        <p class="hero-footnote">{{ t('misc.planCredit') }}</p>
         <p class="hero-footnote">{{ t('map.help').replace(/\n/g, ' · ') }}</p>
       </aside>
 
@@ -310,55 +317,36 @@ const legend = [
               {{ t('map.view3d') }}
             </button>
           </div>
-          <div v-if="view === '2d'" class="seg" role="group" :aria-label="t('map.baseAria')">
-            <button
-              v-for="b in BASES"
-              :key="b.id"
-              type="button"
-              :class="{ active: base === b.id }"
-              :aria-pressed="base === b.id"
-              @click="base = b.id"
-            >
-              {{ t(b.key) }}
-            </button>
-          </div>
-          <button v-if="view === '2d'" type="button" class="loc-btn" @click="locate">
-            📍 {{ t('misc.useMyLoc') }}
-          </button>
         </div>
 
-        <div v-show="view === '2d'" class="view-2d">
-          <MapView
-            ref="mapRef"
-            :filter="{ q, cat }"
-            :focus="focus"
-            :show-layers="showLayers"
-            :base="base"
-            @route-from="routeFrom"
-            @route-to="routeTo"
-            @open-article="openArticle"
-          />
+        <div v-show="view === '2d'" class="view-2d view-plan">
+          <SoukPlan :filter="{ q, layer }" :focus="focus" :show-layers="showLayers" @select="onSelect" />
         </div>
 
         <div v-show="view === '3d'" class="view-3d">
-          <LookAround3D v-if="mount3d" :show-layers="showLayers" @select="on3dSelect" />
-          <div v-if="sel3d" class="look-info" role="dialog" :aria-label="sel3d.title">
-            <button type="button" class="look-info-close" aria-label="✕" @click="sel3d = null">✕</button>
-            <strong>{{ sel3d.title }}</strong>
-            <span class="look-info-meta">{{ sel3d.meta }}</span>
-            <div class="look-info-actions">
-              <button type="button" class="btn btn-small" @click="routeTo(sel3d.latlng, sel3d.title)">
-                {{ t('misc.routeHere') }}
-              </button>
-              <button
-                v-if="sel3d.article"
-                type="button"
-                class="btn btn-small btn-ghost"
-                @click="openArticle(sel3d.article)"
-              >
-                {{ t('misc.read') }}
-              </button>
-            </div>
+          <LookAround3D v-if="mount3d" :show-layers="showLayers" @select="onSelect" />
+        </div>
+
+        <div v-if="selCard" class="look-info" role="dialog" :aria-label="selCard.title">
+          <button type="button" class="look-info-close" aria-label="✕" @click="selCard = null">✕</button>
+          <strong>{{ selCard.title }}</strong>
+          <span class="look-info-meta">{{ selCard.meta }}</span>
+          <div class="look-info-actions">
+            <button
+              type="button"
+              class="btn btn-small"
+              @click="routeTo(selCard.latlng, selCard.title); selCard = null"
+            >
+              {{ t('misc.routeHere') }}
+            </button>
+            <button
+              v-if="selCard.article"
+              type="button"
+              class="btn btn-small btn-ghost"
+              @click="openArticle(selCard.article)"
+            >
+              {{ t('misc.read') }}
+            </button>
           </div>
         </div>
       </div>

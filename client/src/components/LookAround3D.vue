@@ -36,6 +36,7 @@ let disposables = [];
 let alleyGroup = null;
 let gateGroup = null;
 let poiGroup = null;
+let labelGroup = null;
 let routeGroup = null;
 let project = null;
 let raycaster = null;
@@ -96,6 +97,30 @@ function makePoiSprite(cat) {
   });
   const mat = track(new THREE.SpriteMaterial({ map: tex, depthTest: true, transparent: true }));
   return new THREE.Sprite(mat);
+}
+
+/** Interior name labels (soukmap capture): alleys italic, squares serif-ish. */
+function makeNameSprite(text, kind) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.font = kind === 'square' ? '700 46px "Hanken Grotesk", sans-serif' : 'italic 600 34px "Hanken Grotesk", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = 'rgba(252,250,246,0.94)';
+  ctx.strokeText(text, 256, 64);
+  ctx.fillStyle = kind === 'square' ? '#5b5344' : '#8a8172';
+  ctx.fillText(text, 256, 64);
+  const tex = track(new THREE.CanvasTexture(c));
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = track(new THREE.SpriteMaterial({ map: tex, depthTest: true, transparent: true }));
+  const spr = new THREE.Sprite(mat);
+  const w = Math.min(34, 10 + text.length * (kind === 'square' ? 1.5 : 1.25));
+  spr.scale.set(w, w / 4, 1); // canvas is 4:1 — keep the text undistorted
+  return spr;
 }
 
 /** lat/lon → local metres; north = −z (so default camera looks north). */
@@ -323,6 +348,17 @@ async function init() {
   }
   scene.add(gateGroup, poiGroup);
 
+  /* Interior names (soukmap capture) floating above the alleys */
+  labelGroup = new THREE.Group();
+  for (const l of json.labels || []) {
+    if (l.kind !== 'alley' && l.kind !== 'square') continue;
+    const [x, z] = project([l.lat, l.lon]);
+    const spr = makeNameSprite(l.name, l.kind);
+    spr.position.set(x, l.kind === 'square' ? 6 : 4.6, z);
+    labelGroup.add(spr);
+  }
+  scene.add(labelGroup);
+
   /* Click → select (ignore drags) */
   raycaster = new THREE.Raycaster();
   const onDown = (e) => {
@@ -375,10 +411,11 @@ async function init() {
 }
 
 function applyLayers() {
-  const s = props.showLayers || { alleys: true, pois: true, gates: true };
+  const s = props.showLayers || { alleys: true, pois: true, gates: true, labels: true };
   if (alleyGroup) alleyGroup.visible = s.alleys !== false;
   if (gateGroup) gateGroup.visible = s.gates !== false;
   if (poiGroup) poiGroup.visible = s.pois !== false;
+  if (labelGroup) labelGroup.visible = s.labels !== false;
 }
 
 /** A→B itinerary floating above the alleys: terracotta ribbon + endpoints. */
