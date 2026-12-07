@@ -71,7 +71,7 @@ const sections = [
           v-for="g in gates"
           :key="g.n"
           class="card card-link"
-          :to="`/${lang}/map?gate=${g.n}`"
+          :to="`/${lang}/route?to=${g.lat},${g.lng}&toName=${encodeURIComponent(g.name[lang] || g.name.en)}`"
         >
           <span class="card-icon" aria-hidden="true">🚪 {{ g.n }}</span>
           <h3>{{ g.name[lang] || g.name.en }}</h3>
@@ -81,7 +81,6 @@ const sections = [
 
       <div class="container" style="margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap">
         <RouterLink class="btn btn-accent" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
-        <RouterLink class="btn btn-secondary" :to="`/${lang}/map`">{{ t('misc.viewMap') }}</RouterLink>
         <a class="btn btn-secondary" :href="VISIT_AGADIR" target="_blank" rel="noopener">
           {{ t('footer.source') }} ↗
         </a>

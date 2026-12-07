@@ -21,11 +21,6 @@ useSeo({
       name: 'Souk El Had, Agadir — Visitor Guide',
       url: '/',
       inLanguage: ['en', 'fr', 'ar', 'es', 'de', 'it'],
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: '/{lang}/map?q={search_term_string}' },
-        'query-input': 'required name=search_term_string',
-      },
     },
     {
       '@context': 'https://schema.org',
@@ -268,12 +263,6 @@ const GOOGLE_MAPS =
             <h3>{{ t(topic.titleKey) }}</h3>
             <p>{{ t(topic.descKey) }}</p>
           </RouterLink>
-          <RouterLink class="card card-link" :to="`/${lang}/map`">
-            <span class="card-icon" aria-hidden="true">🗺️</span>
-            <h3>{{ t('more.mapTitle') }}</h3>
-            <p>{{ t('more.mapText') }}</p>
-            <strong>{{ t('more.openMap') }} →</strong>
-          </RouterLink>
           <RouterLink class="card card-link" :to="`/${lang}/explore`">
             <span class="card-icon" aria-hidden="true">📚</span>
             <h3>{{ t('nav.explore') }}</h3>
@@ -296,7 +285,7 @@ const GOOGLE_MAPS =
             v-for="g in gates"
             :key="g.n"
             class="card card-link"
-            :to="`/${lang}/map?gate=${g.n}`"
+            :to="`/${lang}/route?to=${g.lat},${g.lng}&toName=${encodeURIComponent(g.name[lang] || g.name.en)}`"
           >
             <span class="card-icon" aria-hidden="true">🚪 {{ g.n }}</span>
             <h3>{{ g.name[lang] || g.name.en }}</h3>
@@ -304,7 +293,7 @@ const GOOGLE_MAPS =
           </RouterLink>
         </div>
         <p style="margin-top: 1.4rem; display: flex; gap: 0.8rem; flex-wrap: wrap">
-          <RouterLink class="btn" :to="`/${lang}/map`">{{ t('more.openMap') }}</RouterLink>
+          <RouterLink class="btn" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
           <a class="btn btn-secondary" :href="GOOGLE_MAPS" target="_blank" rel="noopener">
             {{ t('navigate.map') }} ↗
           </a>

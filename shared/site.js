@@ -7,7 +7,6 @@ export const PAGE_LANG_CODES = ['en', 'fr', 'ar', 'es', 'de', 'it'];
 /** Static guide paths (relative to the language prefix). */
 export const STATIC_PATHS = [
   '',
-  '/map',
   '/route',
   '/visit',
   '/finds',

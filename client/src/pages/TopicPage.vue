@@ -211,7 +211,7 @@ const photos = [
           <RouterLink class="btn btn-secondary" :to="`/${lang}/explore`">
             ← {{ t('nav.explore') }}
           </RouterLink>
-          <RouterLink class="btn" :to="`/${lang}/map`">{{ t('more.openMap') }}</RouterLink>
+          <RouterLink class="btn" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
         </div>
       </div>
     </section>

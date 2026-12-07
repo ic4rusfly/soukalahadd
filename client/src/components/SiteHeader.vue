@@ -19,7 +19,6 @@ const links = [
   { to: '/visit', key: 'nav.visit', name: 'visit' },
   { to: '/route', key: 'nav.planner', name: 'route' },
   { to: '/finds', key: 'nav.finds', name: 'finds' },
-  { to: '/map', key: 'nav.map', name: 'map' },
   { to: '/explore', key: 'nav.explore', name: 'explore' },
   { to: '/notes', key: 'nav.notes', name: 'notes' },
 ];

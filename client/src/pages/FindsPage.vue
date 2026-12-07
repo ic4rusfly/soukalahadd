@@ -37,9 +37,6 @@ const products = computed(() => productsData.products || []);
             <h3>{{ g.title }}</h3>
             <p>{{ g.desc }}</p>
             <p class="hero-footnote">💡 {{ g.tip }}</p>
-            <RouterLink class="btn btn-small btn-secondary" :to="`/${lang}/map`">
-              {{ t('misc.viewMap') }} →
-            </RouterLink>
           </div>
         </div>
       </div>

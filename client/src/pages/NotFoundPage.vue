@@ -19,7 +19,6 @@ useSeo({
     <p class="lede" style="margin-inline: auto">{{ t('misc.notFoundText') }}</p>
     <div style="display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem">
       <RouterLink class="btn" :to="`/${lang}`">{{ t('misc.backHome') }}</RouterLink>
-      <RouterLink class="btn btn-secondary" :to="`/${lang}/map`">{{ t('misc.viewMap') }}</RouterLink>
       <RouterLink class="btn btn-secondary" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
     </div>
   </div>
