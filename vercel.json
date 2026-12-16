@@ -3,11 +3,6 @@
   "outputDirectory": "dist",
   "framework": null,
   "trailingSlash": false,
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "server/data/*.json"
-    }
-  },
   "redirects": [
     { "source": "/map", "destination": "/en/map", "statusCode": 308 }
   ],
