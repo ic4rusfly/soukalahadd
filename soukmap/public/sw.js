@@ -1,4 +1,4 @@
-/* SoukMap service worker. Hand-written: no build step, no dependencies.
+/* Souk Al Ahed Map service worker. Hand-written: no build step, no dependencies.
  *
  * Goal: after one successful visit the map opens and works inside the souk with
  * no connection, and a new deployment is picked up on the next online visit

@@ -4,9 +4,9 @@ import { useI18n } from '../composables/useI18n.js';
 import { useSeo } from '../composables/useSeo.js';
 import { MARKET } from '../config.js';
 import gates from '../data/gates.json';
-import LookAround3D from '../components/LookAround3D.vue';
+import SoukHero3D from '../components/SoukHero3D.vue';
 
-const hero3d = ref(false);
+const hero3dFallback = ref(false);
 
 const { t, lang, tp, tlist, structured } = useI18n();
 
@@ -98,19 +98,16 @@ const GOOGLE_MAPS =
           <p class="hero-footnote">{{ t('hero.footnote') }}</p>
         </div>
         <div class="hero-visual">
-          <div v-if="!hero3d" class="hero-3d-poster">
+          <div class="hero-3d">
+            <SoukHero3D @unsupported="hero3dFallback = true" />
+          </div>
+          <div v-if="hero3dFallback" class="hero-3d-poster">
             <img
               src="/assets/images/hero-market-isometric.svg"
               :alt="t('hero.imageAlt')"
               width="960"
               height="720"
             />
-            <button type="button" class="hero-3d-btn" @click="hero3d = true">
-              <span aria-hidden="true">🧊</span> {{ t('map.view3d') }}
-            </button>
-          </div>
-          <div v-else class="hero-3d">
-            <LookAround3D @unsupported="hero3d = false" />
           </div>
           <div class="hero-stamp" role="note" :aria-label="t('hero.stamp.aria')">
             <span class="overline">{{ t('hero.stamp.overline') }}</span>

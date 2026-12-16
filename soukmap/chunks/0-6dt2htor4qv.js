@@ -62,7 +62,7 @@
             children: (0, n.jsxs)("body", {
               style: t,
               children: [
-                (0, n.jsx)("title", { children: "SoukMap" }),
+                (0, n.jsx)("title", { children: "Souk Al Ahed Map" }),
                 (0, n.jsxs)("main", {
                   className: "map-loading",
                   role: "alert",
@@ -73,7 +73,7 @@
                         margin: 0,
                         font: '500 26px/1.2 Georgia, "Times New Roman", serif',
                       },
-                      children: "SoukMap",
+                      children: "Souk Al Ahed Map",
                     }),
                     (0, n.jsx)("p", {
                       style: a,

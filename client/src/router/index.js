@@ -6,6 +6,7 @@ import { articleHtml, articleEntry } from '../lib/articles.js';
 
 import GatewayPage from '../pages/GatewayPage.vue';
 import HomePage from '../pages/HomePage.vue';
+import MapPage from '../pages/MapPage.vue';
 import RoutePage from '../pages/RoutePage.vue';
 import VisitPage from '../pages/VisitPage.vue';
 import FindsPage from '../pages/FindsPage.vue';
@@ -28,6 +29,7 @@ export function createAppRouter() {
     routes: [
       { path: '/', name: 'gateway', component: GatewayPage },
       { path: `/:lang${L}`, name: 'home', component: HomePage },
+      { path: `/:lang${L}/map`, name: 'map', component: MapPage },
       {
         path: `/:lang${L}/route`,
         name: 'route',

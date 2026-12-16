@@ -618,7 +618,7 @@
         [n, l] = (0, a.useState)(!1),
         i = async () => {
           let e = {
-            title: "SoukMap",
+            title: "Souk Al Ahed Map",
             text: r(
               "Map of Souk El Had, Agadir: find what you need and the way to it.",
               "Carte du Souk El Had à Agadir : trouvez ce que vous cherchez et le chemin pour y aller.",
@@ -739,7 +739,7 @@
                     : (0, t.jsx)(ea, { size: 16 }),
                   n
                     ? r("Link copied", "Lien copié", "تم نسخ الرابط")
-                    : r("Share SoukMap", "Partager SoukMap", "شارك SoukMap"),
+                    : r("Share Souk Al Ahed Map", "Partager Souk Al Ahed Map", "شارك Souk Al Ahed Map"),
                 ],
               }),
             ],
@@ -796,9 +796,9 @@
               }),
               (0, t.jsx)("p", {
                 children: r(
-                  "The zones and gate numbers follow the plan the city displays at the gates of the souk (November 2026). SoukMap is an independent guide, not an official service.",
-                  "Les zones et les numéros des portes suivent le plan affiché par la ville aux portes du souk (novembre 2026). SoukMap est un guide indépendant, pas un service officiel.",
-                  "المناطق وأرقام الأبواب تتبع التصميم الذي تعرضه المدينة عند أبواب السوق (نونبر 2026). SoukMap دليل مستقل وليس خدمة رسمية.",
+                  "The zones and gate numbers follow the plan the city displays at the gates of the souk (November 2026). Souk Al Ahed Map is an independent guide, not an official service.",
+                  "Les zones et les numéros des portes suivent le plan affiché par la ville aux portes du souk (novembre 2026). Souk Al Ahed Map est un guide indépendant, pas un service officiel.",
+                  "المناطق وأرقام الأبواب تتبع التصميم الذي تعرضه المدينة عند أبواب السوق (نونبر 2026). Souk Al Ahed Map دليل مستقل وليس خدمة رسمية.",
                 ),
               }),
               (0, t.jsx)("p", {
@@ -815,7 +815,7 @@
             children: [
               "© ",
               new Date().getFullYear(),
-              " SoukMap. ",
+              " Souk Al Ahed Map. ",
               r(
                 "All rights reserved.",
                 "Tous droits réservés.",
@@ -1975,7 +1975,7 @@
         loadableGenerated: { modules: [73128] },
         ssr: !1,
         loading: () =>
-          (0, t.jsx)("div", { className: "map-loading", children: "SoukMap…" }),
+          (0, t.jsx)("div", { className: "map-loading", children: "Souk Al Ahed Map…" }),
       }),
       eU = (0, s.default)(() => e.A(48609), {
         loadableGenerated: { modules: [14397] },
@@ -2531,12 +2531,12 @@
                   (0, t.jsxs)(r.default, {
                     href: "/",
                     className: "app-brand",
-                    "aria-label": "SoukMap home",
+                    "aria-label": "Souk Al Ahed Map home",
                     children: [
                       (0, t.jsx)(T.BrandMark, { mono: !0, size: 25 }),
                       (0, t.jsxs)("span", {
                         children: [
-                          "SoukMap",
+                          "Souk Al Ahed Map",
                           (0, t.jsx)("small", {
                             children: j(
                               "Souk El Had · Agadir",
