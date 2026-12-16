@@ -1,0 +1,332 @@
+# As a condition of accessing this website, you agree to abide by the following
+# content signals:
+
+# (a)  If a Content-Signal = yes, you may collect content for the corresponding
+#      use.
+# (b)  If a Content-Signal = no, you may not collect content for the
+#      corresponding use.
+# (c)  If the website operator does not include a Content-Signal for a
+#      corresponding use, the website operator neither grants nor restricts
+#      permission via Content-Signal with respect to the corresponding use.
+
+# The content signals and their meanings are:
+
+# search:   building a search index and providing search results (e.g., returning
+#           hyperlinks and short excerpts from your website's contents). Search does not
+#           include providing AI-generated search summaries.
+# ai-input: inputting content into one or more AI models (e.g., retrieval
+#           augmented generation, grounding, or other real-time taking of content for
+#           generative AI search answers).
+# ai-train: training or fine-tuning AI models.
+# use:      how AI systems may consume the content (immediate, reference, or full).
+
+# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF
+# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT
+# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.
+
+# BEGIN Cloudflare Managed content
+
+
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+# Training crawlers
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AwarioSmartBot
+User-agent: AwarioRssBot
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+User-agent: QualifiedBot
+Disallow: /
+
+User-agent: Cotoyogi
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: atlassian-bot
+Disallow: /
+
+User-agent: FishBot
+Disallow: /
+
+User-agent: BorderxBot
+Disallow: /
+
+User-agent: NavuBot
+Disallow: /
+
+User-agent: SemrushBot-SWA
+Disallow: /
+
+User-agent: WARDBot
+Disallow: /
+
+User-agent: magpie-crawler
+Disallow: /
+
+User-agent: KimiBot
+Disallow: /
+
+User-agent: CitibotSiteCrawler
+Disallow: /
+
+# END Cloudflare Managed Content
+
+User-Agent: *
+Allow: /
+Disallow: /d/
+Disallow: /data/
+Disallow: /api/
+Disallow: /_next/
+
+User-Agent: Googlebot
+User-Agent: Google-InspectionTool
+User-Agent: Bingbot
+User-Agent: DuckDuckBot
+User-Agent: Applebot
+User-Agent: YandexBot
+User-Agent: Qwantbot
+User-Agent: Slurp
+Allow: /
+Disallow: /d/
+Disallow: /data/
+Disallow: /api/
+
+User-Agent: facebookexternalhit
+User-Agent: Facebot
+User-Agent: WhatsApp
+User-Agent: Twitterbot
+User-Agent: TelegramBot
+User-Agent: LinkedInBot
+User-Agent: Slackbot
+User-Agent: Slack-ImgProxy
+User-Agent: Discordbot
+User-Agent: SkypeUriPreview
+User-Agent: Iframely
+Allow: /
+Disallow: /d/
+Disallow: /data/
+Disallow: /api/
+
+User-Agent: GPTBot
+User-Agent: ChatGPT-User
+User-Agent: ChatGPT Agent
+User-Agent: OAI-SearchBot
+User-Agent: OAI-AdsBot
+User-Agent: OpenAI
+User-Agent: Operator
+User-Agent: Codex
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: Claude-SearchBot
+User-Agent: Claude-Web
+User-Agent: Claude-Agent
+User-Agent: Claude-Code
+User-Agent: anthropic-ai
+User-Agent: Haiku-SearchBot
+User-Agent: Google-Extended
+User-Agent: GoogleOther
+User-Agent: GoogleOther-Image
+User-Agent: GoogleOther-Video
+User-Agent: Google-CloudVertexBot
+User-Agent: CloudVertexBot
+User-Agent: Google-Agent
+User-Agent: GoogleAgent-Mariner
+User-Agent: GoogleAgent-URLContext
+User-Agent: Gemini-Deep-Research
+User-Agent: Google-NotebookLM
+User-Agent: NotebookLM
+User-Agent: Google-GeminiNotebook
+User-Agent: Google-Gemini-CLI
+User-Agent: Google-Firebase
+User-Agent: Applebot-Extended
+User-Agent: Amazonbot
+User-Agent: amazon-kendra
+User-Agent: amazon-QBusiness
+User-Agent: AmazonBuyForMe
+User-Agent: Amzn-User
+User-Agent: bedrockbot
+User-Agent: NovaAct
+User-Agent: meta-externalagent
+User-Agent: meta-externalfetcher
+User-Agent: meta-webindexer
+User-Agent: FacebookBot
+User-Agent: AzureAI-SearchBot
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: GrokBot
+User-Agent: Grok Bot
+User-Agent: xAI-Grok
+User-Agent: GrokAppAndroid
+User-Agent: MistralAI-User
+User-Agent: MistralAI-Index
+User-Agent: MistralAI-Training
+User-Agent: cohere-ai
+User-Agent: cohere-training-data-crawler
+User-Agent: DuckAssistBot
+User-Agent: YouBot
+User-Agent: PhindBot
+User-Agent: iAskBot
+User-Agent: iaskspider
+User-Agent: Andibot
+User-Agent: LinerBot
+User-Agent: Liner-User
+User-Agent: Manus-User
+User-Agent: Devin
+User-Agent: Cursor
+User-Agent: Trae
+User-Agent: opencode
+User-Agent: qodercli
+User-Agent: TwinAgent
+User-Agent: AGI Agent
+User-Agent: MiniMaxAgent
+User-Agent: Mozilla-Tabstack
+User-Agent: Bytespider
+User-Agent: TikTokSpider
+User-Agent: DoubaoBot
+User-Agent: ERNIEBot
+User-Agent: YiyanBot
+User-Agent: QwenBot
+User-Agent: TongyiBot
+User-Agent: Hunyuan
+User-Agent: MoonshotBot
+User-Agent: KimiBot
+User-Agent: Kimi-User
+User-Agent: Kimi-Agent
+User-Agent: Kimi-SearchBot
+User-Agent: DeepSeekBot
+User-Agent: ChatGLM-Spider
+User-Agent: PanguBot
+User-Agent: YandexAdditional
+User-Agent: YandexAdditionalBot
+User-Agent: CCBot
+User-Agent: Diffbot
+User-Agent: Diffbot-User
+User-Agent: omgili
+User-Agent: omgilibot
+User-Agent: Webzio-Extended
+User-Agent: img2dataset
+User-Agent: laion-huggingface-processor
+User-Agent: LAIONDownloader
+User-Agent: ImagesiftBot
+User-Agent: imageSpider
+User-Agent: AI2Bot
+User-Agent: AI2Bot-DeepResearchEval
+User-Agent: Ai2Bot-Dolma
+User-Agent: Timpibot
+User-Agent: Kangaroo Bot
+User-Agent: ICC-Crawler
+User-Agent: SBIntuitionsBot
+User-Agent: Scrapy
+User-Agent: Crawl4AI
+User-Agent: FirecrawlAgent
+User-Agent: ApifyBot
+User-Agent: ApifyWebsiteContentCrawler
+User-Agent: Crawlspace
+User-Agent: CragCrawler
+User-Agent: Lightpanda
+User-Agent: Cloudflare-AutoRAG
+User-Agent: CloudflareBrowserRenderingCrawler
+User-Agent: TavilyBot
+User-Agent: ExaBot
+User-Agent: ExaSearchBot
+User-Agent: ExaUser
+User-Agent: LinkupBot
+User-Agent: Brightbot
+User-Agent: FriendlyCrawler
+User-Agent: GeneralRetrievalBot
+User-Agent: MyCentralAIScraperBot
+User-Agent: VelenPublicWebCrawler
+User-Agent: Panscient
+User-Agent: panscient.com
+User-Agent: Cotoyogi
+User-Agent: aiHitBot
+User-Agent: AIWebIndex
+User-Agent: bigsur.ai
+User-Agent: Thinkbot
+User-Agent: newsai
+User-Agent: UseAI
+User-Agent: wpbot
+User-Agent: QuillBot
+User-Agent: quillbot.com
+User-Agent: SemrushBot-OCOB
+User-Agent: SemrushBot-SWA
+User-Agent: ElevenlabsBot
+User-Agent: ElevenlabsCrawler
+User-Agent: KlaviyoAIBot
+User-Agent: atlassian-bot
+User-Agent: Awario
+User-Agent: Poggio-Citations
+User-Agent: ShapBot
+User-Agent: Shap-User
+User-Agent: SofyaBot
+User-Agent: Sofya-User
+User-Agent: QueritBot
+User-Agent: Querit-SearchBot
+User-Agent: WRTNBot
+User-Agent: ZanistaBot
+User-Agent: YiBot
+User-Agent: TerraCotta
+User-Agent: Terra Cotta
+User-Agent: Reflectionbot
+User-Agent: AgentDataBot
+User-Agent: ScryBot
+Disallow: /
+
+Sitemap: https://soukmap.vercel.app/sitemap.xml
