@@ -55,8 +55,8 @@ const links = [
         >
           {{ t(l.key) }}
         </RouterLink>
-        <!-- the SoukMap client lives outside the SPA router — plain anchor -->
-        <a href="/map" class="nav-link">{{ t('nav.map') }}</a>
+        <!-- the map app lives outside the SPA router — plain anchor -->
+        <a :href="`/${lang}/map`" class="nav-link">{{ t('nav.map') }}</a>
         <RouterLink class="btn btn-small nav-cta" :to="`/${lang}/route`">
           {{ t('nav.cta') }}
         </RouterLink>

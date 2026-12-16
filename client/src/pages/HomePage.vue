@@ -260,7 +260,7 @@ const GOOGLE_MAPS =
             <h3>{{ t(topic.titleKey) }}</h3>
             <p>{{ t(topic.descKey) }}</p>
           </RouterLink>
-          <a class="card card-link" href="/map">
+          <a class="card card-link" :href="`/${lang}/map`">
             <span class="card-icon" aria-hidden="true">🗺️</span>
             <h3>{{ t('more.mapTitle') }}</h3>
             <p>{{ t('more.mapText') }}</p>

@@ -8,6 +8,9 @@
       "includeFiles": "server/data/*.json"
     }
   },
+  "redirects": [
+    { "source": "/map", "destination": "/en/map", "statusCode": 308 }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/app", "destination": "/soukmap/index.html" },
