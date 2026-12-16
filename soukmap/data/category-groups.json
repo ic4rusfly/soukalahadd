@@ -1,0 +1,107 @@
+{
+ "categoryFamilies": [
+  {
+   "id": "food",
+   "name": {
+    "en": "Food & drink",
+    "fr": "Alimentation et restauration",
+    "ar": "الأغذية والمشروبات"
+   },
+   "slugs": [
+    "fruits-vegetables",
+    "olives-pickles",
+    "dates-dried-fruits",
+    "meat-poultry",
+    "fish-seafood",
+    "spices-herbs",
+    "honey-argan-amlou-natural-cosmetics",
+    "grain-mill",
+    "cafe-restaurant"
+   ]
+  },
+  {
+   "id": "clothes",
+   "name": {
+    "en": "Clothing, shoes & textiles",
+    "fr": "Vêtements, chaussures et tissus",
+    "ar": "الملابس والأحذية والأقمشة"
+   },
+   "slugs": [
+    "clothing",
+    "shoes",
+    "traditional-clothing",
+    "leather-bags",
+    "fabrics-textiles",
+    "clothing-alterations-tailor",
+    "second-hand-clothes",
+    "second-hand-shoes"
+   ]
+  },
+  {
+   "id": "accessories",
+   "name": {
+    "en": "Jewelry & perfume",
+    "fr": "Bijoux et parfums",
+    "ar": "المجوهرات والعطور"
+   },
+   "slugs": [
+    "jewelry",
+    "perfumery"
+   ]
+  },
+  {
+   "id": "home",
+   "name": {
+    "en": "Home, crafts & souvenirs",
+    "fr": "Maison, artisanat et souvenirs",
+    "ar": "المنزل والصناعة التقليدية والتذكارات"
+   },
+   "slugs": [
+    "household-kitchen",
+    "furniture-decor",
+    "carpet-store",
+    "handicrafts-decor",
+    "copper-decoration",
+    "souvenir-shop"
+   ]
+  },
+  {
+   "id": "electronics",
+   "name": {
+    "en": "Electronics & gaming",
+    "fr": "Électronique et jeux vidéo",
+    "ar": "الإلكترونيات وألعاب الفيديو"
+   },
+   "slugs": [
+    "electronics",
+    "gaming-store"
+   ]
+  },
+  {
+   "id": "services",
+   "name": {
+    "en": "Services & rest areas",
+    "fr": "Services et espaces de repos",
+    "ar": "الخدمات وأماكن الاستراحة"
+   },
+   "slugs": [
+    "postal-bank",
+    "money-transfer-service",
+    "optician",
+    "seating-area"
+   ]
+  },
+  {
+   "id": "animals",
+   "name": {
+    "en": "Birds, fish & pets",
+    "fr": "Oiseaux, poissons et animaux de compagnie",
+    "ar": "الطيور والأسماك والحيوانات الأليفة"
+   },
+   "slugs": [
+    "birds-pets",
+    "ornamental-fish-birds"
+   ]
+  }
+ ]
+}
