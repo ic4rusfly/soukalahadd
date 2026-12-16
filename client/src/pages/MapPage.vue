@@ -8,15 +8,21 @@
  * (?place=…&from=…&panel=…&q=…&category=… — the app's own itinerary flow:
  * choose where you are (tap the map, my location or a gate) and where you
  * want to go, and it draws the walking route, in 2D and in 3D).
+ *
+ * For visitors who are not in the souk yet, a floating button hands them
+ * over to Google Maps directions straight to the market centre.
  */
 import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs } from '../composables/useSeo.js';
+import { MARKET } from '../config.js';
 
 const { t, lang } = useI18n();
 const route = useRoute();
 const src = ref('/app');
+
+const googleDir = `https://www.google.com/maps/dir/?api=1&destination=${MARKET.lat},${MARKET.lon}`;
 
 useSeo({
   title: t('map.title'),
@@ -47,5 +53,17 @@ onMounted(() => {
 <template>
   <div class="map-embed">
     <iframe :src="src" :title="t('nav.map')" allow="geolocation" />
+    <a
+      class="map-google-cta"
+      :href="googleDir"
+      target="_blank"
+      rel="noopener"
+      :title="t('map.googleHint')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+      </svg>
+      <span>{{ t('map.googleCta') }}</span>
+    </a>
   </div>
 </template>

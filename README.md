@@ -1,31 +1,40 @@
 # Souk El Had · Agadir — visitor guide
 
-A ground-up rebuild of the Souk El Had market site: an interactive
-**soukmap-grade market map**, an **A→B walking itinerary with turn-by-turn
-guidance**, and a full visitor guide — in **six languages**, prerendered for
-**SEO**, deployed on **Vercel** with an **Express** API.
+The Souk El Had market site: the **Souk Al Ahed Map** (an interactive market
+map with a native **A→B walking itinerary** and a 3D walk-through) embedded
+in a full visitor guide — in **six languages**, prerendered for **SEO**,
+deployed on **Vercel** with an **Express** API.
 
 > Stack: **Vue 3 + Vite** (client & SSR) · **Express 5** (API & fallbacks) ·
-> **Supabase-ready** data layer (JSON bundle today, Supabase tables when keys
-> are added) · **Leaflet + OpenStreetMap**.
+> **Supabase-ready** persistence (in-memory today, `itineraries` table when
+> keys are set) · the map client is the recovered **soukmap** build served
+> from `soukmap/`.
 
 ## Features
 
-- **Market map** (`/{lang}/map`) — plan polygons (217), alleys & streets (109
-  ways), 13 numbered gates, 51 emoji POIs across 30 categories, search,
-  category chips, layer toggles, locate-me, click-through routing.
-- **A→B route planner** (`/{lang}/route`) — pick origin/destination by search,
-  "my location", or click-to-pick on the map. Client-side A\* over the bundled
-  pedestrian graph (`shared/routing.js`): distance, walking time, localized
-  turn-by-turn steps, shareable URL, saved routes (localStorage), and live
-  **guidance mode** with GPS tracking, off-route recalculation, progress and
-  optional voice announcements (speechSynthesis, localized).
-- **Content** — visit guide, finds/products, 81 prerendered markdown articles
-  (27 guides × en/fr/ar), history/culture/agriculture/nearby topic pages with
-  sources, Darija phrases, FAQ, privacy & terms.
+- **Souk Al Ahed Map** (`/{lang}/map`) — the recovered soukmap client served
+  at `/app` and embedded in the site's own chrome (site header/footer, the
+  page is prerendered and in the sitemap). 16 gates, 15 zones, category
+  search, 2D map and 3D view; deep links (`?place=…&from=…&panel=…&q=…`)
+  are forwarded into the app; the app language follows the site language.
+- **A→B itinerary** — the map app's native router: choose where you are
+  (tap the map, "my location" or a gate) and where you want to go; it draws
+  the walking route, turn-by-turn steps and a 3D walk-through. Shareable
+  URLs, no server round-trip.
+- **Google Maps directions** — visitors who are not in the souk yet get a
+  floating "Google Maps directions" button on the map page (and gate cards
+  across the site deep-link straight into the map's gate panels).
+- **3D hero** — the home hero renders the market's 15 zone rings + 13 gates
+  in WebGL (the map app's own zone data), slowly rotating, with a static
+  poster fallback when WebGL is unavailable.
+- **Zellige** — a Moroccan star-and-cross lattice texture (site palette,
+  hand-drawn SVG tile) runs quietly behind the whole site.
+- **Content** — visit guide, finds/products, 81 prerendered markdown
+  articles (27 guides × en/fr/ar), history/culture/agriculture/nearby topic
+  pages with sources, Darija phrases, FAQ, privacy & terms.
 - **Languages** — en, fr, ar (RTL), es, de, it. Per-route dictionaries,
   hreflang alternates, language gateway at `/`.
-- **SEO & geo** — fully prerendered HTML (165 pages), canonical + hreflang +
+- **SEO & geo** — fully prerendered HTML (159 pages), canonical + hreflang +
   OpenGraph/Twitter cards + geo meta (30.4128, −9.5796) + JSON-LD
   (WebSite, TouristAttraction, Article, FAQPage, BreadcrumbList),
   `sitemap.xml` with hreflang alternates, `robots.txt`, designed 404s.
@@ -35,46 +44,51 @@ guidance**, and a full visitor guide — in **six languages**, prerendered for
 ```bash
 npm install
 npm run dev        # Vite (5173) + Express API (3001)
-npm run build      # data → client → SSR → prerender (produces dist/)
+npm run build      # articles index → client → soukmap → SSR → prerender
 npm run preview    # serve dist/ + API on :3001 (local mirror of prod)
 ```
 
-Build steps individually: `build:data` (map + articles indexes),
-`build:client`, `build:ssr`, `build:prerender`.
+Build steps individually: `build:data` (articles index), `build:client`,
+`build:soukmap` (copies the map client into `dist/`), `build:ssr`,
+`build:prerender`.
 
 ## Layout
 
 ```
 client/            Vue app (src/pages, components, i18n, lib, styles)
   index.html       prerender shell (<!--app-head--> / <!--app-html-->)
-server/            Express factory (app.js), store (JSON ⇄ Supabase), prod/dev
+soukmap/           the Souk Al Ahed Map client (served at /app)
+  data/            zone rings, gates, categories, overlays (zone colors feed
+                   the home 3D hero too)
+  chunks/          the built app bundle (UI rethemed to the site palette)
+server/            Express factory (app.js), itinerary store (JSON ⇄
+                   Supabase), prod/dev entrypoints
 api/index.js       Vercel function entry (html404 catch-all)
-shared/            isomorphic routing engine, categories, site structure
-data/              source data: OSM-derived raw/, gates, products, polygons
-scripts/           dev runner, data builders, prerenderer
+shared/            site structure shared by router/prerenderer/sitemap
+scripts/           dev runner, articles index builder, prerenderer
 public/            static assets: fonts, images, history photos, content/
-supabase/          migrations (itineraries, poi_suggestions) — for later
+supabase/          migrations (itineraries, poi_suggestions)
 ```
 
 ## Deploy (Vercel)
 
 `vercel.json` wires it up: `npm run build` → static `dist/` (CDN) with
-rewrites sending `/api/*` **and unknown paths** to the Express function
-(`api/index.js`). Static files always win over rewrites.
+rewrites sending `/app` (+ its chunks/media/data paths) and `/api/*` **and
+unknown paths** to the Express function (`api/index.js`). `/map` 308-
+redirects to `/en/map`. Static files always win over rewrites.
 
 Set `VITE_SITE_URL` (build-time) to the canonical domain so canonical,
-hreflang and sitemap URLs are correct — default is
-`https://soukalahadd.vercel.app`.
+hreflang and sitemap URLs are correct — production uses
+`https://soukalahad.vercel.app`.
 
-### Supabase (deferred)
+### Supabase
 
-The data layer already switches automatically: with `SUPABASE_URL` +
-`SUPABASE_SERVICE_ROLE_KEY` set, itinerary persistence moves to the
-`itineraries` table (see `supabase/migrations/0001_init.sql`) without any
-code changes. Map geometry stays in the bundled JSON either way.
+With `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` set, saved itineraries
+persist to the `itineraries` table (see `supabase/migrations/0001_init.sql`);
+without them the store keeps an in-memory Map. Same interface either way.
 
 ## Data & attribution
 
-Map geometry derived from © OpenStreetMap contributors (ODbL); historical
-photos from Wikimedia Commons (CC BY-SA 3.0, see
+Map data inside the map app derived from © OpenStreetMap contributors
+(ODbL); historical photos from Wikimedia Commons (CC BY-SA 3.0, see
 `public/assets/history/ATTRIBUTION.md`); visitor facts from Visit Agadir.

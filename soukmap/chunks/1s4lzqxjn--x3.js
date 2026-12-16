@@ -861,7 +861,7 @@
             positions: t.points,
             interactive: !1,
             pathOptions: {
-              color: "#2563eb",
+              color: "#b95b3f",
               weight: 6.5,
               opacity: 1,
               lineCap: "round",
@@ -873,7 +873,7 @@
             positions: t.points,
             interactive: !1,
             pathOptions: {
-              color: "#dbeafe",
+              color: "#f4e6d9",
               weight: 2.6,
               opacity: 0.95,
               dashArray: "2 13",

@@ -8,7 +8,6 @@ export const PAGE_LANG_CODES = ['en', 'fr', 'ar', 'es', 'de', 'it'];
 export const STATIC_PATHS = [
   '',
   '/map',
-  '/route',
   '/visit',
   '/finds',
   '/explore',

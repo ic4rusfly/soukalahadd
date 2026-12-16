@@ -1,10 +1,10 @@
 .install-banner,
 .install-inline,
 .install-note {
-  --install-ink: #172033;
-  --install-muted: #596579;
-  --install-accent: #2563eb;
-  --install-line: #e5e7eb;
+  --install-ink: #242921;
+  --install-muted: #55594f;
+  --install-accent: #b95b3f;
+  --install-line: #e4ddcb;
   color: var(--install-ink);
   font-family:
     system-ui,
@@ -32,7 +32,7 @@
   animation: 0.25s ease-out install-in;
   display: grid;
   position: fixed;
-  box-shadow: 0 8px 32px #0f172a24;
+  box-shadow: 0 8px 32px #24292124;
 }
 .install-text {
   min-width: 0;
@@ -73,14 +73,14 @@
   font-weight: 650;
 }
 .install-primary:hover {
-  background: #1d4ed8;
+  background: #98432f;
 }
 .install-later {
-  color: #475569;
+  color: #55594f;
   padding-inline: 12px;
 }
 .install-later:hover {
-  background: #f1f5f9;
+  background: #f1ece1;
 }
 .install-banner button:focus-visible,
 .install-button:focus-visible {
@@ -141,8 +141,8 @@ body:has(
 }
 .install-steps li:before {
   content: counter(install-step);
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: #98432f;
+  background: #faf1e8;
   border-radius: 50%;
   flex-shrink: 0;
   place-items: center;
@@ -179,7 +179,7 @@ body:has(
   width: 100%;
   min-height: 56px;
   color: var(--install-ink);
-  background: #f8fafc;
+  background: #fcfaf6;
   border: 1px solid #dbe3f0;
   border-radius: 16px;
   align-items: center;
@@ -188,8 +188,8 @@ body:has(
   display: flex;
 }
 .install-button:hover {
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  background: #faf1e8;
+  border-color: #ecd0bd;
 }
 .install-button strong {
   font-size: 15px;
@@ -212,7 +212,7 @@ body:has(
 }
 .install-note {
   border: 1px solid var(--install-line);
-  background: #f8fafc;
+  background: #fcfaf6;
   border-radius: 16px;
   align-items: center;
   gap: 12px;

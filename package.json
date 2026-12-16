@@ -3,14 +3,13 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Souk El Had, Agadir — interactive market map, A→B walking itineraries and visitor guide. Vue 3 + Express + Supabase, deployed on Vercel.",
+  "description": "Souk El Had, Agadir \u2014 interactive market map, A\u2192B walking itineraries and visitor guide. Vue 3 + Express + Supabase, deployed on Vercel.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:client": "vite",
     "dev:server": "node server/dev.js",
     "build": "npm run build:data && npm run build:client && npm run build:soukmap && npm run build:ssr && npm run build:prerender",
-    "build:data": "node scripts/build-map-data.mjs && node scripts/build-articles-index.mjs",
-    "build:map": "node scripts/build-map-data.mjs",
+    "build:data": "node scripts/build-articles-index.mjs",
     "build:articles": "node scripts/build-articles-index.mjs",
     "build:client": "vite build",
     "build:soukmap": "node scripts/copy-soukmap.mjs",
@@ -22,7 +21,6 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.54.0",
     "express": "^5.1.0",
-    "leaflet": "^1.9.4",
     "three": "^0.187.0",
     "vue": "^3.5.17",
     "vue-router": "^4.5.1"

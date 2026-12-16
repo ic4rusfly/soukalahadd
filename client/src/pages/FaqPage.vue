@@ -43,7 +43,7 @@ const ids = [1, 2, 3, 4, 5, 6];
         </details>
 
         <div style="margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap">
-          <RouterLink class="btn btn-accent" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
+          <RouterLink class="btn btn-accent" :to="`/${lang}/map`">{{ t('misc.planRoute') }}</RouterLink>
           <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">{{ t('nav.visit') }}</RouterLink>
         </div>
       </div>
