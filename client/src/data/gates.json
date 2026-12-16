@@ -14,7 +14,8 @@
   "cat": "food",
   "article": "gate-1-bab-tombouctou-spices",
   "lat": 30.4138,
-  "lng": -9.5815
+  "lng": -9.5815,
+  "appSlug": "bab-tombouctou"
  },
  {
   "n": 2,
@@ -31,7 +32,8 @@
   "cat": "food",
   "article": "gate-2-bab-taroudant-produce",
   "lat": 30.414,
-  "lng": -9.5798
+  "lng": -9.5798,
+  "appSlug": "bab-taroudant"
  },
  {
   "n": 3,
@@ -48,7 +50,8 @@
   "cat": "crafts",
   "article": "gate-3-bab-sijilmassa-pottery",
   "lat": 30.4136,
-  "lng": -9.5787
+  "lng": -9.5787,
+  "appSlug": "bab-sijilmassa"
  },
  {
   "n": 4,
@@ -65,7 +68,8 @@
   "cat": "crafts",
   "article": "gate-4-bab-tamdoult-carpets",
   "lat": 30.413,
-  "lng": -9.5783
+  "lng": -9.5783,
+  "appSlug": "bab-tamdoult"
  },
  {
   "n": 5,
@@ -82,7 +86,8 @@
   "cat": "fashion",
   "article": "gate-5-bab-igli-leather",
   "lat": 30.4124,
-  "lng": -9.5782
+  "lng": -9.5782,
+  "appSlug": "bab-igli"
  },
  {
   "n": 6,
@@ -99,7 +104,8 @@
   "cat": "fashion",
   "article": "gate-6-fashion-djellabas",
   "lat": 30.4118,
-  "lng": -9.5785
+  "lng": -9.5785,
+  "appSlug": "bab-tafraout"
  },
  {
   "n": 7,
@@ -116,7 +122,8 @@
   "cat": "jewellery",
   "article": "gate-7-bab-oued-noun-silver",
   "lat": 30.4114,
-  "lng": -9.5792
+  "lng": -9.5792,
+  "appSlug": "bab-oued-noun"
  },
  {
   "n": 8,
@@ -133,7 +140,8 @@
   "cat": "electronics",
   "article": "gate-8-bab-tanger-electronics",
   "lat": 30.4112,
-  "lng": -9.58
+  "lng": -9.58,
+  "appSlug": "bab-tanger"
  },
  {
   "n": 9,
@@ -150,7 +158,8 @@
   "cat": "beauty",
   "article": "gate-9-bab-imouzzar-argan-soaps",
   "lat": 30.4112,
-  "lng": -9.5813
+  "lng": -9.5813,
+  "appSlug": "bab-imouzzar-ida-outanane"
  },
  {
   "n": 10,
@@ -167,7 +176,8 @@
   "cat": "food",
   "article": "gate-10-bab-oujda-butchers",
   "lat": 30.4115,
-  "lng": -9.5819
+  "lng": -9.5819,
+  "appSlug": "bab-oujda"
  },
  {
   "n": 11,
@@ -184,7 +194,8 @@
   "cat": "food",
   "article": "gate-11-bab-tiznit-fish",
   "lat": 30.4121,
-  "lng": -9.5822
+  "lng": -9.5822,
+  "appSlug": "bab-tiznit"
  },
  {
   "n": 12,
@@ -201,7 +212,8 @@
   "cat": "household",
   "article": "gate-12-kitchenware-tools",
   "lat": 30.4129,
-  "lng": -9.582
+  "lng": -9.582,
+  "appSlug": "bab-iguiliz"
  },
  {
   "n": 13,
@@ -218,6 +230,7 @@
   "cat": "all",
   "article": "gate-13-bab-demnat-south-gate",
   "lat": 30.4111,
-  "lng": -9.5806
+  "lng": -9.5806,
+  "appSlug": "bab-demnat"
  }
 ]

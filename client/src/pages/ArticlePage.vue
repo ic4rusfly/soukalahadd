@@ -102,7 +102,7 @@ const LANG_LABELS = { en: 'English', fr: 'Français', ar: 'العربية' };
       <RouterLink class="btn btn-secondary" :to="`/${lang}/explore`">
         ← {{ t('article.return') }}
       </RouterLink>
-      <RouterLink class="btn btn-accent" :to="`/${lang}/route`">
+      <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
         {{ t('misc.planRoute') }}
       </RouterLink>
     </div>

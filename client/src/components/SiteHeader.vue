@@ -17,7 +17,6 @@ watch(
 
 const links = [
   { to: '/visit', key: 'nav.visit', name: 'visit' },
-  { to: '/route', key: 'nav.planner', name: 'route' },
   { to: '/finds', key: 'nav.finds', name: 'finds' },
   { to: '/explore', key: 'nav.explore', name: 'explore' },
   { to: '/notes', key: 'nav.notes', name: 'notes' },
@@ -57,7 +56,7 @@ const links = [
         </RouterLink>
         <!-- the map app lives outside the SPA router — plain anchor -->
         <a :href="`/${lang}/map`" class="nav-link">{{ t('nav.map') }}</a>
-        <RouterLink class="btn btn-small nav-cta" :to="`/${lang}/route`">
+        <RouterLink class="btn btn-small nav-cta" :to="`/${lang}/map`">
           {{ t('nav.cta') }}
         </RouterLink>
         <LangSwitcher />

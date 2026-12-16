@@ -15,6 +15,9 @@ useSeo({
 });
 
 const VISIT_AGADIR = 'https://visitagadir.com/en/destinations/souk-el-had-the-big-market/';
+
+const GOOGLE_DIR =
+  'https://www.google.com/maps/dir/?api=1&destination=30.4128,-9.5796';
 const sections = [
   { title: 'page.souk.overviewTitle', body: 'page.souk.overview' },
   { title: 'page.souk.hoursTitle', body: 'page.souk.hours', extra: ['page.souk.closed', 'page.souk.hoursCaveat', 'page.souk.quieter'] },
@@ -71,7 +74,7 @@ const sections = [
           v-for="g in gates"
           :key="g.n"
           class="card card-link"
-          :to="`/${lang}/route?to=${g.lat},${g.lng}&toName=${encodeURIComponent(g.name[lang] || g.name.en)}`"
+          :to="`/${lang}/map?place=${g.appSlug}`"
         >
           <span class="card-icon" aria-hidden="true">🚪 {{ g.n }}</span>
           <h3>{{ g.name[lang] || g.name.en }}</h3>
@@ -80,8 +83,11 @@ const sections = [
       </div>
 
       <div class="container" style="margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap">
-        <RouterLink class="btn btn-accent" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
+        <RouterLink class="btn btn-accent" :to="`/${lang}/map`">{{ t('misc.planRoute') }}</RouterLink>
         <a class="btn btn-secondary" :href="`/${lang}/map`">{{ t('misc.viewMap') }}</a>
+        <a class="btn btn-secondary" :href="GOOGLE_DIR" target="_blank" rel="noopener">
+          {{ t('map.googleCta') }} ↗
+        </a>
         <a class="btn btn-secondary" :href="VISIT_AGADIR" target="_blank" rel="noopener">
           {{ t('footer.source') }} ↗
         </a>

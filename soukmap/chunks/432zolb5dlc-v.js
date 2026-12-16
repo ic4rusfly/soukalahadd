@@ -24409,7 +24409,7 @@ void main() {
                   place: t,
                   candidates: (0, sJ.zoneLabelCandidates)(i),
                   label: s,
-                  color: r ? sK.coverageColors[r[0]] : "#2563EB",
+                  color: r ? sK.coverageColors[r[0]] : "#b95b3f",
                   name: e && r ? `${e.name[a]} \xb7 ${t.name[a]} \xb7 ${s}` : s,
                   emoji: e && r ? e.emoji || "◈" : void 0,
                   letter: oe.zones.find((e) => e.id === t.id)?.letter ?? void 0,
@@ -26799,8 +26799,8 @@ void main() {
                               !1,
                             ),
                             new nt({
-                              color: "#2563eb",
-                              emissive: "#1d4ed8",
+                              color: "#b95b3f",
+                              emissive: "#98432f",
                               emissiveIntensity: 0.55,
                               roughness: 0.4,
                             }),
@@ -26847,21 +26847,21 @@ void main() {
                           l.add(
                             new tX(
                               s6(e.map(sD.project), 0.7, 0.56 + 0.03),
-                              new tN({ color: "#2563eb" }),
+                              new tN({ color: "#b95b3f" }),
                             ),
                           ));
                         let h = s(4, 0.55, 0.56 + 0.05);
                         (h &&
                           l.add(
-                            new tX(h, new tN({ color: "#dbeafe", side: 2 })),
+                            new tX(h, new tN({ color: "#f4e6d9", side: 2 })),
                           ),
                           t.add(l));
                         let c = i[i.length - 1],
                           u = new tX(
                             new ic(1.6, 5, 16),
                             new nt({
-                              color: "#2563eb",
-                              emissive: "#1d4ed8",
+                              color: "#b95b3f",
+                              emissive: "#98432f",
                               emissiveIntensity: 0.4,
                             }),
                           );

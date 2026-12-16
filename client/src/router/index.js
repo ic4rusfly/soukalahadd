@@ -1,13 +1,11 @@
 import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router';
 import { isLang, DEFAULT_LANG } from '../i18n/index.js';
 import { STATIC_PATHS } from '~shared/site.js';
-import { loadMapData } from '../lib/mapData.js';
 import { articleHtml, articleEntry } from '../lib/articles.js';
 
 import GatewayPage from '../pages/GatewayPage.vue';
 import HomePage from '../pages/HomePage.vue';
 import MapPage from '../pages/MapPage.vue';
-import RoutePage from '../pages/RoutePage.vue';
 import VisitPage from '../pages/VisitPage.vue';
 import FindsPage from '../pages/FindsPage.vue';
 import ExplorePage from '../pages/ExplorePage.vue';
@@ -30,14 +28,6 @@ export function createAppRouter() {
       { path: '/', name: 'gateway', component: GatewayPage },
       { path: `/:lang${L}`, name: 'home', component: HomePage },
       { path: `/:lang${L}/map`, name: 'map', component: MapPage },
-      {
-        path: `/:lang${L}/route`,
-        name: 'route',
-        component: RoutePage,
-        async beforeEnter() {
-          await loadMapData();
-        },
-      },
       { path: `/:lang${L}/visit`, name: 'visit', component: VisitPage },
       { path: `/:lang${L}/finds`, name: 'finds', component: FindsPage },
       { path: `/:lang${L}/explore`, name: 'explore', component: ExplorePage },

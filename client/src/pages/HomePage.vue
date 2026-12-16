@@ -5,6 +5,7 @@ import { useSeo } from '../composables/useSeo.js';
 import { MARKET } from '../config.js';
 import gates from '../data/gates.json';
 import SoukHero3D from '../components/SoukHero3D.vue';
+import SoukExplainers from '../components/SoukExplainers.vue';
 
 const hero3dFallback = ref(false);
 
@@ -88,7 +89,7 @@ const GOOGLE_MAPS =
           </h1>
           <p class="lede">{{ t('hero.description') }}</p>
           <div class="hero-actions">
-            <RouterLink class="btn btn-accent" :to="`/${lang}/route`">
+            <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
               {{ t('hero.primary') }}
             </RouterLink>
             <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
@@ -132,6 +133,9 @@ const GOOGLE_MAPS =
       </div>
     </section>
 
+    <!-- HOW IT WORKS -->
+    <SoukExplainers />
+
     <!-- FINDS -->
     <section class="section section-alt">
       <div class="container">
@@ -164,7 +168,7 @@ const GOOGLE_MAPS =
     <section class="section">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">{{ t('nav.planner') }}</p>
+          <p class="kicker">{{ t('nav.map') }}</p>
           <h2>{{ t('planner.title') }}</h2>
           <p class="lede">{{ t('misc.routeDesc') }}</p>
         </header>
@@ -186,7 +190,7 @@ const GOOGLE_MAPS =
           </div>
         </div>
         <p style="margin-top: 1.4rem">
-          <RouterLink class="btn btn-accent" :to="`/${lang}/route`">
+          <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
             {{ t('misc.planRoute') }}
           </RouterLink>
         </p>
@@ -288,7 +292,7 @@ const GOOGLE_MAPS =
             v-for="g in gates"
             :key="g.n"
             class="card card-link"
-            :to="`/${lang}/route?to=${g.lat},${g.lng}&toName=${encodeURIComponent(g.name[lang] || g.name.en)}`"
+            :to="`/${lang}/map?place=${g.appSlug}`"
           >
             <span class="card-icon" aria-hidden="true">🚪 {{ g.n }}</span>
             <h3>{{ g.name[lang] || g.name.en }}</h3>
@@ -296,7 +300,7 @@ const GOOGLE_MAPS =
           </RouterLink>
         </div>
         <p style="margin-top: 1.4rem; display: flex; gap: 0.8rem; flex-wrap: wrap">
-          <RouterLink class="btn" :to="`/${lang}/route`">{{ t('misc.planRoute') }}</RouterLink>
+          <RouterLink class="btn" :to="`/${lang}/map`">{{ t('misc.planRoute') }}</RouterLink>
           <a class="btn btn-secondary" :href="GOOGLE_MAPS" target="_blank" rel="noopener">
             {{ t('navigate.map') }} ↗
           </a>

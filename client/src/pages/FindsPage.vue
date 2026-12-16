@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs } from '../composables/useSeo.js';
 import productsData from '../data/products.json';
+import gates from '../data/gates.json';
 
 const { t, lang, tlist } = useI18n();
 
@@ -17,6 +18,7 @@ useSeo({
 
 const groups = computed(() => tlist('market'));
 const products = computed(() => productsData.products || []);
+const gateSlug = (n) => gates.find((g) => g.n === Number(n))?.appSlug;
 </script>
 
 <template>
@@ -55,8 +57,8 @@ const products = computed(() => productsData.products || []);
             <h3 style="margin-top: 0.5rem">{{ p.name[lang] || p.name.en }}</h3>
             <p>{{ p.desc[lang] || p.desc.en }}</p>
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem">
-              <span class="price">{{ p.price }} {{ productsData.products.currency }}</span>
-              <RouterLink class="gate-link" :to="`/${lang}/route?gate=${p.gate}`">
+              <span class="price">{{ p.price }} {{ productsData.currency }}</span>
+              <RouterLink class="gate-link" :to="`/${lang}/map?place=${gateSlug(p.gate)}`">
                 🚪 {{ p.gate }}
               </RouterLink>
             </div>
