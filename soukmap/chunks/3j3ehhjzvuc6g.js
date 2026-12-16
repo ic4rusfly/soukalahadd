@@ -543,9 +543,9 @@
       return (0, t.jsxs)("aside", {
         className: "install-banner",
         "aria-label": o(
-          "Install SoukMap",
-          "Installer SoukMap",
-          "تثبيت SoukMap",
+          "Install Souk Al Ahed Map",
+          "Installer Souk Al Ahed Map",
+          "تثبيت Souk Al Ahed Map",
         ),
         children: [
           (0, t.jsx)(u, { size: 44 }),
@@ -555,11 +555,11 @@
               (0, t.jsx)("strong", {
                 children: w
                   ? o(
-                      "Add SoukMap to your phone",
-                      "Ajoutez SoukMap à votre téléphone",
-                      "أضف SoukMap إلى هاتفك",
+                      "Add Souk Al Ahed Map to your phone",
+                      "Ajoutez Souk Al Ahed Map à votre téléphone",
+                      "أضف Souk Al Ahed Map إلى هاتفك",
                     )
-                  : o("Install SoukMap", "Installer SoukMap", "ثبّت SoukMap"),
+                  : o("Install Souk Al Ahed Map", "Installer Souk Al Ahed Map", "ثبّت Souk Al Ahed Map"),
               }),
               (0, t.jsx)("span", {
                 children: o(
@@ -600,14 +600,14 @@
                       "aria-label":
                         "ios" === i.mode
                           ? o(
-                              "Show me how to install SoukMap",
-                              "Voir comment installer SoukMap",
-                              "أرني طريقة تثبيت SoukMap",
+                              "Show me how to install Souk Al Ahed Map",
+                              "Voir comment installer Souk Al Ahed Map",
+                              "أرني طريقة تثبيت Souk Al Ahed Map",
                             )
                           : o(
-                              "Install SoukMap",
-                              "Installer SoukMap",
-                              "تثبيت SoukMap",
+                              "Install Souk Al Ahed Map",
+                              "Installer Souk Al Ahed Map",
+                              "تثبيت Souk Al Ahed Map",
                             ),
                       children:
                         "ios" === i.mode
@@ -828,14 +828,14 @@
                 (0, t.jsxs)(r.default, {
                   href: "/",
                   className: "brand",
-                  "aria-label": "SoukMap home",
+                  "aria-label": "Souk Al Ahed Map home",
                   children: [
                     (0, t.jsx)(s.BrandMark, { size: 36 }),
                     (0, t.jsxs)("span", {
                       children: [
                         (0, t.jsxs)("strong", {
                           children: [
-                            "SoukMap",
+                            "Souk Al Ahed Map",
                             (0, t.jsx)("span", {
                               className: "brand-dot",
                               children: ".",

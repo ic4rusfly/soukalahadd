@@ -153,7 +153,11 @@
     "layer.birds": "Birds & pets",
     "layer.ornFish": "Ornamental fish & birds",
     "misc.interiorNames": "Interior names",
-    "misc.planCredit": "Plan geometry © OpenStreetMap contributors (ODbL) · interior names & shop layers after soukmap.com"
+    "misc.planCredit": "Plan geometry © OpenStreetMap contributors (ODbL) · interior names & shop layers after soukmap.com",
+    "nav.map": "Souk Al Ahed Map",
+    "more.mapTitle": "Souk Al Ahed Map",
+    "map.title": "Souk Al Ahed Map — Souk El Had, Agadir",
+    "hero.model3dAria": "Slowly rotating 3D model of Souk El Had with its coloured zones and gates"
   },
   "fr": {
     "dir.N": "nord",
@@ -309,7 +313,11 @@
     "layer.birds": "Oiseaux & animaux",
     "layer.ornFish": "Poissons & oiseaux d'ornement",
     "misc.interiorNames": "Noms intérieurs",
-    "misc.planCredit": "Géométrie du plan © OpenStreetMap contributors (ODbL) · noms intérieurs et couches de commerces d'après soukmap.com"
+    "misc.planCredit": "Géométrie du plan © OpenStreetMap contributors (ODbL) · noms intérieurs et couches de commerces d'après soukmap.com",
+    "nav.map": "Plan Souk Al Ahed",
+    "more.mapTitle": "Plan Souk Al Ahed",
+    "map.title": "Plan Souk Al Ahed — Souk El Had, Agadir",
+    "hero.model3dAria": "Modèle 3D du Souk El Had en rotation lente, avec ses zones colorées et ses portes"
   },
   "ar": {
     "dir.N": "شمالاً",
@@ -465,7 +473,11 @@
     "layer.birds": "الطيور والحيوانات الأليفة",
     "layer.ornFish": "الأسماك والطيور الزينة",
     "misc.interiorNames": "الأسماء الداخلية",
-    "misc.planCredit": "هندسة المخطط © OpenStreetMap contributors (ODbL) · الأسماء الداخلية وطبقات المحلات على غرار soukmap.com"
+    "misc.planCredit": "هندسة المخطط © OpenStreetMap contributors (ODbL) · الأسماء الداخلية وطبقات المحلات على غرار soukmap.com",
+    "nav.map": "خريطة سوق الأحد",
+    "more.mapTitle": "خريطة سوق الأحد",
+    "map.title": "خريطة سوق الأحد — سوق الحد، أكادير",
+    "hero.model3dAria": "نموذج ثلاثي الأبعاد لسوق الحد يدور ببطء مع مناطقه الملونة وأبوابه"
   },
   "es": {
     "dir.N": "norte",
@@ -621,7 +633,11 @@
     "layer.birds": "Aves y mascotas",
     "layer.ornFish": "Peces y aves ornamentales",
     "misc.interiorNames": "Nombres interiores",
-    "misc.planCredit": "Geometría del plano © OpenStreetMap contributors (ODbL) · nombres interiores y capas de tiendas según soukmap.com"
+    "misc.planCredit": "Geometría del plano © OpenStreetMap contributors (ODbL) · nombres interiores y capas de tiendas según soukmap.com",
+    "nav.map": "Mapa Souk Al Ahed",
+    "more.mapTitle": "Mapa Souk Al Ahed",
+    "map.title": "Mapa Souk Al Ahed — Souk El Had, Agadir",
+    "hero.model3dAria": "Modelo 3D de Souk El Had en rotación lenta, con sus zonas de colores y puertas"
   },
   "de": {
     "dir.N": "Norden",
@@ -777,7 +793,11 @@
     "layer.birds": "Vögel & Haustiere",
     "layer.ornFish": "Zierfische & Ziervögel",
     "misc.interiorNames": "Innennamen",
-    "misc.planCredit": "Plan-Geometrie © OpenStreetMap contributors (ODbL) · innere Namen & Ladenebenen nach soukmap.com"
+    "misc.planCredit": "Plan-Geometrie © OpenStreetMap contributors (ODbL) · innere Namen & Ladenebenen nach soukmap.com",
+    "nav.map": "Souk-Al-Ahed-Karte",
+    "more.mapTitle": "Souk-Al-Ahed-Karte",
+    "map.title": "Souk-Al-Ahed-Karte — Souk El Had, Agadir",
+    "hero.model3dAria": "Langsam rotierendes 3D-Modell des Souk El Had mit Zonen und Toren"
   },
   "it": {
     "dir.N": "nord",
@@ -933,6 +953,10 @@
     "layer.birds": "Uccelli e animali",
     "layer.ornFish": "Pesci e uccelli ornamentali",
     "misc.interiorNames": "Nomi interni",
-    "misc.planCredit": "Geometria del piano © OpenStreetMap contributors (ODbL) · nomi interni e livelli negozi ispirati a soukmap.com"
+    "misc.planCredit": "Geometria del piano © OpenStreetMap contributors (ODbL) · nomi interni e livelli negozi ispirati a soukmap.com",
+    "nav.map": "Mappa Souk Al Ahed",
+    "more.mapTitle": "Mappa Souk Al Ahed",
+    "map.title": "Mappa Souk Al Ahed — Souk El Had, Agadir",
+    "hero.model3dAria": "Modello 3D del Souk El Had in rotazione lenta, con zone colorate e porte"
   }
 }

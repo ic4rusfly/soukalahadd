@@ -787,6 +787,20 @@ img {
   background: var(--paper);
 }
 
+/* integrated Souk Al Ahed Map page: the app fills the viewport under the header */
+.map-embed {
+  height: calc(100dvh - var(--header-h, 62px));
+  min-height: 420px;
+  background: #faf8f2;
+}
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #faf8f2;
+}
+
 /* info card for selections made inside the 3D view */
 .look-info {
   position: absolute;
