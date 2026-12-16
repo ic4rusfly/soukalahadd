@@ -5,7 +5,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { createApp } from './app.js';
 import { notFoundHtml } from './notfound.js';
 
@@ -32,6 +32,28 @@ app.use(
     },
   }),
 );
+
+// SoukMap client (recovered soukmap.com build) — same mapping the Vercel
+// rewrites provide: the app's root-absolute asset paths point into
+// dist/soukmap. The service worker / manifest are deliberately not mapped
+// (a root-scoped service worker would hijack the whole site).
+const soukRoot = join(dist, 'soukmap');
+const soukIndex = join(soukRoot, 'index.html');
+app.use((req, res, next) => {
+  const p = req.path;
+  let file = null;
+  if (p === '/map' || /^\/(en|fr|ar|es|de|it)\/map$/.test(p)) {
+    file = soukIndex;
+  } else if (p.startsWith('/_next/static/immutable/chunks/')) {
+    file = join(soukRoot, 'chunks', p.slice('/_next/static/immutable/chunks/'.length));
+  } else if (p.startsWith('/_next/static/immutable/media/')) {
+    file = join(soukRoot, 'public', 'media', p.slice('/_next/static/immutable/media/'.length));
+  } else if (p.startsWith('/d/')) {
+    file = join(soukRoot, 'data', p);
+  }
+  if (!file || !existsSync(file) || !statSync(file).isFile()) return next();
+  res.sendFile(file);
+});
 
 // Anything else → designed 404 (matches the Vercel fallback function).
 app.use((req, res) => {

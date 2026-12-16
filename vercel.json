@@ -10,6 +10,11 @@
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/map", "destination": "/soukmap/index.html" },
+    { "source": "/:lang(en|fr|ar|es|de|it)/map", "destination": "/soukmap/index.html" },
+    { "source": "/_next/static/immutable/chunks/(.*)", "destination": "/soukmap/chunks/$1" },
+    { "source": "/_next/static/immutable/media/(.*)", "destination": "/soukmap/public/media/$1" },
+    { "source": "/d/(.*)", "destination": "/soukmap/data/d/$1" },
     { "source": "/(.*)", "destination": "/api" }
   ],
   "headers": [

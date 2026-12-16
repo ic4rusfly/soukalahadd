@@ -33,6 +33,7 @@ const year = 2026;
       </nav>
 
       <div class="footer-col">
+        <a href="/map">{{ t('nav.map') }}</a>
         <RouterLink :to="`/${lang}/route`">{{ t('nav.planner') }}</RouterLink>
         <RouterLink :to="`/${lang}/notes`">{{ t('nav.notes') }}</RouterLink>
         <a href="#main" @click.prevent="window.scrollTo({ top: 0, behavior: 'smooth' })">
