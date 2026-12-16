@@ -42,6 +42,7 @@ const soukRoot = join(dist, 'soukmap');
 const soukIndex = join(soukRoot, 'index.html');
 app.use((req, res, next) => {
   const p = req.path;
+  if (p === '/map') return res.redirect(308, '/en/map');
   let file = null;
   if (p === '/app' || p === '/app/') {
     file = soukIndex;

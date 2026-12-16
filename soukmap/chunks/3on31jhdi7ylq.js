@@ -815,12 +815,8 @@
             children: [
               "© ",
               new Date().getFullYear(),
-              " Souk Al Ahed Map. ",
-              r(
-                "All rights reserved.",
-                "Tous droits réservés.",
-                "جميع الحقوق محفوظة.",
-              ),
+              " · ",
+              "",
               " ",
               r("Map data", "Données cartographiques", "بيانات الخريطة"),
               " © OpenStreetMap.",
