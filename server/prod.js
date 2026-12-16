@@ -1,0 +1,65 @@
+/**
+ * Production helper: serves the prerendered static site from dist/ plus the
+ * Express API — the local mirror of the Vercel deployment.
+ */
+import express from 'express';
+import { fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
+import { existsSync, statSync } from 'node:fs';
+import { createApp } from './app.js';
+import { notFoundHtml } from './notfound.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const port = Number(process.env.PORT || 3001);
+
+if (!existsSync(join(dist, 'index.html'))) {
+  console.error('dist/index.html missing — run `npm run build` first.');
+  process.exit(1);
+}
+
+const app = createApp();
+
+// Prerendered pages (directory indexes + assets).
+app.use(
+  express.static(dist, {
+    index: 'index.html',
+    maxAge: '1h',
+    setHeaders(res, path) {
+      if (/\/assets\/.*\.(js|css|woff2|png|jpg|svg)$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
+  }),
+);
+
+// SoukMap client (recovered soukmap.com build) — same mapping the Vercel
+// rewrites provide: the app's root-absolute asset paths point into
+// dist/soukmap. The service worker / manifest are deliberately not mapped
+// (a root-scoped service worker would hijack the whole site).
+const soukRoot = join(dist, 'soukmap');
+const soukIndex = join(soukRoot, 'index.html');
+app.use((req, res, next) => {
+  const p = req.path;
+  let file = null;
+  if (p === '/map' || /^\/(en|fr|ar|es|de|it)\/map$/.test(p)) {
+    file = soukIndex;
+  } else if (p.startsWith('/_next/static/immutable/chunks/')) {
+    file = join(soukRoot, 'chunks', p.slice('/_next/static/immutable/chunks/'.length));
+  } else if (p.startsWith('/_next/static/immutable/media/')) {
+    file = join(soukRoot, 'public', 'media', p.slice('/_next/static/immutable/media/'.length));
+  } else if (p.startsWith('/d/')) {
+    file = join(soukRoot, 'data', p);
+  }
+  if (!file || !existsSync(file) || !statSync(file).isFile()) return next();
+  res.sendFile(file);
+});
+
+// Anything else → designed 404 (matches the Vercel fallback function).
+app.use((req, res) => {
+  res.status(404).type('html').send(notFoundHtml());
+});
+
+app.listen(port, '0.0.0.0', () => {
+  console.log(`preview: http://localhost:${port} (static + /api)`);
+});

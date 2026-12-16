@@ -1,0 +1,692 @@
+{
+ "market": {
+  "en": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Spices & pantry",
+    "desc": "A fragrant stop for local herbs and pantry favourites such as amlou and honey. Slow down and smell before you buy.",
+    "tip": "Ask what is in a blend, how it is used, and whether you can buy a small amount first."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan & care",
+    "desc": "Argan products are closely tied to the region. You may also find soaps, oils and everyday care products.",
+    "tip": "Check the label, ingredients and whether the oil is for food or cosmetic use. Don’t assume every bottle is the same."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Ceramics & craft",
+    "desc": "Colourful serving pieces, pottery and household objects make browsing as enjoyable as buying.",
+    "tip": "Check for chips and ask how a fragile piece can be wrapped for your journey."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Leather & babouches",
+    "desc": "Slippers, small leather goods and practical bags are easy to compare across several stalls.",
+    "tip": "Look at seams, finish and comfort. Compare a few pieces before settling on a price."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textiles & woven things",
+    "desc": "Scarves, cloth, baskets and home textiles bring colour without needing a big suitcase.",
+    "tip": "Ask what a textile is made from and how it should be cared for."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "A small market bite",
+    "desc": "Let your senses lead you to a pause: a drink, a sweet bite or something fresh from the day’s trade.",
+    "tip": "Ask the price and ingredients before ordering, especially if you have an allergy."
+   }
+  ],
+  "fr": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Épices & épicerie",
+    "desc": "Herbes locales et produits régionaux comme l’amlou ou le miel : prenez le temps de sentir avant d’acheter.",
+    "tip": "Demandez la composition, l’usage et s’il est possible d’en prendre une petite quantité."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan & soins",
+    "desc": "Les produits à base d’argan sont liés à la région. Vous trouverez aussi savons, huiles et soins du quotidien.",
+    "tip": "Vérifiez l’étiquette, les ingrédients et l’usage alimentaire ou cosmétique de l’huile."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Poterie & artisanat",
+    "desc": "Vaisselle colorée, poterie et objets de maison rendent la visite aussi agréable que l’achat.",
+    "tip": "Vérifiez qu’il n’y a pas d’éclat et demandez un emballage adapté au voyage."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Cuir & babouches",
+    "desc": "Babouches, petits accessoires en cuir et sacs pratiques se comparent facilement d’un étal à l’autre.",
+    "tip": "Regardez les coutures, les finitions et le confort. Comparez avant de fixer un prix."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textiles & tissages",
+    "desc": "Foulards, tissus, paniers et textiles de maison apportent de la couleur sans remplir une valise.",
+    "tip": "Demandez la matière et les conseils d’entretien."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Une petite pause gourmande",
+    "desc": "Laissez vos sens vous guider vers une pause : une boisson, une douceur ou un produit frais du jour.",
+    "tip": "Demandez le prix et les ingrédients avant de commander, surtout en cas d’allergie."
+   }
+  ],
+  "ar": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "التوابل ومؤونة المطبخ",
+    "desc": "اكتشف الأعشاب المحلية ومنتجات المنطقة مثل أملو والعسل، وتمهّل لتشمّ الروائح قبل الشراء.",
+    "tip": "اسأل عن مكونات الخلطة وطريقة استخدامها، وهل يمكنك شراء كمية صغيرة أولاً."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "الأركان والعناية",
+    "desc": "ترتبط منتجات الأركان بالمنطقة، وقد تجد أيضاً الصابون والزيوت ومنتجات العناية اليومية.",
+    "tip": "تحقق من الملصق والمكونات وما إذا كان الزيت للطعام أو للاستعمال التجميلي."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "الفخار والحرف",
+    "desc": "تجعل الأواني الملونة والفخار والأغراض المنزلية التجوّل ممتعاً حتى من دون شراء.",
+    "tip": "تحقق من سلامة القطعة واسأل عن طريقة تغليفها للسفر."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "الجلد والبلغة",
+    "desc": "يمكنك مقارنة البلغة والمنتجات الجلدية الصغيرة والحقائب العملية بين البسطات.",
+    "tip": "تفقد الخياطة والتشطيب والراحة، وقارن بين عدة قطع قبل الاتفاق على السعر."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "الأقمشة والمنسوجات",
+    "desc": "الأوشحة والأقمشة والسلال والمنسوجات المنزلية تضيف لوناً من دون أن تثقل حقيبتك.",
+    "tip": "اسأل عن نوع القماش وطريقة العناية به."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "لقمة خفيفة من السوق",
+    "desc": "اتبع حواسك وخذ استراحة مع مشروب أو حلوى أو شيء طازج من منتجات اليوم.",
+    "tip": "اسأل عن السعر والمكونات قبل الطلب، خاصةً إذا كنت تعاني من حساسية."
+   }
+  ],
+  "es": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Especias y despensa",
+    "desc": "Hierbas locales y sabores regionales como amlou y miel. Tómate tu tiempo para oler antes de comprar.",
+    "tip": "Pregunta qué contiene una mezcla, cómo se usa y si puedes comprar poca cantidad."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argán y cuidado",
+    "desc": "Los productos de argán están muy ligados a la región. También encontrarás jabones, aceites y productos de cuidado diario.",
+    "tip": "Lee la etiqueta y comprueba si el aceite es para uso alimentario o cosmético."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Cerámica y artesanía",
+    "desc": "La cerámica colorida y los objetos para el hogar hacen que curiosear sea tan agradable como comprar.",
+    "tip": "Comprueba que no haya grietas y pregunta cómo proteger la pieza para el viaje."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Cuero y babuchas",
+    "desc": "Las babuchas, los pequeños artículos de cuero y las bolsas se comparan fácilmente entre puestos.",
+    "tip": "Revisa las costuras, el acabado y la comodidad; compara antes de elegir."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textiles y tejidos",
+    "desc": "Pañuelos, telas, cestas y textiles para el hogar aportan color sin llenar la maleta.",
+    "tip": "Pregunta de qué material está hecho y cómo se cuida."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Un bocado en el mercado",
+    "desc": "Déjate guiar por los sentidos: una bebida, algo dulce o un producto fresco del día.",
+    "tip": "Pregunta el precio y los ingredientes antes de pedir, sobre todo si tienes alergias."
+   }
+  ],
+  "de": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Gewürze & Vorräte",
+    "desc": "Regionale Kräuter und Spezialitäten wie Amlou und Honig. Nimm dir Zeit zum Riechen, bevor du kaufst.",
+    "tip": "Frage nach Zutaten, Verwendung und einer kleineren Probiermenge."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan & Pflege",
+    "desc": "Arganprodukte sind eng mit der Region verbunden. Es gibt auch Seifen, Öle und Pflegeprodukte für den Alltag.",
+    "tip": "Prüfe Etikett und Zutaten sowie, ob das Öl zum Essen oder für Kosmetik gedacht ist."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Keramik & Handwerk",
+    "desc": "Buntes Geschirr, Töpferwaren und Haushaltsobjekte machen schon das Stöbern zum Erlebnis.",
+    "tip": "Prüfe die Ware auf Schäden und frage nach einer sicheren Verpackung."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Leder & Babouches",
+    "desc": "Pantoffeln, kleine Lederwaren und praktische Taschen lassen sich gut vergleichen.",
+    "tip": "Achte auf Nähte, Verarbeitung und Komfort. Vergleiche mehrere Stücke."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textilien & Gewebe",
+    "desc": "Schals, Stoffe, Körbe und Heimtextilien bringen Farbe in den Koffer, ohne viel Platz zu brauchen.",
+    "tip": "Frage nach Material und Pflegehinweisen."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Ein kleiner Imbiss",
+    "desc": "Lass dich von den Sinnen leiten: ein Getränk, etwas Süßes oder ein frisches Tagesangebot.",
+    "tip": "Frage vor der Bestellung nach Preis und Zutaten, besonders bei Allergien."
+   }
+  ],
+  "it": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Spezie e dispensa",
+    "desc": "Erbe locali e sapori regionali come amlou e miele. Prenditi tempo per annusare prima di acquistare.",
+    "tip": "Chiedi gli ingredienti, come si usa la miscela e se puoi prenderne poca quantità."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan e cura personale",
+    "desc": "I prodotti all’argan sono legati al territorio. Potresti trovare anche saponi, oli e prodotti per la cura quotidiana.",
+    "tip": "Controlla etichetta e ingredienti, e verifica se l’olio è alimentare o cosmetico."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Ceramica e artigianato",
+    "desc": "Ceramiche colorate e oggetti per la casa rendono piacevole anche solo curiosare.",
+    "tip": "Controlla che non ci siano scheggiature e chiedi come imballare la ceramica."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Pelle e babbucce",
+    "desc": "Pantofole, piccoli accessori in pelle e borse pratiche si possono confrontare tra più bancarelle.",
+    "tip": "Guarda cuciture, finiture e comodità. Confronta prima di decidere."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Tessuti e trame",
+    "desc": "Foulard, stoffe, cesti e tessili per la casa aggiungono colore senza riempire la valigia.",
+    "tip": "Chiedi di che materiale è fatto il tessuto e come si lava."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Un piccolo assaggio",
+    "desc": "Lasciati guidare dai sensi: una bevanda, un dolce o qualcosa di fresco del giorno.",
+    "tip": "Chiedi prezzo e ingredienti prima di ordinare, soprattutto in caso di allergie."
+   }
+  ]
+ },
+ "route": {
+  "en": {
+   "spices": {
+    "title": "Spices & pantry",
+    "tip": "Smell, ask what is in a blend, and compare a couple of stalls before choosing."
+   },
+   "crafts": {
+    "title": "Craft & keepsakes",
+    "tip": "Handle pieces gently, look closely at the finish, and ask about packing for the trip home."
+   },
+   "argan": {
+    "title": "Argan & care",
+    "tip": "Check the label and intended use. Ask what is inside rather than relying on a product claim."
+   },
+   "food": {
+    "title": "A little something to eat",
+    "tip": "Pause for a drink or snack; ask the price before ordering."
+   },
+   "textiles": {
+    "title": "Textiles & everyday finds",
+    "tip": "Feel the material, ask how it is made, and compare before deciding."
+   },
+   "wander": {
+    "title": "Wander by instinct",
+    "tip": "Take a relaxed loop and let the market’s everyday rhythm set the pace."
+   }
+  },
+  "fr": {
+   "spices": {
+    "title": "Épices & épicerie",
+    "tip": "Sentez, demandez la composition et comparez deux ou trois étals avant de choisir."
+   },
+   "crafts": {
+    "title": "Artisanat & souvenirs",
+    "tip": "Manipulez les objets avec soin, regardez les finitions et demandez un emballage de voyage."
+   },
+   "argan": {
+    "title": "Argan & soins",
+    "tip": "Vérifiez l’étiquette et l’usage. Demandez les ingrédients plutôt que de vous fier à une promesse."
+   },
+   "food": {
+    "title": "Une petite pause gourmande",
+    "tip": "Arrêtez-vous pour boire ou grignoter ; demandez le prix avant de commander."
+   },
+   "textiles": {
+    "title": "Textiles & trouvailles du quotidien",
+    "tip": "Touchez la matière, demandez comment elle est faite et comparez avant de choisir."
+   },
+   "wander": {
+    "title": "Flâner au gré des envies",
+    "tip": "Faites une boucle tranquille et laissez le rythme du marché guider vos pas."
+   }
+  },
+  "ar": {
+   "spices": {
+    "title": "التوابل ومؤونة المطبخ",
+    "tip": "اشتمّ الروائح، واسأل عن مكونات الخلطة، وقارن بين بضع بسطات قبل الاختيار."
+   },
+   "crafts": {
+    "title": "الحرف والهدايا",
+    "tip": "تعامل مع القطع برفق، وتفقد التشطيب، واسأل عن تغليف مناسب للرحلة."
+   },
+   "argan": {
+    "title": "الأركان والعناية",
+    "tip": "تحقق من الملصق والاستخدام، واسأل عن المكونات قبل الاعتماد على وصف المنتج."
+   },
+   "food": {
+    "title": "وجبة خفيفة لذيذة",
+    "tip": "توقف لتشرب أو تأكل شيئاً، واسأل عن السعر قبل الطلب."
+   },
+   "textiles": {
+    "title": "الأقمشة ومستلزمات الحياة اليومية",
+    "tip": "تحسس القماش واسأل عن طريقة صنعه وقارن قبل أن تقرر."
+   },
+   "wander": {
+    "title": "تجوّل حسب ما يلفت انتباهك",
+    "tip": "قم بجولة هادئة ودع إيقاع السوق اليومي يحدد سرعتك."
+   }
+  },
+  "es": {
+   "spices": {
+    "title": "Especias y despensa",
+    "tip": "Huele, pregunta qué contiene la mezcla y compara algunos puestos antes de elegir."
+   },
+   "crafts": {
+    "title": "Artesanía y recuerdos",
+    "tip": "Manipula las piezas con cuidado, revisa el acabado y pregunta cómo protegerlas para el viaje."
+   },
+   "argan": {
+    "title": "Argán y cuidado",
+    "tip": "Comprueba la etiqueta y el uso previsto. Pregunta por los ingredientes."
+   },
+   "food": {
+    "title": "Algo rico para comer",
+    "tip": "Haz una pausa para beber o picar algo; pregunta el precio antes de pedir."
+   },
+   "textiles": {
+    "title": "Textiles y hallazgos cotidianos",
+    "tip": "Toca el material, pregunta cómo se hizo y compara antes de decidir."
+   },
+   "wander": {
+    "title": "Pasear según la curiosidad",
+    "tip": "Da una vuelta tranquila y deja que el ritmo cotidiano del mercado marque el paso."
+   }
+  },
+  "de": {
+   "spices": {
+    "title": "Gewürze & Vorräte",
+    "tip": "Rieche daran, frage nach der Mischung und vergleiche ein paar Stände."
+   },
+   "crafts": {
+    "title": "Handwerk & Mitbringsel",
+    "tip": "Gehe vorsichtig mit den Stücken um, prüfe die Verarbeitung und frage nach Reiseverpackung."
+   },
+   "argan": {
+    "title": "Argan & Pflege",
+    "tip": "Prüfe Etikett und Verwendungszweck und frage nach den Zutaten."
+   },
+   "food": {
+    "title": "Eine Kleinigkeit essen",
+    "tip": "Mach eine Pause für ein Getränk oder einen Snack und frage vorher nach dem Preis."
+   },
+   "textiles": {
+    "title": "Textilien & Alltagsfunde",
+    "tip": "Fühle das Material, frage nach der Herstellung und vergleiche vor dem Kauf."
+   },
+   "wander": {
+    "title": "Der Neugier folgen",
+    "tip": "Dreh eine entspannte Runde und lass den Alltag des Markts das Tempo bestimmen."
+   }
+  },
+  "it": {
+   "spices": {
+    "title": "Spezie e dispensa",
+    "tip": "Annusa, chiedi gli ingredienti della miscela e confronta qualche bancarella."
+   },
+   "crafts": {
+    "title": "Artigianato e ricordi",
+    "tip": "Maneggia con cura, controlla le finiture e chiedi come imballare per il viaggio."
+   },
+   "argan": {
+    "title": "Argan e cura personale",
+    "tip": "Controlla etichetta e uso previsto. Chiedi gli ingredienti."
+   },
+   "food": {
+    "title": "Qualcosa da mangiare",
+    "tip": "Fermati per bere o fare uno spuntino; chiedi il prezzo prima di ordinare."
+   },
+   "textiles": {
+    "title": "Tessuti e oggetti quotidiani",
+    "tip": "Tocca il materiale, chiedi come è realizzato e confronta prima di decidere."
+   },
+   "wander": {
+    "title": "Segui la curiosità",
+    "tip": "Fai un giro rilassato e lascia che il ritmo del mercato indichi il passo."
+   }
+  }
+ },
+ "phrases": {
+  "en": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Hello · a friendly greeting"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "How much is this?"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Is the price fixed?"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Thank you very much"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "No, thank you"
+   },
+   {
+    "arabic": "واش نقدر نصوّر؟",
+    "latin": "Wash nqder nsawwer?",
+    "meaning": "May I take a photo?"
+   }
+  ],
+  "fr": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Bonjour · salut amical"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "Combien coûte ceci ?"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Le prix est-il fixe ?"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Merci beaucoup"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "Non, merci"
+   },
+   {
+    "arabic": "واش نقدر نصوّر؟",
+    "latin": "Wash nqder nsawwer?",
+    "meaning": "Puis-je prendre une photo ?"
+   }
+  ],
+  "ar": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "مرحباً · تحية ودية"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "بكم هذا؟"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "هل السعر ثابت؟"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "شكراً جزيلاً"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "لا، شكراً"
+   },
+   {
+    "arabic": "واش نقدر نصوّر؟",
+    "latin": "Wash nqder nsawwer?",
+    "meaning": "هل يمكنني التقاط صورة؟"
+   }
+  ],
+  "es": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Hola · saludo cordial"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "¿Cuánto cuesta esto?"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "¿Es un precio fijo?"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Muchas gracias"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "No, gracias"
+   },
+   {
+    "arabic": "واش نقدر نصوّر؟",
+    "latin": "Wash nqder nsawwer?",
+    "meaning": "¿Puedo hacer una foto?"
+   }
+  ],
+  "de": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Hallo · freundliche Begrüßung"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "Was kostet das?"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Ist der Preis fest?"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Vielen Dank"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "Nein, danke"
+   },
+   {
+    "arabic": "واش نقدر نصوّر؟",
+    "latin": "Wash nqder nsawwer?",
+    "meaning": "Darf ich ein Foto machen?"
+   }
+  ],
+  "it": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Ciao · saluto cordiale"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "Quanto costa?"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Il prezzo è fisso?"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Grazie mille"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "No, grazie"
+   },
+   {
+    "arabic": "واش نقدر نصوّر؟",
+    "latin": "Wash nqder nsawwer?",
+    "meaning": "Posso fare una foto?"
+   }
+  ]
+ }
+}

@@ -1,21 +1,34 @@
 {
-  "name": "souk-el-had-visitor-guide",
-  "version": "2.0.0",
+  "name": "soukalahadd",
+  "version": "3.0.0",
   "private": true,
-  "description": "A friendly, responsive visitor guide to Souk El Had in Agadir, with a private PHP/MySQL CMS outside the web root.",
+  "type": "module",
+  "description": "Souk El Had, Agadir — interactive market map, A→B walking itineraries and visitor guide. Vue 3 + Express + Supabase, deployed on Vercel.",
   "scripts": {
-    "build": "npm run fonts:copy && npm run templates:build && npm run css:build && npm run assets:sync",
-    "fonts:copy": "node scripts/copy-fonts.mjs",
-    "templates:build": "node scripts/build-templates.mjs",
-    "css:build": "tailwindcss -i ./source/tailwind.css -o ./public/assets/css/tailwind.css --minify",
-    "css:watch": "tailwindcss -i ./source/tailwind.css -o ./public/assets/css/tailwind.css --watch",
-    "assets:sync": "node scripts/build-public.mjs",
-    "preview": "node scripts/preview-server.mjs"
+    "dev": "node scripts/dev.mjs",
+    "dev:client": "vite",
+    "dev:server": "node server/dev.js",
+    "build": "npm run build:data && npm run build:client && npm run build:soukmap && npm run build:ssr && npm run build:prerender",
+    "build:data": "node scripts/build-map-data.mjs && node scripts/build-articles-index.mjs",
+    "build:map": "node scripts/build-map-data.mjs",
+    "build:articles": "node scripts/build-articles-index.mjs",
+    "build:client": "vite build",
+    "build:soukmap": "node scripts/copy-soukmap.mjs",
+    "build:ssr": "vite build --ssr src/entry-server.js",
+    "build:prerender": "node scripts/prerender.mjs",
+    "preview": "node server/prod.js",
+    "start": "node server/prod.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.54.0",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "three": "^0.187.0",
+    "vue": "^3.5.17",
+    "vue-router": "^4.5.1"
   },
   "devDependencies": {
-    "@fontsource-variable/dm-sans": "5.3.0",
-    "@fontsource-variable/noto-sans-arabic": "5.3.0",
-    "@fontsource-variable/playfair-display": "5.3.0",
-    "tailwindcss": "3.4.17"
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.1.0"
   }
 }
