@@ -550,6 +550,43 @@ img {
   margin-top: 0.3rem;
 }
 
+/* tourist hero quick chips + scroll cue */
+.hero-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.1rem 0 0.4rem;
+}
+.hero-chips .badge {
+  font-size: 0.82rem;
+  padding: 0.4em 0.9em;
+}
+.badge-link {
+  color: var(--moss-deep);
+  text-decoration: none;
+  border-color: var(--moss);
+}
+.badge-link:hover {
+  background: var(--moss);
+  color: var(--paper-light);
+}
+.hero-cue {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 1.2rem;
+  color: var(--olive);
+  animation: hero-cue-bob 2.2s ease-in-out infinite;
+}
+@keyframes hero-cue-bob {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cue { animation: none; }
+}
+
 /* ---------- stats ---------- */
 .stats {
   display: grid;
@@ -907,6 +944,14 @@ img {
   padding-top: 1.2rem;
   font-size: 0.8rem;
   color: #97a091;
+}
+.footer-admin {
+  color: rgba(252, 250, 246, 0.45);
+  text-decoration: none;
+}
+.footer-admin:hover {
+  color: rgba(252, 250, 246, 0.85);
+  text-decoration: underline;
 }
 
 /* ---------- misc ---------- */

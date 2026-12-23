@@ -95,8 +95,26 @@ const GOOGLE_MAPS =
             <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
               {{ t('hero.secondary') }}
             </RouterLink>
+            <a
+              class="btn btn-secondary"
+              href="https://www.google.com/maps/dir/?api=1&destination=30.4128,-9.5796"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ t('hero.google') }} ↗
+            </a>
           </div>
+          <ul class="hero-chips" :aria-label="t('hero.footnote')">
+            <li class="badge"><span aria-hidden="true">🕐</span> {{ t('hero.chipHours') }}</li>
+            <li class="badge"><span aria-hidden="true">💵</span> {{ t('hero.chipCash') }}</li>
+            <li>
+              <RouterLink class="badge badge-link" :to="`/${lang}/notes`">
+                <span aria-hidden="true">🗣️</span> {{ t('hero.chipPhrases') }}
+              </RouterLink>
+            </li>
+          </ul>
           <p class="hero-footnote">{{ t('hero.footnote') }}</p>
+          <span class="hero-cue" aria-hidden="true">↓</span>
         </div>
         <div class="hero-visual">
           <div class="hero-3d">

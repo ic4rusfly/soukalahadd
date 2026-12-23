@@ -1,5 +1,5 @@
 <script setup>
-import { computed, provide, watchEffect } from 'vue';
+import { computed, provide, watchEffect, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { createI18n, isLang, dirOf, DEFAULT_LANG } from './i18n/index.js';
 import SiteHeader from './components/SiteHeader.vue';
@@ -15,6 +15,44 @@ watchEffect(() => {
   if (import.meta.env.SSR) return;
   document.documentElement.lang = lang.value;
   document.documentElement.dir = dirOf(lang.value);
+});
+
+onMounted(() => {
+  if (import.meta.env.SSR) return;
+  if (location.pathname.startsWith('/admin')) return;
+
+  /* ---- Google Analytics 4 (id is set from the admin panel, no rebuild) ---- */
+  fetch('/api/public-config')
+    .then((r) => r.json())
+    .then((cfg) => {
+      const id = cfg?.ga4Id;
+      if (!id || !/^G-[A-Z0-9]+$/i.test(id)) return;
+      if (document.querySelector('script[data-ga4]')) return;
+      const s = document.createElement('script');
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+      s.async = true;
+      s.dataset.ga4 = id;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id, { anonymize_ip: true });
+    })
+    .catch(() => {});
+
+  /* ---- privacy-friendly, cookieless visit beacon (feeds /admin stats) ---- */
+  const utm = new URLSearchParams(location.search).get('utm_source') || '';
+  const payload = JSON.stringify({
+    path: location.pathname,
+    ref: document.referrer || '',
+    lang: lang.value,
+    utm,
+    screen: window.innerWidth < 640 ? 's' : window.innerWidth < 1024 ? 'm' : 'l',
+  });
+  try {
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/collect', new Blob([payload], { type: 'application/json' }));
+    else fetch('/api/collect', { method: 'POST', body: payload, keepalive: true });
+  } catch { /* stats are best-effort */ }
 });
 </script>
 

@@ -168,7 +168,18 @@
     "explainer.threedTitle": "Walk it in 3D first",
     "explainer.threedText": "Switch to the 3D view to see the alleys and gates the way you will actually walk them.",
     "explainer.googleTitle": "Coming from outside? Google Maps brings you here",
-    "explainer.googleText": "Not in the souk yet? One tap opens Google Maps directions straight to the market gates."
+    "explainer.googleText": "Not in the souk yet? One tap opens Google Maps directions straight to the market gates.",
+    "newsletter.title": "Newsletter",
+    "newsletter.intro": "Occasional news about the souk and Agadir — no spam, unsubscribe anytime.",
+    "newsletter.placeholder": "Your email",
+    "newsletter.cta": "Subscribe",
+    "newsletter.done": "Subscribed — thank you!",
+    "newsletter.error": "Could not subscribe. Try again.",
+    "hero.google": "Google Maps directions",
+    "hero.chipHours": "Open Tue–Sun · 9:00–20:00",
+    "hero.chipCash": "Bring cash — cards are rare",
+    "hero.chipPhrases": "Learn 3 words of Darija",
+    "hero.cue": "Scroll to explore"
   },
   "fr": {
     "article.further": "Pour aller plus loin :",
@@ -339,7 +350,18 @@
     "explainer.threedTitle": "Visitez d'abord en 3D",
     "explainer.threedText": "Passez en vue 3D pour voir les ruelles et les portes telles que vous les traverserez.",
     "explainer.googleTitle": "Vous venez de loin ? Google Maps vous amène ici",
-    "explainer.googleText": "Pas encore dans le souk ? Un appui ouvre l'itinéraire Google Maps jusqu'aux portes du marché."
+    "explainer.googleText": "Pas encore dans le souk ? Un appui ouvre l'itinéraire Google Maps jusqu'aux portes du marché.",
+    "newsletter.title": "Infolettre",
+    "newsletter.intro": "De temps en temps, des nouvelles du souk et d’Agadir — sans spam, désinscription à tout moment.",
+    "newsletter.placeholder": "Votre e-mail",
+    "newsletter.cta": "S'abonner",
+    "newsletter.done": "Abonnement pris en compte — merci !",
+    "newsletter.error": "Abonnement impossible. Réessayez.",
+    "hero.google": "Itinéraire Google Maps",
+    "hero.chipHours": "Ouvert mar.–dim. · 9 h–20 h",
+    "hero.chipCash": "Prévoyez du liquide — peu de cartes",
+    "hero.chipPhrases": "Apprenez 3 mots de darija",
+    "hero.cue": "Défiler pour explorer"
   },
   "ar": {
     "article.further": "للمزيد من المعلومات:",
@@ -510,7 +532,18 @@
     "explainer.threedTitle": "تجوّل أولًا في ثلاثة أبعاد",
     "explainer.threedText": "انتقل إلى العرض ثلاثي الأبعاد لترى الأزقة والأبواب كما ستسلكها فعليًا.",
     "explainer.googleTitle": "قادم من خارج السوق؟ خرائط جوجل توصلك إلى هنا",
-    "explainer.googleText": "لست في السوق بعد؟ بلمسة واحدة تُفتح إرشادات خرائط جوجل وصولًا إلى أبواب السوق."
+    "explainer.googleText": "لست في السوق بعد؟ بلمسة واحدة تُفتح إرشادات خرائط جوجل وصولًا إلى أبواب السوق.",
+    "newsletter.title": "النشرة البريدية",
+    "newsletter.intro": "أخبار السوق وأكادير من وقت لآخر — بدون إزعاج، ويمكنك إلغاء الاشتراك متى شئت.",
+    "newsletter.placeholder": "بريدك الإلكتروني",
+    "newsletter.cta": "اشترك",
+    "newsletter.done": "تم الاشتراك — شكرًا لك!",
+    "newsletter.error": "تعذر الاشتراك. حاول مرة أخرى.",
+    "hero.google": "اتجاهات خرائط جوجل",
+    "hero.chipHours": "مفتوح الثلاثاء–الأحد · 9:00–20:00",
+    "hero.chipCash": "احمل نقودًا نقدية — البطاقة نادرة",
+    "hero.chipPhrases": "تعلّم 3 كلمات من الدارجة",
+    "hero.cue": "مرّر للاستكشاف"
   },
   "es": {
     "article.further": "Para saber más:",
@@ -681,7 +714,18 @@
     "explainer.threedTitle": "Recorre primero en 3D",
     "explainer.threedText": "Cambia a la vista 3D para ver los callejones y las puertas tal como los recorrerás.",
     "explainer.googleTitle": "¿Vienes desde fuera? Google Maps te trae aquí",
-    "explainer.googleText": "¿Aún no estás en el zoco? Un toque abre las indicaciones de Google Maps hasta las puertas del mercado."
+    "explainer.googleText": "¿Aún no estás en el zoco? Un toque abre las indicaciones de Google Maps hasta las puertas del mercado.",
+    "newsletter.title": "Boletín",
+    "newsletter.intro": "Noticias ocasionales del zoco y Agadir — sin spam, cancela cuando quieras.",
+    "newsletter.placeholder": "Tu correo",
+    "newsletter.cta": "Suscribirse",
+    "newsletter.done": "¡Suscrito, gracias!",
+    "newsletter.error": "No se pudo suscribir. Inténtalo de nuevo.",
+    "hero.google": "Google Maps directions",
+    "hero.chipHours": "Abierto mar.–dom. · 9:00–20:00",
+    "hero.chipCash": "Lleva efectivo — poco uso de tarjeta",
+    "hero.chipPhrases": "Aprende 3 palabras de dariya",
+    "hero.cue": "Desliza para explorar"
   },
   "de": {
     "article.further": "Weiterführende Informationen:",
@@ -852,7 +896,18 @@
     "explainer.threedTitle": "Erst im 3D-Rundgang erkunden",
     "explainer.threedText": "Wechsle in die 3D-Ansicht, um Gassen und Tore so zu sehen, wie du sie wirklich gehst.",
     "explainer.googleTitle": "Von außerhalb unterwegs? Google Maps bringt dich hin",
-    "explainer.googleText": "Noch nicht im Souk? Ein Tipp öffnet die Google-Maps-Route direkt zu den Toren des Marktes."
+    "explainer.googleText": "Noch nicht im Souk? Ein Tipp öffnet die Google-Maps-Route direkt zu den Toren des Marktes.",
+    "newsletter.title": "Newsletter",
+    "newsletter.intro": "Gelegentliche Nachrichten über Souk und Agadir — kein Spam, jederzeit abbestellbar.",
+    "newsletter.placeholder": "Deine E-Mail",
+    "newsletter.cta": "Abonnieren",
+    "newsletter.done": "Abonniert — danke!",
+    "newsletter.error": "Abonnement fehlgeschlagen. Bitte erneut versuchen.",
+    "hero.google": "Google-Maps-Route",
+    "hero.chipHours": "Offen Di.–So. · 9:00–20:00",
+    "hero.chipCash": "Bargeld mitbringen — Karten selten",
+    "hero.chipPhrases": "Lerne 3 Wörter Darija",
+    "hero.cue": "Weiter scrollen"
   },
   "it": {
     "article.further": "Per approfondire:",
@@ -1023,6 +1078,17 @@
     "explainer.threedTitle": "Prima una passeggiata in 3D",
     "explainer.threedText": "Passa alla vista 3D per vedere vicoli e porte così come li camminerai.",
     "explainer.googleTitle": "Arrivi da fuori? Google Maps ti porta qui",
-    "explainer.googleText": "Non sei ancora al souk? Un tocco apre le indicazioni di Google Maps fino alle porte del mercato."
+    "explainer.googleText": "Non sei ancora al souk? Un tocco apre le indicazioni di Google Maps fino alle porte del mercato.",
+    "newsletter.title": "Newsletter",
+    "newsletter.intro": "Notizie occasionali sul souk e Agadir — niente spam, disiscriviti quando vuoi.",
+    "newsletter.placeholder": "La tua e-mail",
+    "newsletter.cta": "Iscriviti",
+    "newsletter.done": "Iscritto — grazie!",
+    "newsletter.error": "Iscrizione non riuscita. Riprova.",
+    "hero.google": "Indicazioni Google Maps",
+    "hero.chipHours": "Aperto mar.–dom. · 9:00–20:00",
+    "hero.chipCash": "Porta contanti — carte rare",
+    "hero.chipPhrases": "Impara 3 parole di darija",
+    "hero.cue": "Scorri per esplorare"
   }
 }

@@ -4,21 +4,59 @@
   "framework": null,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/map", "destination": "/en/map", "statusCode": 308 }
+    {
+      "source": "/map",
+      "destination": "/en/map",
+      "statusCode": 308
+    },
+    {
+      "source": "/:lang(en|fr|ar|es|de|it)/admin",
+      "destination": "/admin",
+      "statusCode": 308
+    }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/app", "destination": "/soukmap/index.html" },
-    { "source": "/_next/static/immutable/chunks/(.*)", "destination": "/soukmap/chunks/$1" },
-    { "source": "/_next/static/immutable/media/(.*)", "destination": "/soukmap/public/media/$1" },
-    { "source": "/d/(.*)", "destination": "/soukmap/data/d/$1" },
-    { "source": "/(.*)", "destination": "/api" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/app",
+      "destination": "/soukmap/index.html"
+    },
+    {
+      "source": "/_next/static/immutable/chunks/(.*)",
+      "destination": "/soukmap/chunks/$1"
+    },
+    {
+      "source": "/_next/static/immutable/media/(.*)",
+      "destination": "/soukmap/public/media/$1"
+    },
+    {
+      "source": "/d/(.*)",
+      "destination": "/soukmap/data/d/$1"
+    },
+    {
+      "source": "/admin",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/:lang(en|fr|ar|es|de|it)/news/:slug",
+      "destination": "/shell.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
