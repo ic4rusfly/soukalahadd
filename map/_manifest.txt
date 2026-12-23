@@ -1,0 +1,28 @@
+200	15080	text/html; charset=utf-8	/
+200	2058	application/javascript; charset=utf-8	/_next/static/immutable/chunks/0-6dt2htor4qv.js
+200	552	application/javascript; charset=utf-8	/_next/static/immutable/chunks/04acmh3l7u-5l.js
+200	2238	application/javascript; charset=utf-8	/_next/static/immutable/chunks/06x1ga6uoe2_s.js
+200	112594	application/javascript; charset=utf-8	/_next/static/immutable/chunks/0c0hxoamwjsbw.js
+200	2203	application/javascript; charset=utf-8	/_next/static/immutable/chunks/0dl7nu27j6uir.js
+200	2238	application/javascript; charset=utf-8	/_next/static/immutable/chunks/0id9ija3qlkxb.js
+200	3939	application/javascript; charset=utf-8	/_next/static/immutable/chunks/0p1i7ldcr73wh.js
+200	3705	application/javascript; charset=utf-8	/_next/static/immutable/chunks/1pf1wrq22ppow.js
+200	175887	application/javascript; charset=utf-8	/_next/static/immutable/chunks/1s4lzqxjn--x3.js
+200	32242	application/javascript; charset=utf-8	/_next/static/immutable/chunks/1wzrimtqkb5lh.js
+200	54698	application/javascript; charset=utf-8	/_next/static/immutable/chunks/22ndbpjdldbr1.js
+200	234898	application/javascript; charset=utf-8	/_next/static/immutable/chunks/25u4mxc8fhwqs.js
+200	63634	text/css; charset=utf-8	/_next/static/immutable/chunks/261ua6-dki4qn.css
+200	14377	application/javascript; charset=utf-8	/_next/static/immutable/chunks/2corl6wyj4669.js
+200	655067	application/javascript; charset=utf-8	/_next/static/immutable/chunks/2qcbv_1n5wfme.js
+200	3863	text/css; charset=utf-8	/_next/static/immutable/chunks/2u9zf9b0yt2w-.css
+200	19899	application/javascript; charset=utf-8	/_next/static/immutable/chunks/2vbwgvf2eu3an.js
+200	38680	application/javascript; charset=utf-8	/_next/static/immutable/chunks/3omcm7y3hbp42.js
+200	162405	application/javascript; charset=utf-8	/_next/static/immutable/chunks/3qisnfbkl8c3v.js
+200	18637	application/javascript; charset=utf-8	/_next/static/immutable/chunks/41pm4yi436i-f.js
+200	30525	application/javascript; charset=utf-8	/_next/static/immutable/chunks/42-1ir1v4h_qz.js
+200	10572	text/css; charset=utf-8	/_next/static/immutable/chunks/44ioy7k0geuqh.css
+200	9718	application/javascript; charset=utf-8	/_next/static/immutable/chunks/turbopack-3rqq7j395xg_5.js
+200	2294	image/png	/apple-icon.png
+200	2337	image/vnd.microsoft.icon	/favicon.ico
+200	497	image/svg+xml	/icon.svg
+200	1433	application/manifest+json; charset=utf-8	/manifest.webmanifest
