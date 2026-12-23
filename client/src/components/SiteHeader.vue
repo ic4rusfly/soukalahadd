@@ -17,6 +17,7 @@ watch(
 
 const links = [
   { to: '/visit', key: 'nav.visit', name: 'visit' },
+  { to: '/news', key: 'news.nav', name: 'news' },
   { to: '/finds', key: 'nav.finds', name: 'finds' },
   { to: '/explore', key: 'nav.explore', name: 'explore' },
   { to: '/notes', key: 'nav.notes', name: 'notes' },

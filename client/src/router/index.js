@@ -15,6 +15,9 @@ import FaqPage from '../pages/FaqPage.vue';
 import PrivacyPage from '../pages/PrivacyPage.vue';
 import TermsPage from '../pages/TermsPage.vue';
 import ArticlePage from '../pages/ArticlePage.vue';
+import NewsPage from '../pages/NewsPage.vue';
+import NewsArticlePage from '../pages/NewsArticlePage.vue';
+import AdminPage from '../pages/AdminPage.vue';
 import NotFoundPage from '../pages/NotFoundPage.vue';
 
 const L = '(en|fr|ar|es|de|it)';
@@ -26,8 +29,12 @@ export function createAppRouter() {
     history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
     routes: [
       { path: '/', name: 'gateway', component: GatewayPage },
+      // Admin panel — client-rendered only, never prerendered, noindex.
+      { path: '/admin', name: 'admin', component: AdminPage, meta: { admin: true } },
       { path: `/:lang${L}`, name: 'home', component: HomePage },
       { path: `/:lang${L}/map`, name: 'map', component: MapPage },
+      { path: `/:lang${L}/news`, name: 'news', component: NewsPage },
+      { path: `/:lang${L}/news/:slug`, name: 'news-article', component: NewsArticlePage },
       { path: `/:lang${L}/visit`, name: 'visit', component: VisitPage },
       { path: `/:lang${L}/finds`, name: 'finds', component: FindsPage },
       { path: `/:lang${L}/explore`, name: 'explore', component: ExplorePage },

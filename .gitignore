@@ -8,3 +8,6 @@ dist-ssr/
 .DS_Store
 .vercel
 npm-debug.log*
+
+# local admin fallback store
+server/data/admin/

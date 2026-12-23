@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const port = Number(process.env.PORT || 3001);
 
-if (!existsSync(join(dist, 'index.html'))) {
+if (!existsSync(join(dist, 'shell.html'))) {
   console.error('dist/index.html missing — run `npm run build` first.');
   process.exit(1);
 }
@@ -55,6 +55,19 @@ app.use((req, res, next) => {
   }
   if (!file || !existsSync(file) || !statSync(file).isFile()) return next();
   res.sendFile(file);
+});
+
+// Dynamic news articles (created in the admin panel after the build) are
+// not prerendered — serve the SPA shell and let the client fetch the API.
+const newsSlug = /^\/(en|fr|ar|es|de|it)\/news\/([\w-]+)$/;
+const adminPath = /^\/admin$/;
+const adminLangPath = /^\/(en|fr|ar|es|de|it)\/admin$/;
+app.use((req, res, next) => {
+  if (adminLangPath.test(req.path)) return res.redirect(308, '/admin');
+  if ((newsSlug.test(req.path) || adminPath.test(req.path)) && existsSync(join(dist, 'shell.html'))) {
+    return res.sendFile(join(dist, 'shell.html'));
+  }
+  next();
 });
 
 // Anything else → designed 404 (matches the Vercel fallback function).

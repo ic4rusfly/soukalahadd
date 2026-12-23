@@ -9,7 +9,7 @@
  */
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
-import zoneStyle from '../../../soukmap/data/zone-style.json';
+import zoneStyle from '../data/zone-style.json';
 import gates from '../data/gates.json';
 
 const { t } = useI18n();

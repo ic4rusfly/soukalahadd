@@ -21,6 +21,10 @@ if (!existsSync(templatePath)) {
   process.exit(1);
 }
 const template = readFileSync(templatePath, 'utf8');
+// Preserve the Vite SPA shell — dist/index.html is overwritten by the
+// language gateway below, but client-rendered routes (/admin, dynamic news
+// slugs) still need the real shell to mount from.
+writeFileSync(join(dist, 'shell.html'), template);
 
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
 if (!existsSync(ssrEntry)) {
@@ -30,6 +34,10 @@ if (!existsSync(ssrEntry)) {
 const { render } = await import(pathToFileURL(ssrEntry).href);
 
 const articles = JSON.parse(readFileSync(join(root, 'client/src/data/articles-index.json'), 'utf8'));
+let publications = [];
+try {
+  publications = JSON.parse(readFileSync(join(root, 'client/src/data/publications-index.json'), 'utf8'));
+} catch { /* no seed publications yet */ }
 
 /* ---------- template filling ---------- */
 function fill(page) {
@@ -68,8 +76,11 @@ for (const lang of PAGE_LANG_CODES) {
 for (const a of articles) {
   urls.push(a.path);
 }
+for (const p of publications) {
+  for (const lang of PAGE_LANG_CODES) urls.push(`/${lang}/news/${p.slug}`);
+}
 
-console.log(`prerender: ${urls.length} pages (${PAGE_LANG_CODES.length} langs × ${STATIC_PATHS.length} static + ${articles.length} articles)`);
+console.log(`prerender: ${urls.length} pages (${PAGE_LANG_CODES.length} langs × ${STATIC_PATHS.length} static + ${articles.length} articles + ${publications.length * PAGE_LANG_CODES.length} publications)`);
 
 /* ---------- render loop ---------- */
 let ok = 0;
@@ -177,6 +188,9 @@ for (const lang of PAGE_LANG_CODES) {
 }
 for (const a of articles) {
   urlEntries.push({ path: a.path, langs: ARTICLE_LANG_CODES });
+}
+for (const p of publications) {
+  for (const lang of PAGE_LANG_CODES) urlEntries.push({ path: `/${lang}/news/${p.slug}`, langs: PAGE_LANG_CODES });
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

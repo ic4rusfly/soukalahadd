@@ -81,6 +81,28 @@ Set `VITE_SITE_URL` (build-time) to the canonical domain so canonical,
 hreflang and sitemap URLs are correct — production uses
 `https://soukalahad.vercel.app`.
 
+### Admin panel (`/admin`)
+
+Multi-user admin (roles: admin / editor) secured by scrypt-hashed passwords,
+server-side sessions (HttpOnly cookie + CSRF), escalating lockout on failed
+logins (30 s → 15 min) and honeypot + timing antibot.
+
+First run — pick one:
+
+```bash
+# local / one-off:
+node scripts/seed-admin.mjs you@example.com "a-long-password" "Your Name" admin
+# or on Vercel: set env vars ADMIN_BOOTSTRAP_EMAIL + ADMIN_BOOTSTRAP_PASSWORD
+# (≥ 10 chars) and simply log in once — the account is created on first use.
+```
+
+Inside: statistics (privacy-friendly, cookieless first-party beacon + optional
+GA4 id injected at runtime), publications (multi-language news/history/culture
+posts, draft → published), mailing subscribers + SMTP scaffold, users and
+settings. Data lives in Supabase tables (`supabase/migrations/0002_admin.sql`)
+when `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` are set, in `server/data/admin/`
+(gitignored) otherwise.
+
 ### Supabase
 
 With `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` set, saved itineraries

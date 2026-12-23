@@ -9,14 +9,16 @@
     "dev:client": "vite",
     "dev:server": "node server/dev.js",
     "build": "npm run build:data && npm run build:client && npm run build:soukmap && npm run build:ssr && npm run build:prerender",
-    "build:data": "node scripts/build-articles-index.mjs",
+    "build:data": "node scripts/build-articles-index.mjs && node scripts/build-publications-index.mjs",
     "build:articles": "node scripts/build-articles-index.mjs",
     "build:client": "vite build",
     "build:soukmap": "node scripts/copy-soukmap.mjs",
     "build:ssr": "vite build --ssr src/entry-server.js",
     "build:prerender": "node scripts/prerender.mjs",
     "preview": "node server/prod.js",
-    "start": "node server/prod.js"
+    "start": "node server/prod.js",
+    "build:publications": "node scripts/build-publications-index.mjs",
+    "seed:admin": "node scripts/seed-admin.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.54.0",
