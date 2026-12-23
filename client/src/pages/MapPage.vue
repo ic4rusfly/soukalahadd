@@ -12,7 +12,7 @@
  * For visitors who are not in the souk yet, a floating button hands them
  * over to Google Maps directions straight to the market centre.
  */
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs } from '../composables/useSeo.js';
@@ -33,11 +33,16 @@ useSeo({
   ],
 });
 
-onMounted(() => {
+function mapLang(l) {
+  return ['en', 'fr', 'ar'].includes(l) ? l : 'en';
+}
+
+function bootMap() {
   // The map app reads this key on boot — follow the site's language when it
   // is one the app speaks (en/fr/ar), otherwise the app falls back to en.
+  // The in-app language selector is hidden; the site is the single source.
   try {
-    localStorage.setItem('soukmap-lang', ['en', 'fr', 'ar'].includes(lang.value) ? lang.value : 'en');
+    localStorage.setItem('soukmap-lang', mapLang(lang.value));
   } catch {
     /* private mode — the app falls back to the browser language */
   }
@@ -47,6 +52,20 @@ onMounted(() => {
     .map((k) => `${k}=${encodeURIComponent(String(route.query[k]))}`)
     .join('&');
   src.value = '/app' + (qs ? `?${qs}` : '');
+}
+
+onMounted(bootMap);
+
+// Switching the site language while on the map page reloads the app so the
+// UI language follows without leaving the page.
+watch(lang, (l) => {
+  src.value = '';
+  requestAnimationFrame(() => {
+    try {
+      localStorage.setItem('soukmap-lang', mapLang(l));
+    } catch { /* ignore */ }
+    src.value = `/app?lang=${l}`;
+  });
 });
 </script>
 
