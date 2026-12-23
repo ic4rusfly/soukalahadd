@@ -10,6 +10,8 @@ import VisitPage from '../pages/VisitPage.vue';
 import FindsPage from '../pages/FindsPage.vue';
 import ExplorePage from '../pages/ExplorePage.vue';
 import NotesPage from '../pages/NotesPage.vue';
+import GalleryPage from '../pages/GalleryPage.vue';
+import PocketGuidePage from '../pages/PocketGuidePage.vue';
 import TopicPage from '../pages/TopicPage.vue';
 import FaqPage from '../pages/FaqPage.vue';
 import PrivacyPage from '../pages/PrivacyPage.vue';
@@ -39,6 +41,8 @@ export function createAppRouter() {
       { path: `/:lang${L}/finds`, name: 'finds', component: FindsPage },
       { path: `/:lang${L}/explore`, name: 'explore', component: ExplorePage },
       { path: `/:lang${L}/notes`, name: 'notes', component: NotesPage },
+      { path: `/:lang${L}/gallery`, name: 'gallery', component: GalleryPage },
+      { path: `/:lang${L}/pocket-guide`, name: 'pocket-guide', component: PocketGuidePage },
       { path: `/:lang${L}/history`, name: 'history', component: TopicPage, meta: { topic: 'history' } },
       { path: `/:lang${L}/culture`, name: 'culture', component: TopicPage, meta: { topic: 'culture' } },
       { path: `/:lang${L}/agriculture`, name: 'agriculture', component: TopicPage, meta: { topic: 'agriculture' } },

@@ -65,5 +65,12 @@ export function createI18n(langRef) {
     return g[langRef.value] || g.en || []
   }
 
-  return { lang, dir, t, tp, tlist, structured }
+  /** tarr('pocket.essentials') — language-aware flat array from pages.json. */
+  const tarr = (key) => {
+    const d = dict(langRef.value)
+    const v = d[key]
+    return Array.isArray(v) ? v : (Array.isArray(pages.en[key]) ? pages.en[key] : [])
+  }
+
+  return { lang, dir, t, tp, tlist, tarr, structured }
 }

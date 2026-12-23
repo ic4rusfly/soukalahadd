@@ -123,6 +123,80 @@ export function breadcrumbJsonld(items) {
   };
 }
 
+/** FAQPage JSON-LD: faqs = [{ q, a }] (plain text, already stripped). */
+const ROUTE_SLUGS = ['souk-el-ahed-90-minute-express-route', 'souk-el-ahed-food-stalls-tasting-route'];
+const ROUTE_TIMES = { 'souk-el-ahed-90-minute-express-route': 'PT1H30M', 'souk-el-ahed-food-stalls-tasting-route': 'PT2H' };
+
+function stripMd(s) {
+  return s
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_#>]+/g, '')
+    .trim();
+}
+
+/** Parse a route article's numbered steps → HowTo JSON-LD (format A: "**0:00 — Name.** text", format B: "1. **Name** — text"). */
+export function howtoJsonld(slug, name, md) {
+  if (!ROUTE_SLUGS.includes(slug) || !md) return null;
+  const steps = [];
+  for (const raw of md.split('\n')) {
+    const line = raw.trim();
+    let m = line.match(/^\*\*(\d[\d:]*\s*[—-]\s*[^.*]+?)\.\*\*\s*(.+)$/);
+    if (m) { steps.push({ name: m[1].trim(), text: stripMd(m[2]) }); continue; }
+    m = line.match(/^(\d+)\.\s*\*\*([^*]+)\*\*\s*[—-]\s*(.+)$/);
+    if (m) { steps.push({ name: m[2].trim(), text: stripMd(m[3]) }); }
+  }
+  if (steps.length < 3) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    ...(ROUTE_TIMES[slug] ? { totalTime: ROUTE_TIMES[slug] } : {}),
+    inLanguage: undefined,
+    step: steps.map((s) => ({ '@type': 'HowToStep', name: s.name, text: s.text })),
+  };
+}
+
+export function localBusinessJsonld() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': 'https://soukalahad.vercel.app/#souk-el-had',
+    name: 'Souk El Had d\u2019Agadir',
+    alternateName: ['Souk Al Ahed', 'Souk El Had Agadir', 'سوق الأحد أكادير'],
+    description: 'The largest covered market in Agadir — 13 sections behind numbered gates, spices, argan oil, silver, crafts and street food. Closed Mondays.',
+    url: 'https://soukalahad.vercel.app/',
+    image: 'https://soukalahad.vercel.app/assets/images/pwa-icon-512.png',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Agadir',
+      addressRegion: 'Souss-Massa',
+      addressCountry: 'MA',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 30.4128, longitude: -9.5796 },
+    openingHoursSpecification: [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '09:00',
+      closes: '20:00',
+    }],
+    priceRange: '$$',
+  };
+}
+
+export function faqJsonld(faqs) {
+  if (!faqs || !faqs.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.slice(0, 10).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
 /** Standard crumbs: Home → …tail. */
 export function crumbs(lang, t, tail = []) {
   const items = [{ name: t('brand.aria'), path: `/${lang}` }];

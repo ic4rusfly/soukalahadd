@@ -8,7 +8,7 @@
 import { ref, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
-import { useSeo, breadcrumbJsonld, crumbs } from '../composables/useSeo.js';
+import { useSeo, breadcrumbJsonld, crumbs, faqJsonld, howtoJsonld } from '../composables/useSeo.js';
 import { renderMarkdown } from '../lib/tinymd.js';
 import { PAGE_LANGS } from '../config.js';
 
@@ -18,6 +18,45 @@ const { t, lang } = useI18n();
 const route = useRoute();
 const slug = String(route.params.slug || '');
 
+/* GEO: parse the « Practical questions » section of a body into Q/A pairs. */
+const Q_HEADS = [
+  'Practical questions', 'Questions pratiques', 'أسئلة عملية',
+  'Preguntas prácticas', 'Praktische Fragen', 'Domande pratiche',
+];
+function stripMd(s) {
+  return String(s || '')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '$1')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1')
+    .replace(/[*_>#`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function extractFaqs(md) {
+  const body = String(md || '');
+  let idx = -1;
+  for (const h of Q_HEADS) {
+    const i = body.indexOf(`**${h}**`);
+    if (i >= 0) { idx = i; break; }
+  }
+  if (idx < 0) return [];
+  const section = body.slice(idx).split(/\n###\s|\n##\s/)[0];
+  const lines = section.split(/\r?\n/);
+  const faqs = [];
+  let q = null; let a = [];
+  for (const line of lines) {
+    // Questions render as **Question?** followed by the answer (same line or next).
+    const m = line.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+    if (m) {
+      if (q && a.length) faqs.push({ q: stripMd(q), a: stripMd(a.join(' ')) });
+      q = m[1]; a = m[2] ? [m[2]] : [];
+    } else if (q && line.trim()) {
+      a.push(line);
+    }
+  }
+  if (q && a.length) faqs.push({ q: stripMd(q), a: stripMd(a.join(' ')) });
+  return faqs.filter((f) => f.q && f.a && f.q !== 'Practical questions' && !Q_HEADS.includes(f.q));
+}
+
 const seedPub = seedPubs.find((p) => p.slug === slug) || null;
 const pub = ref(seedPub);
 const notFound = ref(!seedPub);
@@ -25,6 +64,8 @@ const notFound = ref(!seedPub);
 function setSeo(p, l) {
   const title = p.title?.[l] || p.title?.en || t('news.title');
   const excerpt = p.excerpt?.[l] || p.excerpt?.en || t('news.description');
+  const body = p.body_md?.[l] || p.body_md?.en || '';
+  const faqs = extractFaqs(body);
   useSeo({
     title: `${title} · Souk El Had`,
     description: excerpt,
@@ -32,7 +73,20 @@ function setSeo(p, l) {
     type: 'article',
     jsonld: [
       breadcrumbJsonld(crumbs(lang.value, t, [{ name: title, path: `/${lang.value}/news/${slug}` }])),
-    ],
+      faqJsonld(faqs),
+      howtoJsonld(slug, title, body),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description: excerpt,
+        inLanguage: lang.value,
+        ...(p.published_at ? { datePublished: p.published_at } : {}),
+        image: p.cover_image ? `https://soukalahad.vercel.app${p.cover_image}` : undefined,
+        mainEntityOfPage: `/${lang.value}/news/${slug}`,
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.article-body > p:first-of-type'] },
+      },
+    ].filter(Boolean),
   });
 }
 

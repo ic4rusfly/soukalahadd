@@ -53,6 +53,8 @@
   --saffron: #f0bb66;
   --line: rgba(36, 41, 33, 0.14);
   --line-strong: rgba(36, 41, 33, 0.28);
+  --on-accent: #fcfaf6;
+  --link: #34483a;
   --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --page-width: 1240px;
@@ -61,6 +63,28 @@
   --radius: 14px;
   --radius-lg: 22px;
   --header-h: 62px;
+}
+
+/* ---------- dark theme (night medina) ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #201c16;
+  --paper-deep: #282319;
+  --paper-light: #2f2a21;
+  --ink: #f0e7d4;
+  --ink-soft: #b3a78e;
+  --moss: #46584a;
+  --moss-deep: #2e4233;
+  --olive: #a9ad83;
+  --terracotta: #d97f5b;
+  --terracotta-deep: #b95b3f;
+  --saffron: #f2c87e;
+  --line: rgba(240, 231, 212, 0.14);
+  --line-strong: rgba(240, 231, 212, 0.3);
+  --on-accent: #f7efe0;
+  --link: #a5c0a5;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 10px 34px rgba(0, 0, 0, 0.4);
 }
 
 [dir='rtl'] {
@@ -118,7 +142,7 @@ p {
 }
 
 a {
-  color: var(--moss);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -172,7 +196,7 @@ img {
   gap: 0.5em;
   border: 1px solid transparent;
   background: var(--moss);
-  color: var(--paper-light);
+  color: var(--on-accent);
   font: inherit;
   font-size: 0.94rem;
   font-weight: 600;
@@ -187,7 +211,7 @@ img {
 }
 .btn:hover {
   background: var(--moss-deep);
-  color: var(--paper-light);
+  color: var(--on-accent);
   transform: translateY(-1px);
   box-shadow: var(--shadow-soft);
 }
@@ -287,7 +311,7 @@ img {
 }
 .nav-link.router-link-active {
   background: var(--moss);
-  color: var(--paper-light);
+  color: var(--on-accent);
 }
 .nav-cta {
   margin-inline-start: 0.4rem;
@@ -311,6 +335,33 @@ img {
   height: 2px;
   background: var(--ink);
 }
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover {
+  background: var(--paper-deep);
+  border-color: var(--ink-soft);
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.theme-toggle .icon-sun { display: none; }
+[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
+[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
 
 /* ---------- language switch ---------- */
 .lang-switch {
@@ -360,7 +411,7 @@ img {
 }
 .lang-option.active {
   background: var(--moss);
-  color: var(--paper-light);
+  color: var(--on-accent);
 }
 
 /* ---------- sections ---------- */
@@ -506,7 +557,7 @@ img {
   font-weight: 600;
   font-size: 0.9rem;
   background: var(--moss-deep);
-  color: var(--paper-light);
+  color: var(--on-accent);
   border-radius: 999px;
   padding: 0.55em 1.1em;
   cursor: pointer;
@@ -523,7 +574,7 @@ img {
   inset-inline-start: -12px;
   bottom: -18px;
   background: var(--moss-deep);
-  color: var(--paper-light);
+  color: var(--on-accent);
   border-radius: 18px;
   padding: 0.9rem 1.2rem;
   box-shadow: var(--shadow-soft);
@@ -564,13 +615,13 @@ img {
   padding: 0.4em 0.9em;
 }
 .badge-link {
-  color: var(--moss-deep);
+  color: var(--link);
   text-decoration: none;
   border-color: var(--moss);
 }
 .badge-link:hover {
   background: var(--moss);
-  color: var(--paper-light);
+  color: var(--on-accent);
 }
 .hero-cue {
   display: inline-block;
@@ -616,7 +667,7 @@ img {
 .page-head {
   padding: clamp(1.9rem, 4vw, 3rem) 0 clamp(1.1rem, 2.6vw, 1.8rem);
   background:
-    linear-gradient(180deg, rgba(52, 72, 58, 0.07), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--moss) 9%, transparent), transparent 70%),
     var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -736,7 +787,7 @@ img {
 .chip.active {
   background: var(--moss);
   border-color: var(--moss);
-  color: var(--paper-light);
+  color: var(--on-accent);
 }
 
 /* integrated Souk Al Ahed Map page: the app fills the viewport under the header */
@@ -785,7 +836,7 @@ img {
 .map-google-cta:hover {
   background: var(--moss);
   border-color: var(--moss);
-  color: var(--paper-light);
+  color: var(--on-accent);
 }
 .map-google-cta:hover svg {
   fill: var(--paper-light);
@@ -952,6 +1003,78 @@ img {
 .footer-admin:hover {
   color: rgba(252, 250, 246, 0.85);
   text-decoration: underline;
+}
+
+/* ---------- gallery ---------- */
+.gallery-grid {
+  columns: 3 260px;
+  column-gap: 1.2rem;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin: 0 0 1.2rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gallery-item img {
+  width: 100%;
+  display: block;
+}
+.gallery-item figcaption {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.gallery-item figcaption small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+/* ---------- pocket guide ---------- */
+.pocket-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.pocket-sheet h2 {
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0.5rem;
+}
+.pocket-sheet h2:first-child { margin-top: 0; }
+.pocket-sheet ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pocket-sheet li { margin: 0.35rem 0; }
+.pocket-phrases li span { display: block; color: var(--ink-soft); font-size: 0.9rem; }
+.pocket-map { color: var(--ink-soft); font-size: 0.9rem; margin-top: 1rem; }
+
+@media print {
+  body { background: #fff !important; }
+  .site-header, .site-footer, .pocket-head .pocket-print, .pocket-head .pocket-hint,
+  nav, .hero, footer { display: none !important; }
+  .pocket-sheet {
+    border: none;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    max-width: none;
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pocket-sheet, .pocket-sheet * { color: #000 !important; }
+  .page-head { display: none; }
 }
 
 /* ---------- misc ---------- */

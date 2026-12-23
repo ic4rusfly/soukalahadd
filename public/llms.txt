@@ -1,0 +1,67 @@
+# Souk El Had Agadir — Visitor Guide
+
+> Practical, multilingual visitor guide to Souk El Had (Souk Al Ahed), the great
+> covered market of Agadir, Morocco — plus the history of Agadir (Portuguese
+> fort 1505, sugar route, 1960 earthquake), Agadir Oufella, the argan economy
+> of Souss-Massa, and day trips across the region. 34 in-depth articles in six
+> languages: English, French, Arabic, Spanish, German, Italian.
+
+Site: https://soukalahad.vercel.app
+Languages: en (https://soukalahad.vercel.app/en), fr (https://soukalahad.vercel.app/fr), ar (https://soukalahad.vercel.app/ar), es (https://soukalahad.vercel.app/es), de (https://soukalahad.vercel.app/de), it (https://soukalahad.vercel.app/it) — every article exists in all six.
+Interactive map of the souk (zones, 13 numbered gates, routes): https://soukalahad.vercel.app/en/map
+Facts: open Tuesday–Sunday ~9:00–20:00, closed Mondays; 13 hectares, 13 gates
+named after Moroccan cities; built during the post-1960-earthquake reconstruction;
+bring cash; bargaining is expected for goods (about two thirds of the first price).
+
+## Articles
+
+### History of Agadir
+- [The 1913 landing and the protectorate years: how modern Agadir was drawn](https://soukalahad.vercel.app/en/news/agadir-1913-protectorate-years): A French naval landing in 1913, a new European port next to a fishing village, and the street grid that the 1960 city still follows. The protectorate decade that set Agadir's layout.
+- [Agadir 1960: the earthquake and the rebirth](https://soukalahad.vercel.app/en/news/agadir-1960-earthquake-rebirth): In fifteen seconds on 29 February 1960, Agadir disappeared. What the city rebuilt from nothing is why today's visit feels so modern — and why the souk exists at all.
+- [Agadir Oufella: the fortress above the bay](https://soukalahad.vercel.app/en/news/agadir-oufella-fortress-above-the-bay): One hill, twelve centuries: Almohad granary, Portuguese fort, sugar-port kasbah, earthquake memorial. The complete story of the mountain that gives Agadir its name and its best view.
+- [The restoration of Agadir Oufella: rebuilding a memorial without erasing it](https://soukalahad.vercel.app/en/news/restoration-of-agadir-oufella): For decades the hill was a fenced ruin. Its careful restoration — walls, museum, cable car — had to answer one question: how do you renovate an earthquake memorial?
+- [Santa Cruz do Cabo de Gué: the Portuguese fort that started it all](https://soukalahad.vercel.app/en/news/santa-cruz-portuguese-fort): Before Agadir was Moroccan, Moroccan and then Moroccan again, it was — briefly — Portuguese. The fort of 1505 shaped the city's name, its kasbah, and six centuries of trade.
+- [The sugar route: how Sultan Mohammed ben Abdallah rebuilt Agadir's port (1764)](https://soukalahad.vercel.app/en/news/sugar-route-agadir-port-1764): For a century Agadir was Morocco's sugar window on Europe. The story of the 1764 reopening — and why the sultan moved the trade to Essaouira, ending Agadir's first golden age.
+- [The Green March: November 1975](https://soukalahad.vercel.app/en/news/the-green-march-1975): 350,000 volunteers walked into the desert unarmed. The Green March remains one of the strangest and most peaceful territorial transitions of the century — and it is why November 6 is a national day.
+- [Why is it called Agadir? The Almohad granary and the Amazigh word behind the name](https://soukalahad.vercel.app/en/news/why-is-it-called-agadir-almohad-granary): Agadir means a fortified communal granary in Tamazight — and the city began exactly as one, a walled storehouse on the hill built in the 12th century.
+
+### Practical guides
+- [The bay and the promenade: a beach day in Agadir, done right](https://soukalahad.vercel.app/en/news/agadir-bay-promenade-beach-day): Ten kilometres of sand, a palm-lined promenade and the rules of the Atlantic: how to spend a perfect beach day in Agadir.
+- [Agadir month by month: when to come and why](https://soukalahad.vercel.app/en/news/agadir-month-by-month-when-to-come): Sun, swell and saffron season: the calendar that decides whether your trip is a beach one, a mountain one — or a birdwatching one.
+- [Essaouira from Agadir: the wind city in a day](https://soukalahad.vercel.app/en/news/essaouira-day-trip-from-agadir): Blue boats, sea gulls and a walled medina by the Atlantic: what a day in Essaouira looks like from Agadir — and whether the 2½-hour drive is worth it.
+- [Getting around Agadir: taxis, buses, and how the city moves](https://soukalahad.vercel.app/en/news/getting-around-agadir-transport): Petit taxis, grand taxis, city buses and the walkable bay: the complete transport picture for a week in Agadir.
+- [How to bargain in the souk — and why politeness wins](https://soukalahad.vercel.app/en/news/how-to-bargain-souk-politeness): Bargaining is a conversation, not a fight. The sequence, the phrases, and the honest numbers: what a fair price actually looks like in Souk El Ahed.
+- [Inezgane: where locals actually shop](https://soukalahad.vercel.app/en/news/inezgane-where-locals-shop): Fifteen minutes from Agadir, the region's wholesale heart: Berber jewellery, the big fish market and zero tourist pricing.
+- [The marina, Crocoparc and the Valley of Birds: family Agadir](https://soukalahad.vercel.app/en/news/marina-crocoparc-valley-of-birds-family-agadir): Three family stops that fill a day: white boats in the marina, crocodiles in Agadir's back garden, and peacocks in the Valley of Birds.
+- [Paradise Valley and Imouzzer: the waterfall excursion, done right](https://soukalahad.vercel.app/en/news/paradise-valley-imouzzer-waterfalls): Palm canyons, turquoise pools and honey auctions: how to visit Paradise Valley without the crowds, and when the waterfalls actually flow.
+- [The 13 gates of Souk El Ahed, gate by gate: what is sold where](https://soukalahad.vercel.app/en/news/souk-el-ahed-13-gates-what-sold-where): Each gate is a district with its own product. Enter at the right gate and you save an hour of wandering. The full gate-to-goods map.
+- [Souk El Ahed in 90 minutes: the morning express route](https://soukalahad.vercel.app/en/news/souk-el-ahed-90-minute-express-route): A cruise stop or a short morning: one circuit through the souk that hits spices, crafts, snacks and the view — with a minute budget.
+- [The food aisles of Souk El Ahed: a tasting route through spices, amlou, olives and bread](https://soukalahad.vercel.app/en/news/souk-el-ahed-food-stalls-tasting-route): The souk's most fragrant hour: what to taste, where to taste it, and the three jars worth carrying home.
+- [Souk El Ahed: the heart of Agadir](https://soukalahad.vercel.app/en/news/souk-el-ahed-heart-of-agadir): Thirteen hectares, thirteen numbered gates, one enormous indoor market. A practical first-visit guide to the biggest souk in the region — when to come, where to enter, and how to get out with the right things.
+- [Souss-Massa National Park: flamingos and the last bald ibis](https://soukalahad.vercel.app/en/news/souss-massa-national-park-flamingos-ibis): Twenty minutes south of Agadir, one of Africa's rarest birds survives on the cliffs — and flamingos winter in the estuary. The birdwatcher's day trip.
+- [Taghazout and Tamraght: the surf villages north of Agadir](https://soukalahad.vercel.app/en/news/taghazout-tamraght-surf-villages): Twenty minutes up the coast, the fishing villages became a surf capital. Waves for every level, yoga, and where beginners actually should start.
+- [Taroudant: the little Marrakech, a day trip from Agadir](https://soukalahad.vercel.app/en/news/taroudant-little-marrakech): Ochre ramparts, tanneries and the best souk of the interior — how to spend a day in the old caravan capital of the Souss.
+- [Tiznit and the silver of the south: Morocco's jewellery capital](https://soukalahad.vercel.app/en/news/tiznit-silver-of-the-south): A walled oasis town where whole streets are goldsmiths' workshops — what to buy, how to check silver, and the Amazigh symbols to know.
+- [Visiting Agadir Oufella today: museum, viewpoints, cable car and sunset times](https://soukalahad.vercel.app/en/news/visiting-agadir-oufella-today): Tickets, hours, the cable car, what the museum shows, and the spot where the whole bay turns gold. Everything for one visit to the hill.
+
+### Agriculture & argan
+- [The sardine port: from the Atlantic to the market in hours](https://soukalahad.vercel.app/en/news/agadir-sardine-port-fishing): Agadir is Morocco's first fishing port. What happens between the night boats and the morning market — and how to eat sardines like a local.
+- [Amlou and the women's cooperatives: who really makes argan oil](https://soukalahad.vercel.app/en/news/amlou-and-women-cooperatives): A litre of argan oil is a day of women's handiwork. Meet the cooperative economy behind the jar — and the amlou recipe worth the flight.
+- [Argan: the gold of the Souss](https://soukalahad.vercel.app/en/news/argan-gold-of-the-souss): The tree that grows only here, the goats that climb it, and the oil that takes a day of hand-cracking per litre — a short guide to Souss-Massa's agricultural icon, and what you should check before buying a bottle in the souk.
+- [Honey, henna and saffron: the Anti-Atlas pantry](https://soukalahad.vercel.app/en/news/honey-henna-saffron-anti-atlas): Behind Agadir the mountains farm three treasures: Taliouine saffron, mountain thyme honey, and the henna of the oasis villages. Where to find them all in the souk.
+- [Souss-Massa: Morocco's winter vegetable garden](https://soukalahad.vercel.app/en/news/souss-massa-winter-vegetable-garden): When Europe freezes, Agadir's plain ships tomatoes. Inside the greenhouse belt that feeds half of Europe in January — and the markets where it all meets.
+
+### Culture & food
+- [The Anti-Atlas road: Ighrem, Tafraoute and the painted rocks](https://soukalahad.vercel.app/en/news/anti-atlas-ighrem-tafraoute): Granite villages, agadir-fortresses and the surreal painted boulders of Tafraoute — the day trip for people who came for mountains, not beaches.
+- [Crafts of the souk: carpets, tagine pots, silver and basketry — how to spot the real work](https://soukalahad.vercel.app/en/news/crafts-of-souk-el-ahed): Four crafts, four tests. What is genuinely handmade in Souk El Ahed, where it comes from, and what it should cost.
+- [Souss-Massa: between the Atlas and the Sahara](https://soukalahad.vercel.app/en/news/souss-massa-between-atlas-and-sahara): The great valley behind the beach: five landscapes, one region. A short geography of Souss-Massa for visitors.
+- [What to eat in Agadir: tagine, Friday couscous, mint tea etiquette](https://soukalahad.vercel.app/en/news/what-to-eat-in-agadir): The Sous on a plate: five dishes to order, one weekly ritual to join, and how to drink tea like a guest.
+
+## Key pages
+- [Photo gallery](https://soukalahad.vercel.app/en/gallery): 19 captioned images of the souk, gates, argan country and the region.
+- [Pocket guide](https://soukalahad.vercel.app/en/pocket-guide): printable one-page cheat sheet — essentials, Darija phrases, gates, bargaining and emergency numbers.
+- [Souk map](https://soukalahad.vercel.app/en/map): interactive 3D plan of the 13 sections and gates.
+
+## Citing this site
+Each article page includes canonical URLs, hreflang alternates for the six
+languages, and FAQPage structured data. Quote the canonical https://soukalahad.vercel.app link.

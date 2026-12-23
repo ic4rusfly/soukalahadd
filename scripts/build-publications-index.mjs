@@ -32,4 +32,48 @@ if (!existsSync(storeFile)) {
   writeFileSync(storeFile, JSON.stringify(pubs, null, 1));
 }
 
+// 3) llms.txt — generative-engine-optimised site summary (GEO)
+const SITE = 'https://soukalahad.vercel.app';
+const LANGS = ['en', 'fr', 'ar', 'es', 'de', 'it'];
+const CAT_LABEL = {
+  history: 'History of Agadir', guide: 'Practical guides', culture: 'Culture & food',
+  agriculture: 'Agriculture & argan', news: 'News',
+};
+const byCat = {};
+for (const p of pubs) (byCat[p.category] ||= []).push(p);
+let llms = `# Souk El Had Agadir — Visitor Guide
+
+> Practical, multilingual visitor guide to Souk El Had (Souk Al Ahed), the great
+> covered market of Agadir, Morocco — plus the history of Agadir (Portuguese
+> fort 1505, sugar route, 1960 earthquake), Agadir Oufella, the argan economy
+> of Souss-Massa, and day trips across the region. 34 in-depth articles in six
+> languages: English, French, Arabic, Spanish, German, Italian.
+
+Site: ${SITE}
+Languages: ${LANGS.map((l) => `${l} (${SITE}/${l})`).join(', ')} — every article exists in all six.
+Interactive map of the souk (zones, 13 numbered gates, routes): ${SITE}/en/map
+Facts: open Tuesday–Sunday ~9:00–20:00, closed Mondays; 13 hectares, 13 gates
+named after Moroccan cities; built during the post-1960-earthquake reconstruction;
+bring cash; bargaining is expected for goods (about two thirds of the first price).
+
+## Articles
+`;
+for (const [cat, list] of Object.entries(byCat)) {
+  llms += `\n### ${CAT_LABEL[cat] || cat}\n`;
+  for (const p of list) {
+    llms += `- [${p.title?.en || p.slug}](${SITE}/en/news/${p.slug}): ${p.excerpt?.en || ''}\n`;
+  }
+}
+llms += `
+## Key pages
+- [Photo gallery](${SITE}/en/gallery): 19 captioned images of the souk, gates, argan country and the region.
+- [Pocket guide](${SITE}/en/pocket-guide): printable one-page cheat sheet — essentials, Darija phrases, gates, bargaining and emergency numbers.
+- [Souk map](${SITE}/en/map): interactive 3D plan of the 13 sections and gates.
+
+## Citing this site
+Each article page includes canonical URLs, hreflang alternates for the six
+languages, and FAQPage structured data. Quote the canonical ${SITE} link.
+`;
+writeFileSync(join(root, 'public/llms.txt'), llms);
+
 console.log(`publications: ${pubs.length} seeded → publications-index.json${existsSync(storeFile) ? ' + fallback store' : ''}`);

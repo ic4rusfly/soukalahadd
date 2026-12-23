@@ -1,8 +1,43 @@
 [
  {
+  "slug": "agadir-1913-protectorate-years",
+  "title": "The 1913 landing and the protectorate years: how modern Agadir was drawn",
+  "category": "history"
+ },
+ {
   "slug": "agadir-1960-earthquake-rebirth",
   "title": "Agadir 1960: the earthquake and the rebirth",
   "category": "history"
+ },
+ {
+  "slug": "agadir-bay-promenade-beach-day",
+  "title": "The bay and the promenade: a beach day in Agadir, done right",
+  "category": "guide"
+ },
+ {
+  "slug": "agadir-month-by-month-when-to-come",
+  "title": "Agadir month by month: when to come and why",
+  "category": "guide"
+ },
+ {
+  "slug": "agadir-oufella-fortress-above-the-bay",
+  "title": "Agadir Oufella: the fortress above the bay",
+  "category": "history"
+ },
+ {
+  "slug": "agadir-sardine-port-fishing",
+  "title": "The sardine port: from the Atlantic to the market in hours",
+  "category": "agriculture"
+ },
+ {
+  "slug": "amlou-and-women-cooperatives",
+  "title": "Amlou and the women's cooperatives: who really makes argan oil",
+  "category": "agriculture"
+ },
+ {
+  "slug": "anti-atlas-ighrem-tafraoute",
+  "title": "The Anti-Atlas road: Ighrem, Tafraoute and the painted rocks",
+  "category": "culture"
  },
  {
   "slug": "argan-gold-of-the-souss",
@@ -10,13 +45,128 @@
   "category": "agriculture"
  },
  {
+  "slug": "crafts-of-souk-el-ahed",
+  "title": "Crafts of the souk: carpets, tagine pots, silver and basketry — how to spot the real work",
+  "category": "culture"
+ },
+ {
+  "slug": "essaouira-day-trip-from-agadir",
+  "title": "Essaouira from Agadir: the wind city in a day",
+  "category": "guide"
+ },
+ {
+  "slug": "getting-around-agadir-transport",
+  "title": "Getting around Agadir: taxis, buses, and how the city moves",
+  "category": "guide"
+ },
+ {
+  "slug": "honey-henna-saffron-anti-atlas",
+  "title": "Honey, henna and saffron: the Anti-Atlas pantry",
+  "category": "agriculture"
+ },
+ {
+  "slug": "how-to-bargain-souk-politeness",
+  "title": "How to bargain in the souk — and why politeness wins",
+  "category": "guide"
+ },
+ {
+  "slug": "inezgane-where-locals-shop",
+  "title": "Inezgane: where locals actually shop",
+  "category": "guide"
+ },
+ {
+  "slug": "marina-crocoparc-valley-of-birds-family-agadir",
+  "title": "The marina, Crocoparc and the Valley of Birds: family Agadir",
+  "category": "guide"
+ },
+ {
+  "slug": "paradise-valley-imouzzer-waterfalls",
+  "title": "Paradise Valley and Imouzzer: the waterfall excursion, done right",
+  "category": "guide"
+ },
+ {
+  "slug": "restoration-of-agadir-oufella",
+  "title": "The restoration of Agadir Oufella: rebuilding a memorial without erasing it",
+  "category": "history"
+ },
+ {
+  "slug": "santa-cruz-portuguese-fort",
+  "title": "Santa Cruz do Cabo de Gué: the Portuguese fort that started it all",
+  "category": "history"
+ },
+ {
+  "slug": "souk-el-ahed-13-gates-what-sold-where",
+  "title": "The 13 gates of Souk El Ahed, gate by gate: what is sold where",
+  "category": "guide"
+ },
+ {
+  "slug": "souk-el-ahed-90-minute-express-route",
+  "title": "Souk El Ahed in 90 minutes: the morning express route",
+  "category": "guide"
+ },
+ {
+  "slug": "souk-el-ahed-food-stalls-tasting-route",
+  "title": "The food aisles of Souk El Ahed: a tasting route through spices, amlou, olives and bread",
+  "category": "guide"
+ },
+ {
   "slug": "souk-el-ahed-heart-of-agadir",
   "title": "Souk El Ahed: the heart of Agadir",
   "category": "guide"
  },
  {
+  "slug": "souss-massa-between-atlas-and-sahara",
+  "title": "Souss-Massa: between the Atlas and the Sahara",
+  "category": "culture"
+ },
+ {
+  "slug": "souss-massa-national-park-flamingos-ibis",
+  "title": "Souss-Massa National Park: flamingos and the last bald ibis",
+  "category": "guide"
+ },
+ {
+  "slug": "souss-massa-winter-vegetable-garden",
+  "title": "Souss-Massa: Morocco's winter vegetable garden",
+  "category": "agriculture"
+ },
+ {
+  "slug": "sugar-route-agadir-port-1764",
+  "title": "The sugar route: how Sultan Mohammed ben Abdallah rebuilt Agadir's port (1764)",
+  "category": "history"
+ },
+ {
+  "slug": "taghazout-tamraght-surf-villages",
+  "title": "Taghazout and Tamraght: the surf villages north of Agadir",
+  "category": "guide"
+ },
+ {
+  "slug": "taroudant-little-marrakech",
+  "title": "Taroudant: the little Marrakech, a day trip from Agadir",
+  "category": "guide"
+ },
+ {
   "slug": "the-green-march-1975",
   "title": "The Green March: November 1975",
+  "category": "history"
+ },
+ {
+  "slug": "tiznit-silver-of-the-south",
+  "title": "Tiznit and the silver of the south: Morocco's jewellery capital",
+  "category": "guide"
+ },
+ {
+  "slug": "visiting-agadir-oufella-today",
+  "title": "Visiting Agadir Oufella today: museum, viewpoints, cable car and sunset times",
+  "category": "guide"
+ },
+ {
+  "slug": "what-to-eat-in-agadir",
+  "title": "What to eat in Agadir: tagine, Friday couscous, mint tea etiquette",
+  "category": "culture"
+ },
+ {
+  "slug": "why-is-it-called-agadir-almohad-granary",
+  "title": "Why is it called Agadir? The Almohad granary and the Amazigh word behind the name",
   "category": "history"
  }
 ]

@@ -46,6 +46,8 @@ app.use((req, res, next) => {
   let file = null;
   if (p === '/app' || p === '/app/') {
     file = soukIndex;
+  } else if (p === '/apple-icon.png' || p === '/favicon.ico' || p === '/icon.svg') {
+    file = join(soukRoot, p.slice(1));
   } else if (p.startsWith('/_next/static/immutable/chunks/')) {
     file = join(soukRoot, 'chunks', p.slice('/_next/static/immutable/chunks/'.length));
   } else if (p.startsWith('/_next/static/immutable/media/')) {

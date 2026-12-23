@@ -48,6 +48,8 @@ async function subscribe() {
 
       <nav class="footer-col" :aria-label="t('footer.legalAria')">
         <RouterLink :to="`/${lang}/news`">{{ t('news.nav') }}</RouterLink>
+        <RouterLink :to="`/${lang}/gallery`">{{ t('gallery.title') }}</RouterLink>
+        <RouterLink :to="`/${lang}/pocket-guide`">{{ t('pocket.title') }}</RouterLink>
         <RouterLink :to="`/${lang}/explore`">{{ t('nav.explore') }}</RouterLink>
         <RouterLink :to="`/${lang}/faq`">{{ t('faq.title') }}</RouterLink>
         <RouterLink :to="`/${lang}/privacy`">{{ t('footer.privacy') }}</RouterLink>
