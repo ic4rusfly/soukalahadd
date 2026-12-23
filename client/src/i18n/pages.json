@@ -328,7 +328,9 @@
     "admin.settingsTitle": "Settings",
     "admin.ga4Label": "GA4 measurement ID",
     "admin.ga4Hint": "Format: G-XXXXXXXXXX. Requests without a valid ID are ignored.",
-    "admin.logout": "Sign out"
+    "admin.logout": "Sign out",
+    "hero.embedAria": "Interactive 3D map of Souk El Had — drag to look around, scroll to zoom",
+    "hero.dragHint": "Drag to walk the souk"
   },
   "fr": {
     "article.further": "Pour aller plus loin :",
@@ -659,7 +661,9 @@
     "admin.settingsTitle": "Réglages",
     "admin.ga4Label": "ID de mesure GA4",
     "admin.ga4Hint": "Format : G-XXXXXXXXXX. Les demandes sans ID valide sont ignorées.",
-    "admin.logout": "Se déconnecter"
+    "admin.logout": "Se déconnecter",
+    "hero.embedAria": "Carte 3D interactive de Souk El Had — faites glisser pour regarder, molette pour zoomer",
+    "hero.dragHint": "Faites glisser pour traverser le souk"
   },
   "ar": {
     "article.further": "للمزيد من المعلومات:",
@@ -990,7 +994,9 @@
     "admin.settingsTitle": "الإعدادات",
     "admin.ga4Label": "معرّف قياس GA4",
     "admin.ga4Hint": "الصيغة: G-XXXXXXXXXX. تُتجاهل الطلبات بلا معرّف صالح.",
-    "admin.logout": "تسجيل الخروج"
+    "admin.logout": "تسجيل الخروج",
+    "hero.embedAria": "خريطة ثلاثية الأبعاد لسوق الأحد — اسحب للتجول ومرّر للتقريب",
+    "hero.dragHint": "اسحب لتتجول في السوق"
   },
   "es": {
     "article.further": "Para saber más:",
@@ -1321,7 +1327,9 @@
     "admin.settingsTitle": "Ajustes",
     "admin.ga4Label": "ID de medición de GA4",
     "admin.ga4Hint": "Formato: G-XXXXXXXXXX. Las solicitudes sin un ID válido se ignoran.",
-    "admin.logout": "Cerrar sesión"
+    "admin.logout": "Cerrar sesión",
+    "hero.embedAria": "Mapa 3D interactivo de Souk El Ahed — arrastre para mirar, rueda para acercar",
+    "hero.dragHint": "Arrastre para recorrer el zoco"
   },
   "de": {
     "article.further": "Weiterführende Informationen:",
@@ -1652,7 +1660,9 @@
     "admin.settingsTitle": "Einstellungen",
     "admin.ga4Label": "GA4-Mess-ID",
     "admin.ga4Hint": "Format: G-XXXXXXXXXX. Anfragen ohne gültige ID werden ignoriert.",
-    "admin.logout": "Abmelden"
+    "admin.logout": "Abmelden",
+    "hero.embedAria": "Interaktive 3D-Karte des Souk El Ahed — ziehen zum Umsehen, scrollen zum Zoomen",
+    "hero.dragHint": "Ziehen, um den Souk zu durchqueren"
   },
   "it": {
     "article.further": "Per approfondire:",
@@ -1983,6 +1993,8 @@
     "admin.settingsTitle": "Impostazioni",
     "admin.ga4Label": "ID di misurazione GA4",
     "admin.ga4Hint": "Formato: G-XXXXXXXXXX. Le richieste senza ID valido vengono ignorate.",
-    "admin.logout": "Esci"
+    "admin.logout": "Esci",
+    "hero.embedAria": "Mappa 3D interattiva di Souk El Ahed — trascinare per guardare, scorrere per zoomare",
+    "hero.dragHint": "Trascina per attraversare il souk"
   }
 }

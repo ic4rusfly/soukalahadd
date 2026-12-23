@@ -1,13 +1,17 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo, localBusinessJsonld } from '../composables/useSeo.js';
 import { MARKET } from '../config.js';
 import gates from '../data/gates.json';
-import SoukHero3D from '../components/SoukHero3D.vue';
 import SoukExplainers from '../components/SoukExplainers.vue';
 
-const hero3dFallback = ref(false);
+const embedOn = ref(false);
+const embedReady = ref(false);
+onMounted(() => {
+  // load the interactive map 3D after first paint so the hero text never waits
+  setTimeout(() => { embedOn.value = true; }, 1200);
+});
 
 const { t, lang, tp, tlist, structured } = useI18n();
 
@@ -125,16 +129,24 @@ const GOOGLE_MAPS =
 
         <div class="hero-visual">
           <figure class="hero-arch">
-            <div class="hero-3d">
-              <SoukHero3D @unsupported="hero3dFallback = true" />
-            </div>
-            <div v-if="hero3dFallback" class="hero-3d-poster">
+            <div class="hero-3d" :class="{ 'is-live': embedReady }">
               <img
+                class="hero-3d-poster-img"
                 src="/assets/images/hero-market-isometric.svg"
                 :alt="t('hero.imageAlt')"
                 width="720"
                 height="800"
               />
+              <iframe
+                v-if="embedOn"
+                class="hero-map-embed"
+                :src="`/app?embed=hero&lang=${lang}`"
+                :title="t('hero.embedAria')"
+                loading="lazy"
+                allow="fullscreen"
+                @load="embedReady = true"
+              ></iframe>
+              <span class="hero-map-hint" aria-hidden="true">🧭 {{ t('hero.dragHint') }}</span>
             </div>
             <div class="hero-stamp" role="note" :aria-label="t('hero.stamp.aria')">
               <span class="overline">{{ t('hero.stamp.overline') }}</span>

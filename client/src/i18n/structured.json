@@ -1,534 +1,984 @@
 {
-  "market": {
-    "en": [
-      {
-        "id": "spices",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--spices",
-        "title": "Spices & pantry",
-        "desc": "A fragrant stop for local herbs and pantry favourites such as amlou and honey. Slow down and smell before you buy.",
-        "tip": "Ask what is in a blend, how it is used, and whether you can buy a small amount first."
-      },
-      {
-        "id": "argan",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--argan",
-        "title": "Argan & care",
-        "desc": "Argan products are closely tied to the region. You may also find soaps, oils and everyday care products.",
-        "tip": "Check the label, ingredients and whether the oil is for food or cosmetic use. Don’t assume every bottle is the same."
-      },
-      {
-        "id": "crafts",
-        "group": "craft",
-        "icon": "",
-        "iconClass": "find-icon--craft",
-        "title": "Ceramics & craft",
-        "desc": "Colourful serving pieces, pottery and household objects make browsing as enjoyable as buying.",
-        "tip": "Check for chips and ask how a fragile piece can be wrapped for your journey."
-      },
-      {
-        "id": "leather",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--leather",
-        "title": "Leather & babouches",
-        "desc": "Slippers, small leather goods and practical bags are easy to compare across several stalls.",
-        "tip": "Look at seams, finish and comfort. Compare a few pieces before settling on a price."
-      },
-      {
-        "id": "textiles",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--textile",
-        "title": "Textiles & woven things",
-        "desc": "Scarves, cloth, baskets and home textiles bring colour without needing a big suitcase.",
-        "tip": "Ask what a textile is made from and how it should be cared for."
-      },
-      {
-        "id": "food",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--food",
-        "title": "A small market bite",
-        "desc": "Let your senses lead you to a pause: a drink, a sweet bite or something fresh from the day’s trade.",
-        "tip": "Ask the price and ingredients before ordering, especially if you have an allergy."
-      }
-    ],
-    "fr": [
-      {
-        "id": "spices",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--spices",
-        "title": "Épices & épicerie",
-        "desc": "Herbes locales et produits régionaux comme l’amlou ou le miel : prenez le temps de sentir avant d’acheter.",
-        "tip": "Demandez la composition, l’usage et s’il est possible d’en prendre une petite quantité."
-      },
-      {
-        "id": "argan",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--argan",
-        "title": "Argan & soins",
-        "desc": "Les produits à base d’argan sont liés à la région. Vous trouverez aussi savons, huiles et soins du quotidien.",
-        "tip": "Vérifiez l’étiquette, les ingrédients et l’usage alimentaire ou cosmétique de l’huile."
-      },
-      {
-        "id": "crafts",
-        "group": "craft",
-        "icon": "",
-        "iconClass": "find-icon--craft",
-        "title": "Poterie & artisanat",
-        "desc": "Vaisselle colorée, poterie et objets de maison rendent la visite aussi agréable que l’achat.",
-        "tip": "Vérifiez qu’il n’y a pas d’éclat et demandez un emballage adapté au voyage."
-      },
-      {
-        "id": "leather",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--leather",
-        "title": "Cuir & babouches",
-        "desc": "Babouches, petits accessoires en cuir et sacs pratiques se comparent facilement d’un étal à l’autre.",
-        "tip": "Regardez les coutures, les finitions et le confort. Comparez avant de fixer un prix."
-      },
-      {
-        "id": "textiles",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--textile",
-        "title": "Textiles & tissages",
-        "desc": "Foulards, tissus, paniers et textiles de maison apportent de la couleur sans remplir une valise.",
-        "tip": "Demandez la matière et les conseils d’entretien."
-      },
-      {
-        "id": "food",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--food",
-        "title": "Une petite pause gourmande",
-        "desc": "Laissez vos sens vous guider vers une pause : une boisson, une douceur ou un produit frais du jour.",
-        "tip": "Demandez le prix et les ingrédients avant de commander, surtout en cas d’allergie."
-      }
-    ],
-    "ar": [
-      {
-        "id": "spices",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--spices",
-        "title": "التوابل ومؤونة المطبخ",
-        "desc": "اكتشف الأعشاب المحلية ومنتجات المنطقة مثل أملو والعسل، وتمهّل لتشمّ الروائح قبل الشراء.",
-        "tip": "اسأل عن مكونات الخلطة وطريقة استخدامها، وهل يمكنك شراء كمية صغيرة أولاً."
-      },
-      {
-        "id": "argan",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--argan",
-        "title": "الأركان والعناية",
-        "desc": "ترتبط منتجات الأركان بالمنطقة، وقد تجد أيضاً الصابون والزيوت ومنتجات العناية اليومية.",
-        "tip": "تحقق من الملصق والمكونات وما إذا كان الزيت للطعام أو للاستعمال التجميلي."
-      },
-      {
-        "id": "crafts",
-        "group": "craft",
-        "icon": "",
-        "iconClass": "find-icon--craft",
-        "title": "الفخار والحرف",
-        "desc": "تجعل الأواني الملونة والفخار والأغراض المنزلية التجوّل ممتعاً حتى من دون شراء.",
-        "tip": "تحقق من سلامة القطعة واسأل عن طريقة تغليفها للسفر."
-      },
-      {
-        "id": "leather",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--leather",
-        "title": "الجلد والبلغة",
-        "desc": "يمكنك مقارنة البلغة والمنتجات الجلدية الصغيرة والحقائب العملية بين البسطات.",
-        "tip": "تفقد الخياطة والتشطيب والراحة، وقارن بين عدة قطع قبل الاتفاق على السعر."
-      },
-      {
-        "id": "textiles",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--textile",
-        "title": "الأقمشة والمنسوجات",
-        "desc": "الأوشحة والأقمشة والسلال والمنسوجات المنزلية تضيف لوناً من دون أن تثقل حقيبتك.",
-        "tip": "اسأل عن نوع القماش وطريقة العناية به."
-      },
-      {
-        "id": "food",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--food",
-        "title": "لقمة خفيفة من السوق",
-        "desc": "اتبع حواسك وخذ استراحة مع مشروب أو حلوى أو شيء طازج من منتجات اليوم.",
-        "tip": "اسأل عن السعر والمكونات قبل الطلب، خاصةً إذا كنت تعاني من حساسية."
-      }
-    ],
-    "es": [
-      {
-        "id": "spices",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--spices",
-        "title": "Especias y despensa",
-        "desc": "Hierbas locales y sabores regionales como amlou y miel. Tómate tu tiempo para oler antes de comprar.",
-        "tip": "Pregunta qué contiene una mezcla, cómo se usa y si puedes comprar poca cantidad."
-      },
-      {
-        "id": "argan",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--argan",
-        "title": "Argán y cuidado",
-        "desc": "Los productos de argán están muy ligados a la región. También encontrarás jabones, aceites y productos de cuidado diario.",
-        "tip": "Lee la etiqueta y comprueba si el aceite es para uso alimentario o cosmético."
-      },
-      {
-        "id": "crafts",
-        "group": "craft",
-        "icon": "",
-        "iconClass": "find-icon--craft",
-        "title": "Cerámica y artesanía",
-        "desc": "La cerámica colorida y los objetos para el hogar hacen que curiosear sea tan agradable como comprar.",
-        "tip": "Comprueba que no haya grietas y pregunta cómo proteger la pieza para el viaje."
-      },
-      {
-        "id": "leather",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--leather",
-        "title": "Cuero y babuchas",
-        "desc": "Las babuchas, los pequeños artículos de cuero y las bolsas se comparan fácilmente entre puestos.",
-        "tip": "Revisa las costuras, el acabado y la comodidad; compara antes de elegir."
-      },
-      {
-        "id": "textiles",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--textile",
-        "title": "Textiles y tejidos",
-        "desc": "Pañuelos, telas, cestas y textiles para el hogar aportan color sin llenar la maleta.",
-        "tip": "Pregunta de qué material está hecho y cómo se cuida."
-      },
-      {
-        "id": "food",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--food",
-        "title": "Un bocado en el mercado",
-        "desc": "Déjate guiar por los sentidos: una bebida, algo dulce o un producto fresco del día.",
-        "tip": "Pregunta el precio y los ingredientes antes de pedir, sobre todo si tienes alergias."
-      }
-    ],
-    "de": [
-      {
-        "id": "spices",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--spices",
-        "title": "Gewürze & Vorräte",
-        "desc": "Regionale Kräuter und Spezialitäten wie Amlou und Honig. Nimm dir Zeit zum Riechen, bevor du kaufst.",
-        "tip": "Frage nach Zutaten, Verwendung und einer kleineren Probiermenge."
-      },
-      {
-        "id": "argan",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--argan",
-        "title": "Argan & Pflege",
-        "desc": "Arganprodukte sind eng mit der Region verbunden. Es gibt auch Seifen, Öle und Pflegeprodukte für den Alltag.",
-        "tip": "Prüfe Etikett und Zutaten sowie, ob das Öl zum Essen oder für Kosmetik gedacht ist."
-      },
-      {
-        "id": "crafts",
-        "group": "craft",
-        "icon": "",
-        "iconClass": "find-icon--craft",
-        "title": "Keramik & Handwerk",
-        "desc": "Buntes Geschirr, Töpferwaren und Haushaltsobjekte machen schon das Stöbern zum Erlebnis.",
-        "tip": "Prüfe die Ware auf Schäden und frage nach einer sicheren Verpackung."
-      },
-      {
-        "id": "leather",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--leather",
-        "title": "Leder & Babouches",
-        "desc": "Pantoffeln, kleine Lederwaren und praktische Taschen lassen sich gut vergleichen.",
-        "tip": "Achte auf Nähte, Verarbeitung und Komfort. Vergleiche mehrere Stücke."
-      },
-      {
-        "id": "textiles",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--textile",
-        "title": "Textilien & Gewebe",
-        "desc": "Schals, Stoffe, Körbe und Heimtextilien bringen Farbe in den Koffer, ohne viel Platz zu brauchen.",
-        "tip": "Frage nach Material und Pflegehinweisen."
-      },
-      {
-        "id": "food",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--food",
-        "title": "Ein kleiner Imbiss",
-        "desc": "Lass dich von den Sinnen leiten: ein Getränk, etwas Süßes oder ein frisches Tagesangebot.",
-        "tip": "Frage vor der Bestellung nach Preis und Zutaten, besonders bei Allergien."
-      }
-    ],
-    "it": [
-      {
-        "id": "spices",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--spices",
-        "title": "Spezie e dispensa",
-        "desc": "Erbe locali e sapori regionali come amlou e miele. Prenditi tempo per annusare prima di acquistare.",
-        "tip": "Chiedi gli ingredienti, come si usa la miscela e se puoi prenderne poca quantità."
-      },
-      {
-        "id": "argan",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--argan",
-        "title": "Argan e cura personale",
-        "desc": "I prodotti all’argan sono legati al territorio. Potresti trovare anche saponi, oli e prodotti per la cura quotidiana.",
-        "tip": "Controlla etichetta e ingredienti, e verifica se l’olio è alimentare o cosmetico."
-      },
-      {
-        "id": "crafts",
-        "group": "craft",
-        "icon": "",
-        "iconClass": "find-icon--craft",
-        "title": "Ceramica e artigianato",
-        "desc": "Ceramiche colorate e oggetti per la casa rendono piacevole anche solo curiosare.",
-        "tip": "Controlla che non ci siano scheggiature e chiedi come imballare la ceramica."
-      },
-      {
-        "id": "leather",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--leather",
-        "title": "Pelle e babbucce",
-        "desc": "Pantofole, piccoli accessori in pelle e borse pratiche si possono confrontare tra più bancarelle.",
-        "tip": "Guarda cuciture, finiture e comodità. Confronta prima di decidere."
-      },
-      {
-        "id": "textiles",
-        "group": "wear",
-        "icon": "",
-        "iconClass": "find-icon--textile",
-        "title": "Tessuti e trame",
-        "desc": "Foulard, stoffe, cesti e tessili per la casa aggiungono colore senza riempire la valigia.",
-        "tip": "Chiedi di che materiale è fatto il tessuto e come si lava."
-      },
-      {
-        "id": "food",
-        "group": "taste",
-        "icon": "",
-        "iconClass": "find-icon--food",
-        "title": "Un piccolo assaggio",
-        "desc": "Lasciati guidare dai sensi: una bevanda, un dolce o qualcosa di fresco del giorno.",
-        "tip": "Chiedi prezzo e ingredienti prima di ordinare, soprattutto in caso di allergie."
-      }
-    ]
-  },
-  "phrases": {
-    "en": [
-      {
-        "arabic": "السلام عليكم",
-        "latin": "Salam ʿalaykum",
-        "meaning": "Hello · a friendly greeting"
-      },
-      {
-        "arabic": "بشحال هادا؟",
-        "latin": "Bshḥal hada?",
-        "meaning": "How much is this?"
-      },
-      {
-        "arabic": "واش الثمن ثابت؟",
-        "latin": "Wash th-thaman thabit?",
-        "meaning": "Is the price fixed?"
-      },
-      {
-        "arabic": "شكراً بزاف",
-        "latin": "Shukran bzzaf",
-        "meaning": "Thank you very much"
-      },
-      {
-        "arabic": "لا، شكراً",
-        "latin": "La, shukran",
-        "meaning": "No, thank you"
-      },
-      {
-        "arabic": "واش نقدر نصوّر؟",
-        "latin": "Wash nqder nsawwer?",
-        "meaning": "May I take a photo?"
-      }
-    ],
-    "fr": [
-      {
-        "arabic": "السلام عليكم",
-        "latin": "Salam ʿalaykum",
-        "meaning": "Bonjour · salut amical"
-      },
-      {
-        "arabic": "بشحال هادا؟",
-        "latin": "Bshḥal hada?",
-        "meaning": "Combien coûte ceci ?"
-      },
-      {
-        "arabic": "واش الثمن ثابت؟",
-        "latin": "Wash th-thaman thabit?",
-        "meaning": "Le prix est-il fixe ?"
-      },
-      {
-        "arabic": "شكراً بزاف",
-        "latin": "Shukran bzzaf",
-        "meaning": "Merci beaucoup"
-      },
-      {
-        "arabic": "لا، شكراً",
-        "latin": "La, shukran",
-        "meaning": "Non, merci"
-      },
-      {
-        "arabic": "واش نقدر نصوّر؟",
-        "latin": "Wash nqder nsawwer?",
-        "meaning": "Puis-je prendre une photo ?"
-      }
-    ],
-    "ar": [
-      {
-        "arabic": "السلام عليكم",
-        "latin": "Salam ʿalaykum",
-        "meaning": "مرحباً · تحية ودية"
-      },
-      {
-        "arabic": "بشحال هادا؟",
-        "latin": "Bshḥal hada?",
-        "meaning": "بكم هذا؟"
-      },
-      {
-        "arabic": "واش الثمن ثابت؟",
-        "latin": "Wash th-thaman thabit?",
-        "meaning": "هل السعر ثابت؟"
-      },
-      {
-        "arabic": "شكراً بزاف",
-        "latin": "Shukran bzzaf",
-        "meaning": "شكراً جزيلاً"
-      },
-      {
-        "arabic": "لا، شكراً",
-        "latin": "La, shukran",
-        "meaning": "لا، شكراً"
-      },
-      {
-        "arabic": "واش نقدر نصوّر؟",
-        "latin": "Wash nqder nsawwer?",
-        "meaning": "هل يمكنني التقاط صورة؟"
-      }
-    ],
-    "es": [
-      {
-        "arabic": "السلام عليكم",
-        "latin": "Salam ʿalaykum",
-        "meaning": "Hola · saludo cordial"
-      },
-      {
-        "arabic": "بشحال هادا؟",
-        "latin": "Bshḥal hada?",
-        "meaning": "¿Cuánto cuesta esto?"
-      },
-      {
-        "arabic": "واش الثمن ثابت؟",
-        "latin": "Wash th-thaman thabit?",
-        "meaning": "¿Es un precio fijo?"
-      },
-      {
-        "arabic": "شكراً بزاف",
-        "latin": "Shukran bzzaf",
-        "meaning": "Muchas gracias"
-      },
-      {
-        "arabic": "لا، شكراً",
-        "latin": "La, shukran",
-        "meaning": "No, gracias"
-      },
-      {
-        "arabic": "واش نقدر نصوّر؟",
-        "latin": "Wash nqder nsawwer?",
-        "meaning": "¿Puedo hacer una foto?"
-      }
-    ],
-    "de": [
-      {
-        "arabic": "السلام عليكم",
-        "latin": "Salam ʿalaykum",
-        "meaning": "Hallo · freundliche Begrüßung"
-      },
-      {
-        "arabic": "بشحال هادا؟",
-        "latin": "Bshḥal hada?",
-        "meaning": "Was kostet das?"
-      },
-      {
-        "arabic": "واش الثمن ثابت؟",
-        "latin": "Wash th-thaman thabit?",
-        "meaning": "Ist der Preis fest?"
-      },
-      {
-        "arabic": "شكراً بزاف",
-        "latin": "Shukran bzzaf",
-        "meaning": "Vielen Dank"
-      },
-      {
-        "arabic": "لا، شكراً",
-        "latin": "La, shukran",
-        "meaning": "Nein, danke"
-      },
-      {
-        "arabic": "واش نقدر نصوّر؟",
-        "latin": "Wash nqder nsawwer?",
-        "meaning": "Darf ich ein Foto machen?"
-      }
-    ],
-    "it": [
-      {
-        "arabic": "السلام عليكم",
-        "latin": "Salam ʿalaykum",
-        "meaning": "Ciao · saluto cordiale"
-      },
-      {
-        "arabic": "بشحال هادا؟",
-        "latin": "Bshḥal hada?",
-        "meaning": "Quanto costa?"
-      },
-      {
-        "arabic": "واش الثمن ثابت؟",
-        "latin": "Wash th-thaman thabit?",
-        "meaning": "Il prezzo è fisso?"
-      },
-      {
-        "arabic": "شكراً بزاف",
-        "latin": "Shukran bzzaf",
-        "meaning": "Grazie mille"
-      },
-      {
-        "arabic": "لا، شكراً",
-        "latin": "La, shukran",
-        "meaning": "No, grazie"
-      },
-      {
-        "arabic": "واش نقدر نصوّر؟",
-        "latin": "Wash nqder nsawwer?",
-        "meaning": "Posso fare una foto?"
-      }
-    ]
-  }
+ "market": {
+  "en": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Spices & pantry",
+    "desc": "A fragrant stop for local herbs and pantry favourites such as amlou and honey. Slow down and smell before you buy.",
+    "tip": "Ask what is in a blend, how it is used, and whether you can buy a small amount first."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan & care",
+    "desc": "Argan products are closely tied to the region. You may also find soaps, oils and everyday care products.",
+    "tip": "Check the label, ingredients and whether the oil is for food or cosmetic use. Don’t assume every bottle is the same."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Ceramics & craft",
+    "desc": "Colourful serving pieces, pottery and household objects make browsing as enjoyable as buying.",
+    "tip": "Check for chips and ask how a fragile piece can be wrapped for your journey."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Leather & babouches",
+    "desc": "Slippers, small leather goods and practical bags are easy to compare across several stalls.",
+    "tip": "Look at seams, finish and comfort. Compare a few pieces before settling on a price."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textiles & woven things",
+    "desc": "Scarves, cloth, baskets and home textiles bring colour without needing a big suitcase.",
+    "tip": "Ask what a textile is made from and how it should be cared for."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "A small market bite",
+    "desc": "Let your senses lead you to a pause: a drink, a sweet bite or something fresh from the day’s trade.",
+    "tip": "Ask the price and ingredients before ordering, especially if you have an allergy."
+   }
+  ],
+  "fr": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Épices & épicerie",
+    "desc": "Herbes locales et produits régionaux comme l’amlou ou le miel : prenez le temps de sentir avant d’acheter.",
+    "tip": "Demandez la composition, l’usage et s’il est possible d’en prendre une petite quantité."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan & soins",
+    "desc": "Les produits à base d’argan sont liés à la région. Vous trouverez aussi savons, huiles et soins du quotidien.",
+    "tip": "Vérifiez l’étiquette, les ingrédients et l’usage alimentaire ou cosmétique de l’huile."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Poterie & artisanat",
+    "desc": "Vaisselle colorée, poterie et objets de maison rendent la visite aussi agréable que l’achat.",
+    "tip": "Vérifiez qu’il n’y a pas d’éclat et demandez un emballage adapté au voyage."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Cuir & babouches",
+    "desc": "Babouches, petits accessoires en cuir et sacs pratiques se comparent facilement d’un étal à l’autre.",
+    "tip": "Regardez les coutures, les finitions et le confort. Comparez avant de fixer un prix."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textiles & tissages",
+    "desc": "Foulards, tissus, paniers et textiles de maison apportent de la couleur sans remplir une valise.",
+    "tip": "Demandez la matière et les conseils d’entretien."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Une petite pause gourmande",
+    "desc": "Laissez vos sens vous guider vers une pause : une boisson, une douceur ou un produit frais du jour.",
+    "tip": "Demandez le prix et les ingrédients avant de commander, surtout en cas d’allergie."
+   }
+  ],
+  "ar": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "التوابل ومؤونة المطبخ",
+    "desc": "اكتشف الأعشاب المحلية ومنتجات المنطقة مثل أملو والعسل، وتمهّل لتشمّ الروائح قبل الشراء.",
+    "tip": "اسأل عن مكونات الخلطة وطريقة استخدامها، وهل يمكنك شراء كمية صغيرة أولاً."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "الأركان والعناية",
+    "desc": "ترتبط منتجات الأركان بالمنطقة، وقد تجد أيضاً الصابون والزيوت ومنتجات العناية اليومية.",
+    "tip": "تحقق من الملصق والمكونات وما إذا كان الزيت للطعام أو للاستعمال التجميلي."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "الفخار والحرف",
+    "desc": "تجعل الأواني الملونة والفخار والأغراض المنزلية التجوّل ممتعاً حتى من دون شراء.",
+    "tip": "تحقق من سلامة القطعة واسأل عن طريقة تغليفها للسفر."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "الجلد والبلغة",
+    "desc": "يمكنك مقارنة البلغة والمنتجات الجلدية الصغيرة والحقائب العملية بين البسطات.",
+    "tip": "تفقد الخياطة والتشطيب والراحة، وقارن بين عدة قطع قبل الاتفاق على السعر."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "الأقمشة والمنسوجات",
+    "desc": "الأوشحة والأقمشة والسلال والمنسوجات المنزلية تضيف لوناً من دون أن تثقل حقيبتك.",
+    "tip": "اسأل عن نوع القماش وطريقة العناية به."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "لقمة خفيفة من السوق",
+    "desc": "اتبع حواسك وخذ استراحة مع مشروب أو حلوى أو شيء طازج من منتجات اليوم.",
+    "tip": "اسأل عن السعر والمكونات قبل الطلب، خاصةً إذا كنت تعاني من حساسية."
+   }
+  ],
+  "es": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Especias y despensa",
+    "desc": "Hierbas locales y sabores regionales como amlou y miel. Tómate tu tiempo para oler antes de comprar.",
+    "tip": "Pregunta qué contiene una mezcla, cómo se usa y si puedes comprar poca cantidad."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argán y cuidado",
+    "desc": "Los productos de argán están muy ligados a la región. También encontrarás jabones, aceites y productos de cuidado diario.",
+    "tip": "Lee la etiqueta y comprueba si el aceite es para uso alimentario o cosmético."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Cerámica y artesanía",
+    "desc": "La cerámica colorida y los objetos para el hogar hacen que curiosear sea tan agradable como comprar.",
+    "tip": "Comprueba que no haya grietas y pregunta cómo proteger la pieza para el viaje."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Cuero y babuchas",
+    "desc": "Las babuchas, los pequeños artículos de cuero y las bolsas se comparan fácilmente entre puestos.",
+    "tip": "Revisa las costuras, el acabado y la comodidad; compara antes de elegir."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textiles y tejidos",
+    "desc": "Pañuelos, telas, cestas y textiles para el hogar aportan color sin llenar la maleta.",
+    "tip": "Pregunta de qué material está hecho y cómo se cuida."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Un bocado en el mercado",
+    "desc": "Déjate guiar por los sentidos: una bebida, algo dulce o un producto fresco del día.",
+    "tip": "Pregunta el precio y los ingredientes antes de pedir, sobre todo si tienes alergias."
+   }
+  ],
+  "de": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Gewürze & Vorräte",
+    "desc": "Regionale Kräuter und Spezialitäten wie Amlou und Honig. Nimm dir Zeit zum Riechen, bevor du kaufst.",
+    "tip": "Frage nach Zutaten, Verwendung und einer kleineren Probiermenge."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan & Pflege",
+    "desc": "Arganprodukte sind eng mit der Region verbunden. Es gibt auch Seifen, Öle und Pflegeprodukte für den Alltag.",
+    "tip": "Prüfe Etikett und Zutaten sowie, ob das Öl zum Essen oder für Kosmetik gedacht ist."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Keramik & Handwerk",
+    "desc": "Buntes Geschirr, Töpferwaren und Haushaltsobjekte machen schon das Stöbern zum Erlebnis.",
+    "tip": "Prüfe die Ware auf Schäden und frage nach einer sicheren Verpackung."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Leder & Babouches",
+    "desc": "Pantoffeln, kleine Lederwaren und praktische Taschen lassen sich gut vergleichen.",
+    "tip": "Achte auf Nähte, Verarbeitung und Komfort. Vergleiche mehrere Stücke."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Textilien & Gewebe",
+    "desc": "Schals, Stoffe, Körbe und Heimtextilien bringen Farbe in den Koffer, ohne viel Platz zu brauchen.",
+    "tip": "Frage nach Material und Pflegehinweisen."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Ein kleiner Imbiss",
+    "desc": "Lass dich von den Sinnen leiten: ein Getränk, etwas Süßes oder ein frisches Tagesangebot.",
+    "tip": "Frage vor der Bestellung nach Preis und Zutaten, besonders bei Allergien."
+   }
+  ],
+  "it": [
+   {
+    "id": "spices",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--spices",
+    "title": "Spezie e dispensa",
+    "desc": "Erbe locali e sapori regionali come amlou e miele. Prenditi tempo per annusare prima di acquistare.",
+    "tip": "Chiedi gli ingredienti, come si usa la miscela e se puoi prenderne poca quantità."
+   },
+   {
+    "id": "argan",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--argan",
+    "title": "Argan e cura personale",
+    "desc": "I prodotti all’argan sono legati al territorio. Potresti trovare anche saponi, oli e prodotti per la cura quotidiana.",
+    "tip": "Controlla etichetta e ingredienti, e verifica se l’olio è alimentare o cosmetico."
+   },
+   {
+    "id": "crafts",
+    "group": "craft",
+    "icon": "",
+    "iconClass": "find-icon--craft",
+    "title": "Ceramica e artigianato",
+    "desc": "Ceramiche colorate e oggetti per la casa rendono piacevole anche solo curiosare.",
+    "tip": "Controlla che non ci siano scheggiature e chiedi come imballare la ceramica."
+   },
+   {
+    "id": "leather",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--leather",
+    "title": "Pelle e babbucce",
+    "desc": "Pantofole, piccoli accessori in pelle e borse pratiche si possono confrontare tra più bancarelle.",
+    "tip": "Guarda cuciture, finiture e comodità. Confronta prima di decidere."
+   },
+   {
+    "id": "textiles",
+    "group": "wear",
+    "icon": "",
+    "iconClass": "find-icon--textile",
+    "title": "Tessuti e trame",
+    "desc": "Foulard, stoffe, cesti e tessili per la casa aggiungono colore senza riempire la valigia.",
+    "tip": "Chiedi di che materiale è fatto il tessuto e come si lava."
+   },
+   {
+    "id": "food",
+    "group": "taste",
+    "icon": "",
+    "iconClass": "find-icon--food",
+    "title": "Un piccolo assaggio",
+    "desc": "Lasciati guidare dai sensi: una bevanda, un dolce o qualcosa di fresco del giorno.",
+    "tip": "Chiedi prezzo e ingredienti prima di ordinare, soprattutto in caso di allergie."
+   }
+  ]
+ },
+ "phrases": {
+  "en": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Hello · a friendly greeting"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "How much is this?"
+   },
+   {
+    "arabic": "غالي بزاف!",
+    "latin": "Ghali bzzaf!",
+    "meaning": "That's too expensive! — the classic opener of every bargain"
+   },
+   {
+    "arabic": "آخر ثمن؟",
+    "latin": "Akhir taman?",
+    "meaning": "Last price? — the closing move"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "No, thank you — polite and firm"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Is the price fixed? — opens the bargaining"
+   },
+   {
+    "arabic": "نقص شوية عافاك",
+    "latin": "Naqqes shwiya ʿafak",
+    "meaning": "Lower it a little, please"
+   },
+   {
+    "arabic": "بغيت غير نشوف",
+    "latin": "Bghit ghir nshuf",
+    "meaning": "I'm just looking — browse in peace"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Thank you very much"
+   },
+   {
+    "arabic": "عافاك",
+    "latin": "ʿAfak",
+    "meaning": "Please · here you go · thanks — the all-purpose Darija word"
+   },
+   {
+    "arabic": "مزيّن",
+    "latin": "Mzyan",
+    "meaning": "Nice, good — say it about the goods"
+   },
+   {
+    "arabic": "بنينة!",
+    "latin": "Bnina!",
+    "meaning": "Delicious! — for street food and amlou"
+   },
+   {
+    "arabic": "صباح الخير",
+    "latin": "Sbaḥ lkhir",
+    "meaning": "Good morning"
+   },
+   {
+    "arabic": "مسا الخير",
+    "latin": "Msa lkhir",
+    "meaning": "Good evening"
+   },
+   {
+    "arabic": "لاباس؟",
+    "latin": "Labas?",
+    "meaning": "How are you? · All good?"
+   },
+   {
+    "arabic": "سمح ليا",
+    "latin": "Smḥ liya",
+    "meaning": "Excuse me · sorry"
+   },
+   {
+    "arabic": "ما فهمتش",
+    "latin": "Ma fhemtsh",
+    "meaning": "I didn't understand"
+   },
+   {
+    "arabic": "واش كتهضر بالإنجليزية؟",
+    "latin": "Wash kthder b l'engliziya?",
+    "meaning": "Do you speak English?"
+   },
+   {
+    "arabic": "فين باب دمنات؟",
+    "latin": "Fin Bab Demnat?",
+    "meaning": "Where is Bab Demnat? — swap in the name of your gate"
+   },
+   {
+    "arabic": "واخا",
+    "latin": "Wakha",
+    "meaning": "OK, alright — you'll hear it everywhere"
+   },
+   {
+    "arabic": "بسلامة",
+    "latin": "Bslama",
+    "meaning": "Goodbye · see you later"
+   }
+  ],
+  "fr": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Bonjour · salut amical"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "C'est combien, ça ?"
+   },
+   {
+    "arabic": "غالي بزاف!",
+    "latin": "Ghali bzzaf!",
+    "meaning": "C'est trop cher ! — l'ouverture du marchandage"
+   },
+   {
+    "arabic": "آخر ثمن؟",
+    "latin": "Akhir taman?",
+    "meaning": "Dernier prix ? — le geste final"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "Non, merci — poli et ferme"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Le prix est fixe ? — pour lancer la négociation"
+   },
+   {
+    "arabic": "نقص شوية عافاك",
+    "latin": "Naqqes shwiya ʿafak",
+    "meaning": "Baissez un peu, s'il vous plaît"
+   },
+   {
+    "arabic": "بغيت غير نشوف",
+    "latin": "Bghit ghir nshuf",
+    "meaning": "Je regarde seulement — flânez tranquillement"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Merci beaucoup"
+   },
+   {
+    "arabic": "عافاك",
+    "latin": "ʿAfak",
+    "meaning": "S'il vous plaît · tenez · merci — le mot universel"
+   },
+   {
+    "arabic": "مزيّن",
+    "latin": "Mzyan",
+    "meaning": "Joli, bien — pour les articles"
+   },
+   {
+    "arabic": "بنينة!",
+    "latin": "Bnina!",
+    "meaning": "Délicieux ! — pour la street food et l'amlou"
+   },
+   {
+    "arabic": "صباح الخير",
+    "latin": "Sbaḥ lkhir",
+    "meaning": "Bonjour (le matin)"
+   },
+   {
+    "arabic": "مسا الخير",
+    "latin": "Msa lkhir",
+    "meaning": "Bonsoir"
+   },
+   {
+    "arabic": "لاباس؟",
+    "latin": "Labas?",
+    "meaning": "Ça va ? · Tout va bien ?"
+   },
+   {
+    "arabic": "سمح ليا",
+    "latin": "Smḥ liya",
+    "meaning": "Excusez-moi · pardon"
+   },
+   {
+    "arabic": "ما فهمتش",
+    "latin": "Ma fhemtsh",
+    "meaning": "Je n'ai pas compris"
+   },
+   {
+    "arabic": "واش كتهضر بالإنجليزية؟",
+    "latin": "Wash kthder b l'engliziya?",
+    "meaning": "Parlez-vous anglais ?"
+   },
+   {
+    "arabic": "فين باب دمنات؟",
+    "latin": "Fin Bab Demnat?",
+    "meaning": "Où est Bab Demnat ? — remplacez par votre porte"
+   },
+   {
+    "arabic": "واخا",
+    "latin": "Wakha",
+    "meaning": "D'accord — vous l'entendrez partout"
+   },
+   {
+    "arabic": "بسلامة",
+    "latin": "Bslama",
+    "meaning": "Au revoir · à plus tard"
+   }
+  ],
+  "ar": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "مرحباً · تحية ودية"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "كم ثمن هذا؟"
+   },
+   {
+    "arabic": "غالي بزاف!",
+    "latin": "Ghali bzzaf!",
+    "meaning": "الثمن غالٍ بزاف — بداية المفاصلة"
+   },
+   {
+    "arabic": "آخر ثمن؟",
+    "latin": "Akhir taman?",
+    "meaning": "الثمن الأخير؟ — الخطوة الأخيرة في المفاصلة"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "رفض مهذب وحاسم"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "هل الثمن ثابت؟ — لفتح المفاصلة"
+   },
+   {
+    "arabic": "نقص شوية عافاك",
+    "latin": "Naqqes shwiya ʿafak",
+    "meaning": "نقّص شوية، من فضلك"
+   },
+   {
+    "arabic": "بغيت غير نشوف",
+    "latin": "Bghit ghir nshuf",
+    "meaning": "نتفرج فقط — تجول براحة"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "شكرًا جزيلًا"
+   },
+   {
+    "arabic": "عافاك",
+    "latin": "ʿAfak",
+    "meaning": "من فضلك · تفضّل · شكرًا — كلمة لكل شيء"
+   },
+   {
+    "arabic": "مزيّن",
+    "latin": "Mzyan",
+    "meaning": "جميل، جيّد — عن السلع"
+   },
+   {
+    "arabic": "بنينة!",
+    "latin": "Bnina!",
+    "meaning": "لذيذة! — للمأكولات والأملو"
+   },
+   {
+    "arabic": "صباح الخير",
+    "latin": "Sbaḥ lkhir",
+    "meaning": "صباح الخير"
+   },
+   {
+    "arabic": "مسا الخير",
+    "latin": "Msa lkhir",
+    "meaning": "مساء الخير"
+   },
+   {
+    "arabic": "لاباس؟",
+    "latin": "Labas?",
+    "meaning": "كيف حالك؟ · كل شيء بخير؟"
+   },
+   {
+    "arabic": "سمح ليا",
+    "latin": "Smḥ liya",
+    "meaning": "من فضلك · آسف"
+   },
+   {
+    "arabic": "ما فهمتش",
+    "latin": "Ma fhemtsh",
+    "meaning": "لم أفهم"
+   },
+   {
+    "arabic": "واش كتهضر بالإنجليزية؟",
+    "latin": "Wash kthder b l'engliziya?",
+    "meaning": "هل تتحدث الإنجليزية؟"
+   },
+   {
+    "arabic": "فين باب دمنات؟",
+    "latin": "Fin Bab Demnat?",
+    "meaning": "أين باب دمنات؟ — بدّل الاسم حسب بابك"
+   },
+   {
+    "arabic": "واخا",
+    "latin": "Wakha",
+    "meaning": "واخا — ستسمعها في كل مكان"
+   },
+   {
+    "arabic": "بسلامة",
+    "latin": "Bslama",
+    "meaning": "إلى اللقاء · بسلامة"
+   }
+  ],
+  "es": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Hola · saludo cordial"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "¿Cuánto cuesta esto?"
+   },
+   {
+    "arabic": "غالي بزاف!",
+    "latin": "Ghali bzzaf!",
+    "meaning": "¡Es demasiado caro! — el inicio del regateo"
+   },
+   {
+    "arabic": "آخر ثمن؟",
+    "latin": "Akhir taman?",
+    "meaning": "¿Último precio? — el cierre del regateo"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "No, gracias — cortés y firme"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "¿El precio es fijo? — para abrir el regateo"
+   },
+   {
+    "arabic": "نقص شوية عافاك",
+    "latin": "Naqqes shwiya ʿafak",
+    "meaning": "Bájeme un poco, por favor"
+   },
+   {
+    "arabic": "بغيت غير نشوف",
+    "latin": "Bghit ghir nshuf",
+    "meaning": "Solo estoy mirando — mire con calma"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Muchas gracias"
+   },
+   {
+    "arabic": "عافاك",
+    "latin": "ʿAfak",
+    "meaning": "Por favor · tome · gracias — la palabra para todo"
+   },
+   {
+    "arabic": "مزيّن",
+    "latin": "Mzyan",
+    "meaning": "Bonito, bueno — sobre los artículos"
+   },
+   {
+    "arabic": "بنينة!",
+    "latin": "Bnina!",
+    "meaning": "¡Delicioso! — para la comida y el amlou"
+   },
+   {
+    "arabic": "صباح الخير",
+    "latin": "Sbaḥ lkhir",
+    "meaning": "Buenos días"
+   },
+   {
+    "arabic": "مسا الخير",
+    "latin": "Msa lkhir",
+    "meaning": "Buenas noches"
+   },
+   {
+    "arabic": "لاباس؟",
+    "latin": "Labas?",
+    "meaning": "¿Qué tal? · ¿Todo bien?"
+   },
+   {
+    "arabic": "سمح ليا",
+    "latin": "Smḥ liya",
+    "meaning": "Perdone · lo siento"
+   },
+   {
+    "arabic": "ما فهمتش",
+    "latin": "Ma fhemtsh",
+    "meaning": "No lo he entendido"
+   },
+   {
+    "arabic": "واش كتهضر بالإنجليزية؟",
+    "latin": "Wash kthder b l'engliziya?",
+    "meaning": "¿Habla inglés?"
+   },
+   {
+    "arabic": "فين باب دمنات؟",
+    "latin": "Fin Bab Demnat?",
+    "meaning": "¿Dónde está Bab Demnat? — cambie el nombre por su puerta"
+   },
+   {
+    "arabic": "واخا",
+    "latin": "Wakha",
+    "meaning": "De acuerdo — la oirá por todas partes"
+   },
+   {
+    "arabic": "بسلامة",
+    "latin": "Bslama",
+    "meaning": "Adiós · hasta luego"
+   }
+  ],
+  "de": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Hallo · ein freundlicher Gruß"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "Wie viel kostet das?"
+   },
+   {
+    "arabic": "غالي بزاف!",
+    "latin": "Ghali bzzaf!",
+    "meaning": "Das ist zu teuer! — der klassische Einstieg"
+   },
+   {
+    "arabic": "آخر ثمن؟",
+    "latin": "Akhir taman?",
+    "meaning": "Letzter Preis? — der Abschluss"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "Nein, danke — höflich und bestimmt"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Ist der Preis fest? — eröffnet das Handeln"
+   },
+   {
+    "arabic": "نقص شوية عافاك",
+    "latin": "Naqqes shwiya ʿafak",
+    "meaning": "Machen Sie etwas runter, bitte"
+   },
+   {
+    "arabic": "بغيت غير نشوف",
+    "latin": "Bghit ghir nshuf",
+    "meaning": "Ich schaue nur — ruhig stöbern"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Vielen Dank"
+   },
+   {
+    "arabic": "عافاك",
+    "latin": "ʿAfak",
+    "meaning": "Bitte · hier · danke — das Universalwort"
+   },
+   {
+    "arabic": "مزيّن",
+    "latin": "Mzyan",
+    "meaning": "Schön, gut — über die Waren"
+   },
+   {
+    "arabic": "بنينة!",
+    "latin": "Bnina!",
+    "meaning": "Köstlich! — für Gassenküche und Amlou"
+   },
+   {
+    "arabic": "صباح الخير",
+    "latin": "Sbaḥ lkhir",
+    "meaning": "Guten Morgen"
+   },
+   {
+    "arabic": "مسا الخير",
+    "latin": "Msa lkhir",
+    "meaning": "Guten Abend"
+   },
+   {
+    "arabic": "لاباس؟",
+    "latin": "Labas?",
+    "meaning": "Wie geht's? · Alles okay?"
+   },
+   {
+    "arabic": "سمح ليا",
+    "latin": "Smḥ liya",
+    "meaning": "Entschuldigung · tut mir leid"
+   },
+   {
+    "arabic": "ما فهمتش",
+    "latin": "Ma fhemtsh",
+    "meaning": "Ich habe nicht verstanden"
+   },
+   {
+    "arabic": "واش كتهضر بالإنجليزية؟",
+    "latin": "Wash kthder b l'engliziya?",
+    "meaning": "Sprechen Sie Englisch?"
+   },
+   {
+    "arabic": "فين باب دمنات؟",
+    "latin": "Fin Bab Demnat?",
+    "meaning": "Wo ist Bab Demnat? — Gate-Name durch Ihren Eingang ersetzen"
+   },
+   {
+    "arabic": "واخا",
+    "latin": "Wakha",
+    "meaning": "In Ordnung — hört man überall"
+   },
+   {
+    "arabic": "بسلامة",
+    "latin": "Bslama",
+    "meaning": "Auf Wiedersehen · bis später"
+   }
+  ],
+  "it": [
+   {
+    "arabic": "السلام عليكم",
+    "latin": "Salam ʿalaykum",
+    "meaning": "Ciao · un saluto amichevole"
+   },
+   {
+    "arabic": "بشحال هادا؟",
+    "latin": "Bshḥal hada?",
+    "meaning": "Quanto costa questo?"
+   },
+   {
+    "arabic": "غالي بزاف!",
+    "latin": "Ghali bzzaf!",
+    "meaning": "È troppo caro! — l'apertura del mercanteggio"
+   },
+   {
+    "arabic": "آخر ثمن؟",
+    "latin": "Akhir taman?",
+    "meaning": "Ultimo prezzo? — la mossa finale"
+   },
+   {
+    "arabic": "لا، شكراً",
+    "latin": "La, shukran",
+    "meaning": "No, grazie — gentile e fermo"
+   },
+   {
+    "arabic": "واش الثمن ثابت؟",
+    "latin": "Wash th-thaman thabit?",
+    "meaning": "Il prezzo è fisso? — per aprire il mercanteggio"
+   },
+   {
+    "arabic": "نقص شوية عافاك",
+    "latin": "Naqqes shwiya ʿafak",
+    "meaning": "Abbassi un po', per favore"
+   },
+   {
+    "arabic": "بغيت غير نشوف",
+    "latin": "Bghit ghir nshuf",
+    "meaning": "Sto solo guardando — sfogliate con calma"
+   },
+   {
+    "arabic": "شكراً بزاف",
+    "latin": "Shukran bzzaf",
+    "meaning": "Grazie mille"
+   },
+   {
+    "arabic": "عافاك",
+    "latin": "ʿAfak",
+    "meaning": "Per favore · ecco · grazie — la parola universale"
+   },
+   {
+    "arabic": "مزيّن",
+    "latin": "Mzyan",
+    "meaning": "Bello, buono — sulla merce"
+   },
+   {
+    "arabic": "بنينة!",
+    "latin": "Bnina!",
+    "meaning": "Delizioso! — per il cibo di strada e l'amlou"
+   },
+   {
+    "arabic": "صباح الخير",
+    "latin": "Sbaḥ lkhir",
+    "meaning": "Buongiorno"
+   },
+   {
+    "arabic": "مسا الخير",
+    "latin": "Msa lkhir",
+    "meaning": "Buonasera"
+   },
+   {
+    "arabic": "لاباس؟",
+    "latin": "Labas?",
+    "meaning": "Come va? · Tutto bene?"
+   },
+   {
+    "arabic": "سمح ليا",
+    "latin": "Smḥ liya",
+    "meaning": "Scusi · mi dispiace"
+   },
+   {
+    "arabic": "ما فهمتش",
+    "latin": "Ma fhemtsh",
+    "meaning": "Non ho capito"
+   },
+   {
+    "arabic": "واش كتهضر بالإنجليزية؟",
+    "latin": "Wash kthder b l'engliziya?",
+    "meaning": "Parla inglese?"
+   },
+   {
+    "arabic": "فين باب دمنات؟",
+    "latin": "Fin Bab Demnat?",
+    "meaning": "Dov'è Bab Demnat? — sostituisca con la sua porta"
+   },
+   {
+    "arabic": "واخا",
+    "latin": "Wakha",
+    "meaning": "D'accordo — la sentirà ovunque"
+   },
+   {
+    "arabic": "بسلامة",
+    "latin": "Bslama",
+    "meaning": "Arrivederci · a dopo"
+   }
+  ]
+ }
 }
