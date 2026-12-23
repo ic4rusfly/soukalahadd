@@ -8,7 +8,7 @@
 import { ref, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
-import { useSeo, breadcrumbJsonld, crumbs, faqJsonld } from '../composables/useSeo.js';
+import { useSeo, breadcrumbJsonld, crumbs, faqJsonld, howtoJsonld } from '../composables/useSeo.js';
 import { renderMarkdown } from '../lib/tinymd.js';
 import { PAGE_LANGS } from '../config.js';
 
@@ -74,6 +74,7 @@ function setSeo(p, l) {
     jsonld: [
       breadcrumbJsonld(crumbs(lang.value, t, [{ name: title, path: `/${lang.value}/news/${slug}` }])),
       faqJsonld(faqs),
+      howtoJsonld(slug, title, body),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',

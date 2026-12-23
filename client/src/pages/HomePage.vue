@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
-import { useSeo } from '../composables/useSeo.js';
+import { useSeo, localBusinessJsonld } from '../composables/useSeo.js';
 import { MARKET } from '../config.js';
 import gates from '../data/gates.json';
 import SoukHero3D from '../components/SoukHero3D.vue';
@@ -49,6 +49,7 @@ useSeo({
       isAccessibleForFree: true,
       publicAccess: true,
     },
+    localBusinessJsonld(),
   ],
 });
 
