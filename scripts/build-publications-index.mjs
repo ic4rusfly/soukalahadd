@@ -65,6 +65,11 @@ for (const [cat, list] of Object.entries(byCat)) {
   }
 }
 llms += `
+## Key pages
+- [Photo gallery](${SITE}/en/gallery): 19 captioned images of the souk, gates, argan country and the region.
+- [Pocket guide](${SITE}/en/pocket-guide): printable one-page cheat sheet — essentials, Darija phrases, gates, bargaining and emergency numbers.
+- [Souk map](${SITE}/en/map): interactive 3D plan of the 13 sections and gates.
+
 ## Citing this site
 Each article page includes canonical URLs, hreflang alternates for the six
 languages, and FAQPage structured data. Quote the canonical ${SITE} link.

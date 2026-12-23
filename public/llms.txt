@@ -57,6 +57,11 @@ bring cash; bargaining is expected for goods (about two thirds of the first pric
 - [Souss-Massa: between the Atlas and the Sahara](https://soukalahad.vercel.app/en/news/souss-massa-between-atlas-and-sahara): The great valley behind the beach: five landscapes, one region. A short geography of Souss-Massa for visitors.
 - [What to eat in Agadir: tagine, Friday couscous, mint tea etiquette](https://soukalahad.vercel.app/en/news/what-to-eat-in-agadir): The Sous on a plate: five dishes to order, one weekly ritual to join, and how to drink tea like a guest.
 
+## Key pages
+- [Photo gallery](https://soukalahad.vercel.app/en/gallery): 19 captioned images of the souk, gates, argan country and the region.
+- [Pocket guide](https://soukalahad.vercel.app/en/pocket-guide): printable one-page cheat sheet — essentials, Darija phrases, gates, bargaining and emergency numbers.
+- [Souk map](https://soukalahad.vercel.app/en/map): interactive 3D plan of the 13 sections and gates.
+
 ## Citing this site
 Each article page includes canonical URLs, hreflang alternates for the six
 languages, and FAQPage structured data. Quote the canonical https://soukalahad.vercel.app link.
