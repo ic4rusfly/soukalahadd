@@ -47,6 +47,18 @@
     {
       "source": "/(.*)",
       "destination": "/api"
+    },
+    {
+      "source": "/apple-icon.png",
+      "destination": "/soukmap/apple-icon.png"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/soukmap/favicon.ico"
+    },
+    {
+      "source": "/icon.svg",
+      "destination": "/soukmap/icon.svg"
     }
   ],
   "headers": [
