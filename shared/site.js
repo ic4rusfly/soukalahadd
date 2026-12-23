@@ -13,6 +13,8 @@ export const STATIC_PATHS = [
   '/finds',
   '/explore',
   '/notes',
+  '/gallery',
+  '/pocket-guide',
   '/history',
   '/culture',
   '/agriculture',

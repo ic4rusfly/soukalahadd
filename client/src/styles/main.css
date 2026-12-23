@@ -1005,6 +1005,78 @@ img {
   text-decoration: underline;
 }
 
+/* ---------- gallery ---------- */
+.gallery-grid {
+  columns: 3 260px;
+  column-gap: 1.2rem;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin: 0 0 1.2rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gallery-item img {
+  width: 100%;
+  display: block;
+}
+.gallery-item figcaption {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.gallery-item figcaption small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+/* ---------- pocket guide ---------- */
+.pocket-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.pocket-sheet h2 {
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0.5rem;
+}
+.pocket-sheet h2:first-child { margin-top: 0; }
+.pocket-sheet ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pocket-sheet li { margin: 0.35rem 0; }
+.pocket-phrases li span { display: block; color: var(--ink-soft); font-size: 0.9rem; }
+.pocket-map { color: var(--ink-soft); font-size: 0.9rem; margin-top: 1rem; }
+
+@media print {
+  body { background: #fff !important; }
+  .site-header, .site-footer, .pocket-head .pocket-print, .pocket-head .pocket-hint,
+  nav, .hero, footer { display: none !important; }
+  .pocket-sheet {
+    border: none;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    max-width: none;
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pocket-sheet, .pocket-sheet * { color: #000 !important; }
+  .page-head { display: none; }
+}
+
 /* ---------- misc ---------- */
 .empty-state {
   text-align: center;
