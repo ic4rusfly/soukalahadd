@@ -123,6 +123,20 @@ export function breadcrumbJsonld(items) {
   };
 }
 
+/** FAQPage JSON-LD: faqs = [{ q, a }] (plain text, already stripped). */
+export function faqJsonld(faqs) {
+  if (!faqs || !faqs.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.slice(0, 10).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
 /** Standard crumbs: Home → …tail. */
 export function crumbs(lang, t, tail = []) {
   const items = [{ name: t('brand.aria'), path: `/${lang}` }];
