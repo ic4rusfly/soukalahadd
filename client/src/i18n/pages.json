@@ -179,7 +179,8 @@
     "hero.chipHours": "Open Tue–Sun · 9:00–20:00",
     "hero.chipCash": "Bring cash — cards are rare",
     "hero.chipPhrases": "Learn 3 words of Darija",
-    "hero.cue": "Scroll to explore"
+    "hero.cue": "Scroll to explore",
+    "nav.theme": "Switch colour theme"
   },
   "fr": {
     "article.further": "Pour aller plus loin :",
@@ -361,7 +362,8 @@
     "hero.chipHours": "Ouvert mar.–dim. · 9 h–20 h",
     "hero.chipCash": "Prévoyez du liquide — peu de cartes",
     "hero.chipPhrases": "Apprenez 3 mots de darija",
-    "hero.cue": "Défiler pour explorer"
+    "hero.cue": "Défiler pour explorer",
+    "nav.theme": "Changer de thème de couleur"
   },
   "ar": {
     "article.further": "للمزيد من المعلومات:",
@@ -543,7 +545,8 @@
     "hero.chipHours": "مفتوح الثلاثاء–الأحد · 9:00–20:00",
     "hero.chipCash": "احمل نقودًا نقدية — البطاقة نادرة",
     "hero.chipPhrases": "تعلّم 3 كلمات من الدارجة",
-    "hero.cue": "مرّر للاستكشاف"
+    "hero.cue": "مرّر للاستكشاف",
+    "nav.theme": "تبديل نمط الألوان"
   },
   "es": {
     "article.further": "Para saber más:",
@@ -725,7 +728,8 @@
     "hero.chipHours": "Abierto mar.–dom. · 9:00–20:00",
     "hero.chipCash": "Lleva efectivo — poco uso de tarjeta",
     "hero.chipPhrases": "Aprende 3 palabras de dariya",
-    "hero.cue": "Desliza para explorar"
+    "hero.cue": "Desliza para explorar",
+    "nav.theme": "Cambiar el tema de color"
   },
   "de": {
     "article.further": "Weiterführende Informationen:",
@@ -907,7 +911,8 @@
     "hero.chipHours": "Offen Di.–So. · 9:00–20:00",
     "hero.chipCash": "Bargeld mitbringen — Karten selten",
     "hero.chipPhrases": "Lerne 3 Wörter Darija",
-    "hero.cue": "Weiter scrollen"
+    "hero.cue": "Weiter scrollen",
+    "nav.theme": "Farbthema wechseln"
   },
   "it": {
     "article.further": "Per approfondire:",
@@ -1089,6 +1094,7 @@
     "hero.chipHours": "Aperto mar.–dom. · 9:00–20:00",
     "hero.chipCash": "Porta contanti — carte rare",
     "hero.chipPhrases": "Impara 3 parole di darija",
-    "hero.cue": "Scorri per esplorare"
+    "hero.cue": "Scorri per esplorare",
+    "nav.theme": "Cambia il tema dei colori"
   }
 }
