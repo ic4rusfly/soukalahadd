@@ -6,11 +6,13 @@ import { MARKET } from '../config.js';
 import gates from '../data/gates.json';
 import SoukExplainers from '../components/SoukExplainers.vue';
 
-const embedOn = ref(false);
-const embedReady = ref(false);
+/* 'the souk right now' — open/closed from the real schedule (Morocco, UTC+1) */
+const openNow = ref(null);
 onMounted(() => {
-  // load the interactive map 3D after first paint so the hero text never waits
-  setTimeout(() => { embedOn.value = true; }, 1200);
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 60) * 60000);
+  const day = now.getDay(); // 1 = Monday — the souk's closed day
+  const h = now.getHours() + now.getMinutes() / 60;
+  openNow.value = day !== 1 && h >= 9 && h < 20;
 });
 
 const { t, lang, tp, tlist, structured } = useI18n();
@@ -129,24 +131,20 @@ const GOOGLE_MAPS =
 
         <div class="hero-visual">
           <figure class="hero-arch">
-            <div class="hero-3d" :class="{ 'is-live': embedReady }">
+            <div class="hero-picture">
               <img
-                class="hero-3d-poster-img"
-                src="/assets/images/hero-market-isometric.svg"
+                src="/assets/publications/anime-souk-aerial.jpg"
                 :alt="t('hero.imageAlt')"
-                width="720"
-                height="800"
+                width="960"
+                height="1152"
               />
-              <iframe
-                v-if="embedOn"
-                class="hero-map-embed"
-                :src="`/app?embed=hero&lang=${lang}`"
-                :title="t('hero.embedAria')"
-                loading="lazy"
-                allow="fullscreen"
-                @load="embedReady = true"
-              ></iframe>
-              <span class="hero-map-hint" aria-hidden="true">🧭 {{ t('hero.dragHint') }}</span>
+              <div v-if="openNow !== null" class="hero-now" role="status">
+                <span class="now-dot" :class="openNow ? 'on' : 'off'" aria-hidden="true"></span>
+                <span class="now-text">
+                  <strong>{{ openNow ? t('hero.nowOpen') : t('hero.nowClosed') }}</strong>
+                  <small>{{ t('hero.chipHours') }}</small>
+                </span>
+              </div>
             </div>
             <div class="hero-stamp" role="note" :aria-label="t('hero.stamp.aria')">
               <span class="overline">{{ t('hero.stamp.overline') }}</span>
