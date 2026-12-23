@@ -104,9 +104,9 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  /* Moroccan zellige lattice — a quiet paper texture across the whole site */
+  /* Moroccan zellige star-and-cross lattice — quiet paper texture site-wide */
   background-image: url('../assets/zellige.svg');
-  background-size: 96px 96px;
+  background-size: 120px 120px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16.5px;
@@ -114,6 +114,23 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+[data-theme='dark'] body {
+  background-image: url('../assets/zellige-dark.svg');
+}
+
+/* zellige frieze band — a carved-tile divider between page sections */
+.zellige-band {
+  height: 18px;
+  background-image: url('../assets/zellige.svg');
+  background-size: 54px 54px;
+  background-position: center;
+  border-block: 1px solid var(--line);
+  opacity: 0.75;
+}
+[data-theme='dark'] .zellige-band {
+  background-image: url('../assets/zellige-dark.svg');
 }
 
 h1,
@@ -246,35 +263,44 @@ img {
   position: sticky;
   top: 0;
   z-index: 1100;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
+  /* medina door-frame: a triple strand of saffron / terracotta / moss */
+  box-shadow: inset 0 3px 0 0 var(--saffron), inset 0 4px 0 0 var(--terracotta), inset 0 6px 0 0 var(--moss);
+}
+
+[data-theme='dark'] .site-header {
+  box-shadow: inset 0 3px 0 0 rgba(242, 200, 126, 0.75), inset 0 4px 0 0 rgba(217, 127, 91, 0.75), inset 0 6px 0 0 rgba(70, 88, 74, 0.9);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: var(--header-h);
+  min-height: calc(var(--header-h) + 6px);
 }
 
+/* brand: a khatam tile beside the wordmark */
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   text-decoration: none;
   color: var(--ink);
   margin-inline-end: auto;
 }
 .brand-mark {
-  font-size: 1.3rem;
-  background: var(--paper-deep);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  width: 38px;
-  height: 38px;
   display: grid;
   place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: transform 0.35s ease;
+}
+.brand:hover .brand-mark {
+  transform: rotate(22.5deg);
 }
 .brand-text {
   display: flex;
@@ -283,38 +309,64 @@ img {
 }
 .brand-text strong {
   font-family: var(--serif);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
 }
 .brand-text small {
   font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .nav-link {
-  padding: 0.45em 0.7em;
-  border-radius: 999px;
+  position: relative;
+  padding: 0.45em 0.65em;
   text-decoration: none;
   color: var(--ink-soft);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
 }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.65em;
+  bottom: 0.1em;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
 .nav-link:hover {
-  background: var(--paper-deep);
   color: var(--ink);
 }
+.nav-link:hover::after,
+.nav-link.router-link-active::after {
+  transform: scaleX(1);
+}
 .nav-link.router-link-active {
-  background: var(--moss);
-  color: var(--on-accent);
+  color: var(--ink);
+  font-weight: 650;
 }
 .nav-cta {
-  margin-inline-start: 0.4rem;
+  margin-inline-start: 0.55rem;
+}
+
+/* joined actions cluster: cta | lang | theme */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline-start: 0.55rem;
+  border-inline-start: 1px solid var(--line);
 }
 
 .nav-toggle {
@@ -335,6 +387,10 @@ img {
   height: 2px;
   background: var(--ink);
 }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars i:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.nav-toggle-bars i { transition: transform 0.25s ease, opacity 0.2s ease; }
 
 /* ---------- theme toggle ---------- */
 .theme-toggle {
@@ -494,50 +550,132 @@ img {
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 5rem);
-  background:
-    radial-gradient(1100px 460px at 85% -10%, rgba(240, 187, 102, 0.25), transparent 60%),
-    radial-gradient(700px 420px at -10% 30%, rgba(52, 72, 58, 0.12), transparent 60%),
-    var(--paper);
+  padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(2.2rem, 5vw, 3.6rem);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+
+/* ghost calligraphy backdrop — the market's Arabic name, not part of the
+   content flow (aria-hidden), barely-there ink wash */
+.hero-ghost {
+  position: absolute;
+  inset-inline: 0;
+  top: clamp(-1rem, 1vw, 0rem);
+  margin: 0;
+  text-align: center;
+  font-family: 'Noto Sans Arabic Variable', var(--sans);
+  font-weight: 800;
+  font-size: clamp(6rem, 22vw, 17rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+}
+[data-theme='dark'] .hero-ghost { opacity: 0.075; }
+
+.hero-copy {
+  position: relative;
+  max-width: 820px;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.hero-overline {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 1.4rem;
 }
+.hero-overline::before,
+.hero-overline::after {
+  content: '';
+  width: clamp(2rem, 6vw, 4.5rem);
+  height: 1px;
+  background: var(--line-strong);
+}
+
 .hero h1 {
-  margin-bottom: 0.35em;
+  font-size: clamp(2.35rem, 6vw, 4.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0 auto 0.45em;
+  max-width: 15ch;
 }
 .hero h1 em {
   font-style: italic;
   color: var(--terracotta);
 }
+
+.hero .lede {
+  margin-inline: auto;
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.8rem;
-  margin-top: 1.6rem;
+  margin-top: 1.8rem;
 }
+
 .hero-footnote {
-  margin-top: 1.4rem;
-  font-size: 0.9rem;
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
 }
-.hero-visual {
+
+.hero-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.4rem 0 0;
+}
+.hero-chips .badge {
+  font-size: 0.82rem;
+  padding: 0.4em 0.95em;
+}
+.badge-link {
+  color: var(--link);
+  text-decoration: none;
+  border-color: var(--moss);
+}
+.badge-link:hover {
+  background: var(--moss);
+  color: var(--on-accent);
+}
+
+/* full-width stage for the 3D market model */
+.hero-stage {
   position: relative;
-  aspect-ratio: 4 / 3;
+  margin-top: clamp(2.2rem, 5vw, 3.6rem);
 }
 .hero-3d-poster,
 .hero-3d {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: #e7e0d4;
   box-shadow: var(--shadow);
   overflow: hidden;
+}
+[data-theme='dark'] .hero-3d,
+[data-theme='dark'] .hero-3d-poster {
+  background: #282319;
 }
 .hero-3d-poster img {
   width: 100%;
@@ -566,66 +704,46 @@ img {
 .hero-3d-btn:hover {
   background: var(--terracotta-deep);
 }
-.hero-stamp {
-  z-index: 2;
-}
+
+/* corner stamp — rotated index card, kept from the previous hero */
 .hero-stamp {
   position: absolute;
-  inset-inline-start: -12px;
-  bottom: -18px;
+  z-index: 2;
+  inset-inline-start: clamp(0.5rem, 2vw, 1.4rem);
+  bottom: clamp(-0.6rem, 1vw, 0.6rem);
   background: var(--moss-deep);
   color: var(--on-accent);
-  border-radius: 18px;
-  padding: 0.9rem 1.2rem;
+  border-radius: 16px;
+  padding: 0.85rem 1.1rem;
   box-shadow: var(--shadow-soft);
-  max-width: 230px;
-  transform: rotate(-2deg);
+  max-width: 220px;
+  transform: rotate(-1.6deg);
 }
 .hero-stamp .overline {
-  font-size: 0.66rem;
+  display: block;
+  font-size: 0.64rem;
   letter-spacing: 0.2em;
   color: var(--saffron);
 }
 .hero-stamp .big {
   font-family: var(--serif);
-  font-size: 1.9rem;
+  font-size: 1.8rem;
   line-height: 1;
 }
 .hero-stamp .big small {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-family: var(--sans);
 }
 .hero-stamp .caption {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   opacity: 0.85;
   margin-top: 0.3rem;
 }
 
-/* tourist hero quick chips + scroll cue */
-.hero-chips {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  margin: 1.1rem 0 0.4rem;
-}
-.hero-chips .badge {
-  font-size: 0.82rem;
-  padding: 0.4em 0.9em;
-}
-.badge-link {
-  color: var(--link);
-  text-decoration: none;
-  border-color: var(--moss);
-}
-.badge-link:hover {
-  background: var(--moss);
-  color: var(--on-accent);
-}
 .hero-cue {
-  display: inline-block;
-  margin-top: 0.9rem;
+  display: block;
+  margin-top: 1.4rem;
+  text-align: center;
   font-size: 1.2rem;
   color: var(--olive);
   animation: hero-cue-bob 2.2s ease-in-out infinite;
@@ -636,31 +754,19 @@ img {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-cue { animation: none; }
+  .brand:hover .brand-mark { transform: none; }
 }
-
-/* ---------- stats ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
-}
-.stat {
-  background: var(--paper-light);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.2rem;
-  text-align: center;
-}
-.stat strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  color: var(--moss-deep);
-  line-height: 1.1;
-}
-.stat span {
-  font-size: 0.9rem;
-  color: var(--ink-soft);
+@media (max-width: 900px) {
+  .hero-3d-poster,
+  .hero-3d {
+    aspect-ratio: 4 / 3;
+  }
+  .hero-stamp {
+    position: static;
+    margin-top: -1.4rem;
+    margin-inline-start: 1rem;
+    width: fit-content;
+  }
 }
 
 /* ---------- page hero (inner pages) ---------- */
@@ -944,9 +1050,14 @@ img {
 /* ---------- footer ---------- */
 .site-footer {
   margin-top: clamp(3rem, 6vw, 5rem);
-  background: var(--moss-deep);
+  background-color: var(--moss-deep);
+  /* quiet khatam lattice washed into the moss */
+  background-image: url('../assets/zellige-dark.svg');
+  background-size: 120px 120px;
   color: #d8dcd4;
   padding: clamp(2.5rem, 5vw, 4rem) 0 1.5rem;
+  border-top: 3px solid var(--terracotta);
+  box-shadow: inset 0 3px 0 0 var(--saffron);
 }
 .site-footer a {
   color: #eef1ea;
@@ -955,6 +1066,11 @@ img {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
   gap: 2rem;
+}
+.footer-brand strong.footer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .footer-brand strong {
   font-family: var(--serif);
@@ -1109,18 +1225,6 @@ img {
 /* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-visual {
-    order: -1;
-    max-width: 560px;
-  }
-  .hero-stamp {
-    inset-inline-start: auto;
-    inset-inline-end: 10px;
-    bottom: -12px;
-  }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1133,7 +1237,7 @@ img {
   .site-nav {
     display: none;
     position: absolute;
-    top: var(--header-h);
+    top: calc(var(--header-h) + 6px);
     inset-inline: 0;
     background: var(--paper-light);
     border-bottom: 1px solid var(--line);
@@ -1146,11 +1250,32 @@ img {
   .site-nav.open {
     display: flex;
   }
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
   .nav-link {
     padding: 0.7em 0.9em;
   }
+  .nav-link::after {
+    content: none;
+  }
+  .nav-link.router-link-active {
+    background: var(--moss);
+    color: var(--on-accent);
+  }
+  .header-actions {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    margin-top: 0.6rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
   .nav-cta {
-    margin: 0.4rem 0 0;
+    margin: 0;
     justify-content: center;
   }
   .lang-switch {

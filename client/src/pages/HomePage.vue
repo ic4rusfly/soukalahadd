@@ -80,62 +80,60 @@ const GOOGLE_MAPS =
   <div>
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">{{ t('hero.eyebrow') }}</p>
-          <h1>
-            {{ t('hero.title1') }}
-            <br />
-            <em>{{ t('hero.title2') }}</em>
-          </h1>
-          <p class="lede">{{ t('hero.description') }}</p>
-          <div class="hero-actions">
-            <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
-              {{ t('hero.primary') }}
-            </RouterLink>
-            <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
-              {{ t('hero.secondary') }}
-            </RouterLink>
-            <a
-              class="btn btn-secondary"
-              href="https://www.google.com/maps/dir/?api=1&destination=30.4128,-9.5796"
-              target="_blank"
-              rel="noopener"
-            >
-              {{ t('hero.google') }} ↗
-            </a>
-          </div>
-          <ul class="hero-chips" :aria-label="t('hero.footnote')">
-            <li class="badge"><span aria-hidden="true">🕐</span> {{ t('hero.chipHours') }}</li>
-            <li class="badge"><span aria-hidden="true">💵</span> {{ t('hero.chipCash') }}</li>
-            <li>
-              <RouterLink class="badge badge-link" :to="`/${lang}/notes`">
-                <span aria-hidden="true">🗣️</span> {{ t('hero.chipPhrases') }}
-              </RouterLink>
-            </li>
-          </ul>
-          <p class="hero-footnote">{{ t('hero.footnote') }}</p>
-          <span class="hero-cue" aria-hidden="true">↓</span>
+      <p class="hero-ghost" aria-hidden="true">سوق الأحد</p>
+      <div class="container hero-copy">
+        <p class="hero-overline">{{ t('hero.eyebrow') }}</p>
+        <h1>
+          {{ t('hero.title1') }}
+          <em>{{ t('hero.title2') }}</em>
+        </h1>
+        <p class="lede">{{ t('hero.description') }}</p>
+        <div class="hero-actions">
+          <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
+            {{ t('hero.primary') }}
+          </RouterLink>
+          <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
+            {{ t('hero.secondary') }}
+          </RouterLink>
+          <a
+            class="btn btn-secondary"
+            href="https://www.google.com/maps/dir/?api=1&destination=30.4128,-9.5796"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ t('hero.google') }} ↗
+          </a>
         </div>
-        <div class="hero-visual">
-          <div class="hero-3d">
-            <SoukHero3D @unsupported="hero3dFallback = true" />
-          </div>
-          <div v-if="hero3dFallback" class="hero-3d-poster">
-            <img
-              src="/assets/images/hero-market-isometric.svg"
-              :alt="t('hero.imageAlt')"
-              width="960"
-              height="720"
-            />
-          </div>
-          <div class="hero-stamp" role="note" :aria-label="t('hero.stamp.aria')">
-            <span class="overline">{{ t('hero.stamp.overline') }}</span>
-            <span class="big">13+<small>{{ t('hero.stamp.unit') }}</small></span>
-            <span class="caption">{{ t('hero.stamp.caption') }}</span>
-          </div>
+        <ul class="hero-chips" :aria-label="t('hero.footnote')">
+          <li class="badge"><span aria-hidden="true">🕐</span> {{ t('hero.chipHours') }}</li>
+          <li class="badge"><span aria-hidden="true">💵</span> {{ t('hero.chipCash') }}</li>
+          <li>
+            <RouterLink class="badge badge-link" :to="`/${lang}/notes`">
+              <span aria-hidden="true">🗣️</span> {{ t('hero.chipPhrases') }}
+            </RouterLink>
+          </li>
+        </ul>
+        <p class="hero-footnote">{{ t('hero.footnote') }}</p>
+      </div>
+      <div class="container hero-stage">
+        <div class="hero-3d">
+          <SoukHero3D @unsupported="hero3dFallback = true" />
+        </div>
+        <div v-if="hero3dFallback" class="hero-3d-poster">
+          <img
+            src="/assets/images/hero-market-isometric.svg"
+            :alt="t('hero.imageAlt')"
+            width="960"
+            height="720"
+          />
+        </div>
+        <div class="hero-stamp" role="note" :aria-label="t('hero.stamp.aria')">
+          <span class="overline">{{ t('hero.stamp.overline') }}</span>
+          <span class="big">13+<small>{{ t('hero.stamp.unit') }}</small></span>
+          <span class="caption">{{ t('hero.stamp.caption') }}</span>
         </div>
       </div>
+      <span class="hero-cue" aria-hidden="true">↓</span>
     </section>
 
     <!-- STATS -->
@@ -151,6 +149,8 @@ const GOOGLE_MAPS =
         </div>
       </div>
     </section>
+
+    <div class="zellige-band" aria-hidden="true"></div>
 
     <!-- HOW IT WORKS -->
     <SoukExplainers />

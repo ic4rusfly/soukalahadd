@@ -1,35 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-  <!--
-    Moroccan zellige (khatim star-and-cross) lattice tile — seamless 96×96.
-    Stroke colours come from the site palette (moss / saffron) at very low
-    opacity so it reads as a quiet paper texture behind the whole site.
-  -->
-  <g fill="none" stroke-width="1.1" stroke-linejoin="round">
-    <!-- centre eight-pointed star: two squares, one rotated 45° -->
-    <g stroke="#34483a" stroke-opacity="0.10">
-      <polygon points="48,20 76,48 48,76 20,48"/>
-      <polygon points="28.2,28.2 67.8,28.2 67.8,67.8 28.2,67.8"/>
-      <!-- corner quarter-stars -->
-      <polygon points="0,-16 16,0 0,16 -16,0"/>
-      <polygon points="-11.3,-11.3 11.3,-11.3 11.3,11.3 -11.3,11.3"/>
-      <polygon points="96,-16 112,0 96,16 80,0"/>
-      <polygon points="84.7,-11.3 107.3,-11.3 107.3,11.3 84.7,11.3"/>
-      <polygon points="0,80 16,96 0,112 -16,96"/>
-      <polygon points="-11.3,84.7 11.3,84.7 11.3,107.3 -11.3,107.3"/>
-      <polygon points="96,80 112,96 96,112 80,96"/>
-      <polygon points="84.7,84.7 107.3,84.7 107.3,107.3 84.7,107.3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Moroccan zellige star-and-cross (khatam + dirham) — seamless 120×120 tile -->
+  <g fill="none" stroke-width="1.2" stroke-linejoin="round">
+    <g stroke="#34483a" stroke-opacity="0.13">
+      <polygon points="60.00,8.00 75.23,23.23 96.77,23.23 96.77,44.77 112.00,60.00 96.77,75.23 96.77,96.77 75.23,96.77 60.00,112.00 44.77,96.77 23.23,96.77 23.23,75.23 8.00,60.00 23.23,44.77 23.23,23.23 44.77,23.23"/>
+      <polygon points="60.00,20.00 71.72,31.72 88.28,31.72 88.28,48.28 100.00,60.00 88.28,71.72 88.28,88.28 71.72,88.28 60.00,100.00 48.28,88.28 31.72,88.28 31.72,71.72 20.00,60.00 31.72,48.28 31.72,31.72 48.28,31.72"/>
     </g>
-    <!-- saffron eyelets at the star centres -->
-    <g stroke="#b95b3f" stroke-opacity="0.10">
-      <circle cx="48" cy="48" r="4"/>
+    <g stroke="#b95b3f" stroke-opacity="0.12">
+      <polygon points="0.00,-17.00 4.98,-12.02 12.02,-12.02 12.02,-4.98 17.00,0.00 12.02,4.98 12.02,12.02 4.98,12.02 0.00,17.00 -4.98,12.02 -12.02,12.02 -12.02,4.98 -17.00,0.00 -12.02,-4.98 -12.02,-12.02 -4.98,-12.02"/>
+      <polygon points="120.00,-17.00 124.98,-12.02 132.02,-12.02 132.02,-4.98 137.00,0.00 132.02,4.98 132.02,12.02 124.98,12.02 120.00,17.00 115.02,12.02 107.98,12.02 107.98,4.98 103.00,0.00 107.98,-4.98 107.98,-12.02 115.02,-12.02"/>
+      <polygon points="0.00,103.00 4.98,107.98 12.02,107.98 12.02,115.02 17.00,120.00 12.02,124.98 12.02,132.02 4.98,132.02 0.00,137.00 -4.98,132.02 -12.02,132.02 -12.02,124.98 -17.00,120.00 -12.02,115.02 -12.02,107.98 -4.98,107.98"/>
+      <polygon points="120.00,103.00 124.98,107.98 132.02,107.98 132.02,115.02 137.00,120.00 132.02,124.98 132.02,132.02 124.98,132.02 120.00,137.00 115.02,132.02 107.98,132.02 107.98,124.98 103.00,120.00 107.98,115.02 107.98,107.98 115.02,107.98"/>
+    </g>
+    <g stroke="#f0bb66" stroke-opacity="0.15" stroke-width="1">
+      <circle cx="60.0" cy="60.0" r="6"/>
       <circle cx="0" cy="0" r="3"/>
-      <circle cx="96" cy="0" r="3"/>
-      <circle cx="0" cy="96" r="3"/>
-      <circle cx="96" cy="96" r="3"/>
-    </g>
-    <!-- saffron accents: star centres, barely there -->
-    <g stroke="#f0bb66" stroke-opacity="0.10" stroke-width="0.9">
-      <circle cx="48" cy="48" r="8"/>
+      <circle cx="120" cy="0" r="3"/>
+      <circle cx="0" cy="120" r="3"/>
+      <circle cx="120" cy="120" r="3"/>
     </g>
   </g>
 </svg>

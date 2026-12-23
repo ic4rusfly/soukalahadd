@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
+import ZelligeMark from './ZelligeMark.vue';
 
 const { t, lang } = useI18n();
 const VISIT_AGADIR =
@@ -33,7 +34,7 @@ async function subscribe() {
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <strong>Souk El Had</strong>
+        <strong class="footer-title"><ZelligeMark :size="28" /> Souk El Had</strong>
         <span class="footer-tag">{{ t('brand.tagline') }}</span>
         <p class="footer-note">{{ t('footer.note') }}</p>
         <p class="footer-hours">
@@ -86,8 +87,6 @@ async function subscribe() {
     </div>
     <div class="container footer-base">
       <span>© {{ year }} Souk El Had guide · Agadir, Morocco</span>
-      <a class="footer-admin" href="/admin" rel="nofollow">Admin</a>
-      <span class="footer-osm">Map data © OpenStreetMap contributors</span>
     </div>
   </footer>
 </template>
