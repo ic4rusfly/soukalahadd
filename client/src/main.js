@@ -17,6 +17,13 @@ async function start() {
   const app = ssr ? createSSRApp(App) : createApp(App);
   app.use(router);
   app.mount('#app');
+
+  // PWA: offline support for spotty tourist connectivity.
+  if ('serviceWorker' in navigator && !/\/admin/.test(window.location.pathname)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => { /* no SW — site still works */ });
+    });
+  }
 }
 
 start();
