@@ -34,8 +34,13 @@ if (existsSync(join(src, 'icons'))) cpSync(join(src, 'icons'), join(out, 'icons'
 cpSync(join(src, '_next/static/immutable/chunks'), join(out, 'chunks'), { recursive: true });
 mkdirSync(join(out, 'public'), { recursive: true });
 cpSync(join(src, '_next/static/immutable/media'), join(out, 'public/media'), { recursive: true });
-// data bundle (c.bin, stalls.webp)
+// data bundle — only the two files the map app actually fetches
+// (c.bin = map data, stalls.webp = 3D texture). Everything else in map/d
+// was reverse-engineering debris and has been removed from the repo.
 mkdirSync(join(out, 'data'), { recursive: true });
-cpSync(join(src, 'd'), join(out, 'data/d'), { recursive: true });
+mkdirSync(join(out, 'data/d'), { recursive: true });
+for (const f of ['c.bin', 'stalls.webp']) {
+  if (existsSync(join(src, 'd', f))) cpSync(join(src, 'd', f), join(out, 'data/d', f));
+}
 
 console.log('soukmap: map client copied → dist/soukmap');
