@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
-import ZelligeMark from './ZelligeMark.vue';
+import BrandLogo from './BrandLogo.vue';
 
 const { t, lang } = useI18n();
 const VISIT_AGADIR =
@@ -34,7 +34,7 @@ async function subscribe() {
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <strong class="footer-title"><ZelligeMark :size="28" /> Souk El Had</strong>
+        <strong class="footer-title"><BrandLogo :size="26" /> Souk El Had</strong>
         <span class="footer-tag">{{ t('brand.tagline') }}</span>
         <p class="footer-note">{{ t('footer.note') }}</p>
         <p class="footer-hours">

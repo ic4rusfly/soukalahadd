@@ -137,7 +137,16 @@ const gateway = `<!doctype html>
 </head>
 <body>
   <div class="card">
-    <div style="font-size:3.4rem" aria-hidden="true">🧺</div>
+    <svg width="72" height="72" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display:block;margin:0 auto">
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="#b95b3f"/>
+      <rect x="2" y="2" width="60" height="60" rx="15" stroke="#98432f" stroke-width="2.5"/>
+      <g stroke="#f0bb66" stroke-width="2.6" stroke-linejoin="miter">
+        <rect x="26.2" y="10.2" width="11.6" height="11.6"/>
+        <rect x="26.2" y="10.2" width="11.6" height="11.6" transform="rotate(45 32 16)"/>
+      </g>
+      <path d="M21 50 V34.5 A11 13.5 0 1 1 43 34.5 V50 Z" fill="#fcfaf6"/>
+      <rect x="15" y="50" width="34" height="5" rx="2.5" fill="#34483a"/>
+    </svg>
     <p class="tag">Agadir · Morocco</p>
     <h1>Souk El Had</h1>
     <p>A practical visitor guide — market map, A→B walking routes and local tips, in fifteen languages.</p>
