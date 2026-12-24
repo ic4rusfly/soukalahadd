@@ -9,11 +9,11 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { PAGE_LANG_CODES, ARTICLE_LANG_CODES, STATIC_PATHS } from '../shared/site.js';
+import { PAGE_LANG_CODES, ARTICLE_LANG_CODES, STATIC_PATHS, SITE_URL as DEFAULT_SITE_URL } from '../shared/site.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://soukalahadd.vercel.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
 const templatePath = join(dist, 'index.html');
 if (!existsSync(templatePath)) {

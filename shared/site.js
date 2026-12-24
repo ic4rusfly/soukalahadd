@@ -4,6 +4,9 @@
  */
 export const PAGE_LANG_CODES = ['en','fr','ar','es','de','it','pt','ru','zh','ja','ko','fa','tr','nl','hi'];
 
+/** Canonical production origin — single source of truth for SEO/GEO. */
+export const SITE_URL = 'https://soukelahad.com';
+
 /** Static guide paths (relative to the language prefix). */
 export const STATIC_PATHS = [
   '',

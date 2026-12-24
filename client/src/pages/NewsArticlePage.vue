@@ -10,7 +10,7 @@ import { useRoute } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs, faqJsonld, howtoJsonld } from '../composables/useSeo.js';
 import { renderMarkdown } from '../lib/tinymd.js';
-import { PAGE_LANGS } from '../config.js';
+import { PAGE_LANGS, SITE_URL } from '../config.js';
 
 import seedPubs from '../data/publications.json';
 
@@ -82,7 +82,7 @@ function setSeo(p, l) {
         description: excerpt,
         inLanguage: lang.value,
         ...(p.published_at ? { datePublished: p.published_at } : {}),
-        image: p.cover_image ? `https://soukalahad.vercel.app${p.cover_image}` : undefined,
+        image: p.cover_image ? `${SITE_URL}${p.cover_image}` : undefined,
         mainEntityOfPage: `/${lang.value}/news/${slug}`,
         speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.article-body > p:first-of-type'] },
       },

@@ -2,10 +2,13 @@
  * First-party, cookieless visit collection (privacy-friendly, GDPR-friendly):
  * POST /api/collect with { path, ref, lang, utm, screen } — no cookies, no
  * PII, no persistent identifiers. Device parsed from the User-Agent class,
- * source classified from referrer/UTM, country from Vercel's geo header.
- * Stored in Supabase `visits` when configured; a bounded in-memory ring
- * otherwise. Powers the Statistics dashboard inside /admin.
+ * source classified from referrer/UTM, country from the edge geo header
+ * (Vercel / Cloudflare). Stored in MySQL (DB_* env) or Supabase (SUPABASE_*
+ * env); a bounded in-memory ring otherwise. Powers the Statistics dashboard
+ * inside /admin.
  */
+import { hasMySQL, query, iso } from './mysql.js';
+
 const MAX = 20000;
 const memory = [];
 
@@ -41,7 +44,8 @@ export function createCollectHandler({ visits }) {
     if (!p || String(p).length > 300 || !String(p).startsWith('/')) {
       return res.status(400).json({ ok: false });
     }
-    const country = req.headers['x-vercel-ip-country'] || null;
+    const country =
+      req.headers['x-vercel-ip-country'] || req.headers['cf-ip-country'] || null;
     const row = {
       path: String(p).slice(0, 300),
       ref: String(ref || '').slice(0, 300),
@@ -75,6 +79,15 @@ export function createVisitsStore() {
 
   return {
     async add(row) {
+      if (hasMySQL()) {
+        try {
+          await query(
+            'INSERT INTO visits (path, ref, lang, source, device, country, screen) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [row.path, row.ref, row.lang, row.source, row.device, row.country, row.screen],
+          );
+          return;
+        } catch { /* fall through to memory */ }
+      }
       if (hasSupabase) {
         try { await (await client()).from('visits').insert(row); return; } catch { /* fall through */ }
       }
@@ -83,7 +96,16 @@ export function createVisitsStore() {
     },
     async summarize(days = 30) {
       let rows = memory;
-      if (hasSupabase) {
+      if (hasMySQL()) {
+        try {
+          const since = new Date(Date.now() - days * 86400_000);
+          const dbRows = await query(
+            'SELECT path, ref, lang, source, device, country, at FROM visits WHERE at >= ? LIMIT 50000',
+            [since],
+          );
+          rows = dbRows.map((r) => ({ ...r, at: iso(r.at) }));
+        } catch { /* memory fallback */ }
+      } else if (hasSupabase) {
         try {
           const since = new Date(Date.now() - days * 86400_000).toISOString();
           const { data } = await (await client())

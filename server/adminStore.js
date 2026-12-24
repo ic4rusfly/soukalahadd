@@ -1,10 +1,10 @@
 /**
  * Admin data-access layer.
  *
- * With SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY: everything lives in the
- * Supabase tables (see supabase/migrations/0002_admin.sql).
- * Without them: a JSON file store under server/data/admin/ (gitignored) so
- * the admin panel works in local/dev out of the box. Same interface either way.
+ * Driver priority: MySQL (cPanel, DB_* env — deploy/mysql-schema.sql) →
+ * Supabase (SUPABASE_* env, see supabase/migrations/0002_admin.sql) →
+ * JSON file store under server/data/admin/ (gitignored) so the admin panel
+ * works in local/dev out of the box. Same interface either way.
  */
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -13,6 +13,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import { hashPassword } from './passwords.js';
+import { hasMySQL, query, iso, jparse } from './mysql.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fileDir = join(here, 'data', 'admin');
@@ -54,6 +55,12 @@ async function fWrite(name, data) {
 export function createAdminStore() {
   /* ================= users ================= */
   async function listUsers() {
+    if (hasMySQL()) {
+      const rows = await query(
+        'SELECT id, email, name, role, created_at, last_login_at FROM admin_users ORDER BY created_at DESC',
+      );
+      return rows.map((r) => ({ ...r, created_at: iso(r.created_at), last_login_at: iso(r.last_login_at) }));
+    }
     if (hasSupabase()) {
       const { data, error } = await supabase()
         .from('admin_users')
@@ -67,6 +74,12 @@ export function createAdminStore() {
 
   async function getUserByEmail(email) {
     const e = String(email).trim().toLowerCase();
+    if (hasMySQL()) {
+      const rows = await query('SELECT * FROM admin_users WHERE email = ? LIMIT 1', [e]);
+      if (!rows.length) return null;
+      const r = rows[0];
+      return { ...r, created_at: iso(r.created_at), last_login_at: iso(r.last_login_at) };
+    }
     if (hasSupabase()) {
       const { data, error } = await supabase()
         .from('admin_users')
@@ -81,6 +94,12 @@ export function createAdminStore() {
   }
 
   async function getUserById(id) {
+    if (hasMySQL()) {
+      const rows = await query('SELECT * FROM admin_users WHERE id = ? LIMIT 1', [id]);
+      if (!rows.length) return null;
+      const r = rows[0];
+      return { ...r, created_at: iso(r.created_at), last_login_at: iso(r.last_login_at) };
+    }
     if (hasSupabase()) {
       const { data, error } = await supabase()
         .from('admin_users')
@@ -106,7 +125,12 @@ export function createAdminStore() {
       created_at: new Date().toISOString(),
       last_login_at: null,
     };
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query(
+        'INSERT INTO admin_users (id, email, name, role, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+        [row.id, row.email, row.name, row.role, row.password_hash, new Date(row.created_at)],
+      );
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('admin_users').insert(row);
       if (error) throw error;
     } else {
@@ -120,7 +144,9 @@ export function createAdminStore() {
 
   async function updateUserPassword(id, password) {
     const hash = await hashPassword(password);
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('UPDATE admin_users SET password_hash = ? WHERE id = ?', [hash, id]);
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('admin_users').update({ password_hash: hash }).eq('id', id);
       if (error) throw error;
     } else {
@@ -134,7 +160,9 @@ export function createAdminStore() {
 
   async function updateUserRole(id, role) {
     const r = role === 'admin' ? 'admin' : 'editor';
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('UPDATE admin_users SET role = ? WHERE id = ?', [r, id]);
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('admin_users').update({ role: r }).eq('id', id);
       if (error) throw error;
     } else {
@@ -147,7 +175,9 @@ export function createAdminStore() {
   }
 
   async function deleteUser(id) {
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('DELETE FROM admin_users WHERE id = ?', [id]);
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('admin_users').delete().eq('id', id);
       if (error) throw error;
     } else {
@@ -158,7 +188,9 @@ export function createAdminStore() {
 
   async function touchLogin(id) {
     const at = new Date().toISOString();
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('UPDATE admin_users SET last_login_at = ? WHERE id = ?', [new Date(at), id]);
+    } else if (hasSupabase()) {
       await supabase().from('admin_users').update({ last_login_at: at }).eq('id', id);
     } else {
       const users = await fRead('users', []);
@@ -168,13 +200,22 @@ export function createAdminStore() {
   }
 
   async function countUsers() {
+    if (hasMySQL()) {
+      const rows = await query('SELECT COUNT(*) AS n FROM admin_users');
+      return Number(rows[0].n);
+    }
     return (await listUsers()).length;
   }
 
   /* ================= sessions ================= */
   async function saveSession({ tokenHash, userId, expiresAt }) {
     const row = { token_hash: tokenHash, user_id: userId, expires_at: expiresAt, created_at: new Date().toISOString() };
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query(
+        'INSERT INTO admin_sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)',
+        [row.token_hash, row.user_id, new Date(row.expires_at), new Date(row.created_at)],
+      );
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('admin_sessions').insert(row);
       if (error) throw error;
     } else {
@@ -185,6 +226,12 @@ export function createAdminStore() {
   }
 
   async function getSession(tokenHash) {
+    if (hasMySQL()) {
+      const rows = await query('SELECT * FROM admin_sessions WHERE token_hash = ? LIMIT 1', [tokenHash]);
+      if (!rows.length) return null;
+      const r = rows[0];
+      return { ...r, expires_at: iso(r.expires_at), created_at: iso(r.created_at) };
+    }
     if (hasSupabase()) {
       const { data, error } = await supabase()
         .from('admin_sessions').select('*').eq('token_hash', tokenHash).maybeSingle();
@@ -196,7 +243,9 @@ export function createAdminStore() {
   }
 
   async function deleteSession(tokenHash) {
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('DELETE FROM admin_sessions WHERE token_hash = ?', [tokenHash]);
+    } else if (hasSupabase()) {
       await supabase().from('admin_sessions').delete().eq('token_hash', tokenHash);
     } else {
       const list = (await fRead('sessions', [])).filter((s) => s.token_hash !== tokenHash);
@@ -224,7 +273,32 @@ export function createAdminStore() {
     };
   }
 
+  /** Map a MySQL publications row to the shape normalizePub expects. */
+  function pubFromMysql(r) {
+    return normalizePub({
+      id: r.id,
+      slug: r.slug,
+      category: r.category,
+      cover_image: r.cover_image,
+      cover_credit: r.cover_credit,
+      status: r.status,
+      author: r.author,
+      published_at: iso(r.published_at),
+      created_at: iso(r.created_at),
+      updated_at: iso(r.updated_at),
+      title: jparse(r.title, {}),
+      excerpt: jparse(r.excerpt, {}),
+      body_md: jparse(r.body_md, {}),
+    });
+  }
+
   async function listPublications({ includeDrafts = false } = {}) {
+    if (hasMySQL()) {
+      const rows = includeDrafts
+        ? await query('SELECT * FROM publications ORDER BY created_at DESC')
+        : await query("SELECT * FROM publications WHERE status = 'published' ORDER BY created_at DESC");
+      return rows.map(pubFromMysql);
+    }
     if (hasSupabase()) {
       let q = supabase().from('publications').select('*').order('created_at', { ascending: false });
       if (!includeDrafts) q = q.eq('status', 'published');
@@ -240,11 +314,15 @@ export function createAdminStore() {
   }
 
   async function getPublication(idOrSlug) {
+    if (hasMySQL()) {
+      const rows = await query('SELECT * FROM publications WHERE slug = ? OR id = ? LIMIT 1', [idOrSlug, idOrSlug]);
+      return rows.length ? pubFromMysql(rows[0]) : null;
+    }
     if (hasSupabase()) {
-      const q = supabase().from('publications').select('*');
-      const { data, error } = await (idOrSlug.includes('-')
-        ? await q.or(`slug.eq.${idOrSlug},id.eq.${idOrSlug}`)
-        : await q.eq('slug', idOrSlug)).maybeSingle();
+      const { data, error } = await supabase()
+        .from('publications').select('*')
+        .or(`slug.eq.${idOrSlug},id.eq.${idOrSlug}`)
+        .maybeSingle();
       if (error) throw error;
       return data ? normalizePub(data) : null;
     }
@@ -269,7 +347,26 @@ export function createAdminStore() {
       excerpt: pub.excerpt || {},
       body_md: pub.body_md || {},
     };
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query(
+        `INSERT INTO publications
+           (id, slug, category, cover_image, cover_credit, status, author,
+            published_at, created_at, updated_at, title, excerpt, body_md)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+           slug = VALUES(slug), category = VALUES(category),
+           cover_image = VALUES(cover_image), cover_credit = VALUES(cover_credit),
+           status = VALUES(status), author = VALUES(author),
+           published_at = VALUES(published_at), updated_at = VALUES(updated_at),
+           title = VALUES(title), excerpt = VALUES(excerpt), body_md = VALUES(body_md)`,
+        [
+          row.id, row.slug, row.category, row.cover_image, row.cover_credit, row.status,
+          row.author, row.published_at ? new Date(row.published_at) : null,
+          new Date(row.created_at), new Date(row.updated_at),
+          JSON.stringify(row.title), JSON.stringify(row.excerpt), JSON.stringify(row.body_md),
+        ],
+      );
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('publications').upsert(row);
       if (error) throw error;
     } else {
@@ -283,7 +380,9 @@ export function createAdminStore() {
   }
 
   async function deletePublication(id) {
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('DELETE FROM publications WHERE id = ?', [id]);
+    } else if (hasSupabase()) {
       const { error } = await supabase().from('publications').delete().eq('id', id);
       if (error) throw error;
     } else {
@@ -295,7 +394,12 @@ export function createAdminStore() {
   /* ================= subscribers ================= */
   async function addSubscriber(email, lang = 'en') {
     const e = String(email).trim().toLowerCase();
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query(
+        'INSERT INTO subscribers (email, lang) VALUES (?, ?) ON DUPLICATE KEY UPDATE lang = VALUES(lang)',
+        [e, lang],
+      );
+    } else if (hasSupabase()) {
       const { error } = await supabase()
         .from('subscribers').upsert({ email: e, lang }, { onConflict: 'email' });
       if (error) throw error;
@@ -310,6 +414,10 @@ export function createAdminStore() {
   }
 
   async function listSubscribers() {
+    if (hasMySQL()) {
+      const rows = await query('SELECT * FROM subscribers ORDER BY created_at DESC');
+      return rows.map((r) => ({ ...r, confirmed: Boolean(r.confirmed), created_at: iso(r.created_at) }));
+    }
     if (hasSupabase()) {
       const { data, error } = await supabase().from('subscribers').select('*').order('created_at', { ascending: false });
       if (error) throw error;
@@ -319,7 +427,9 @@ export function createAdminStore() {
   }
 
   async function deleteSubscriber(email) {
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      await query('DELETE FROM subscribers WHERE email = ?', [String(email).toLowerCase()]);
+    } else if (hasSupabase()) {
       await supabase().from('subscribers').delete().eq('email', String(email).toLowerCase());
     } else {
       const list = (await fRead('subscribers', [])).filter((s) => s.email !== String(email).toLowerCase());
@@ -329,8 +439,12 @@ export function createAdminStore() {
 
   /* ================= settings ================= */
   async function getSettings() {
+    if (hasMySQL()) {
+      const rows = await query('SELECT `key`, `value` FROM app_settings');
+      return Object.fromEntries(rows.map((r) => [r.key, jparse(r.value, null)]));
+    }
     if (hasSupabase()) {
-      const { data, error } = await supabase().from('settings').select('*');
+      const { data, error } = await supabase().from('app_settings').select('*');
       if (error) throw error;
       return Object.fromEntries((data || []).map((r) => [r.key, r.value]));
     }
@@ -338,9 +452,19 @@ export function createAdminStore() {
   }
 
   async function setSettings(partial) {
-    if (hasSupabase()) {
+    if (hasMySQL()) {
+      const keys = Object.keys(partial);
+      if (keys.length) {
+        const sql =
+          'INSERT INTO app_settings (`key`, `value`) VALUES ' +
+          keys.map(() => '(?, ?)').join(', ') +
+          ' ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)';
+        const params = keys.flatMap((k) => [k, JSON.stringify(partial[k])]);
+        await query(sql, params);
+      }
+    } else if (hasSupabase()) {
       const rows = Object.entries(partial).map(([key, value]) => ({ key, value }));
-      const { error } = await supabase().from('settings').upsert(rows, { onConflict: 'key' });
+      const { error } = await supabase().from('app_settings').upsert(rows, { onConflict: 'key' });
       if (error) throw error;
     } else {
       const cur = await fRead('settings', {});
