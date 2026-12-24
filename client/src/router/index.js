@@ -22,7 +22,7 @@ import NewsArticlePage from '../pages/NewsArticlePage.vue';
 import AdminPage from '../pages/AdminPage.vue';
 import NotFoundPage from '../pages/NotFoundPage.vue';
 
-const L = '(en|fr|ar|es|de|it)';
+const L = '(en|fr|ar|es|de|it|pt|ru|zh|ja|ko|fa|tr|nl|hi)';
 
 export { STATIC_PATHS };
 
@@ -98,7 +98,7 @@ export function createAppRouter() {
       try {
         localStorage.setItem('souk.lang', lang);
         document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.dir = lang === 'ar' || lang === 'fa' ? 'rtl' : 'ltr';
       } catch {
         /* private mode — fine */
       }

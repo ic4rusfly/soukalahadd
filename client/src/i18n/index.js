@@ -13,6 +13,15 @@ export const LANGS = [
   { code: 'es', label: 'Español', dir: 'ltr' },
   { code: 'de', label: 'Deutsch', dir: 'ltr' },
   { code: 'it', label: 'Italiano', dir: 'ltr' },
+  { code: 'pt', label: 'Português', dir: 'ltr' },
+  { code: 'ru', label: 'Русский', dir: 'ltr' },
+  { code: 'zh', label: '中文', dir: 'ltr' },
+  { code: 'ja', label: '日本語', dir: 'ltr' },
+  { code: 'ko', label: '한국어', dir: 'ltr' },
+  { code: 'fa', label: 'فارسی', dir: 'rtl' },
+  { code: 'tr', label: 'Türkçe', dir: 'ltr' },
+  { code: 'nl', label: 'Nederlands', dir: 'ltr' },
+  { code: 'hi', label: 'हिन्दी', dir: 'ltr' },
 ]
 
 export const DEFAULT_LANG = 'en'
@@ -31,7 +40,7 @@ function dict(lang) {
 
 export function isLang(code) { return LANG_CODES.includes(code) }
 
-export function dirOf(lang) { return lang === 'ar' ? 'rtl' : 'ltr' }
+export function dirOf(lang) { return lang === 'ar' || lang === 'fa' ? 'rtl' : 'ltr' }
 
 /** Interpolate {placeholders} in a template string. */
 export function interpolate(str, vars) {

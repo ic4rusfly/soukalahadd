@@ -34,7 +34,7 @@ if (!existsSync(storeFile)) {
 
 // 3) llms.txt — generative-engine-optimised site summary (GEO)
 const SITE = 'https://soukalahad.vercel.app';
-const LANGS = ['en', 'fr', 'ar', 'es', 'de', 'it'];
+const LANGS = ['en', 'fr', 'ar', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ko', 'fa', 'tr', 'nl', 'hi'];
 const CAT_LABEL = {
   history: 'History of Agadir', guide: 'Practical guides', culture: 'Culture & food',
   agriculture: 'Agriculture & argan', news: 'News',
@@ -47,10 +47,12 @@ let llms = `# Souk El Had Agadir — Visitor Guide
 > covered market of Agadir, Morocco — plus the history of Agadir (Portuguese
 > fort 1505, sugar route, 1960 earthquake), Agadir Oufella, the argan economy
 > of Souss-Massa, and day trips across the region. 34 in-depth articles in six
-> languages: English, French, Arabic, Spanish, German, Italian.
+> languages: English, French, Arabic, Spanish, German, Italian, Portuguese,
+> Russian, Chinese, Japanese, Korean, Persian, Turkish, Dutch and Hindi
+> (article bodies: EN/FR/AR/ES/DE/IT; other UI languages fall back to English).
 
 Site: ${SITE}
-Languages: ${LANGS.map((l) => `${l} (${SITE}/${l})`).join(', ')} — every article exists in all six.
+Languages: ${LANGS.map((l) => `${l} (${SITE}/${l})`).join(', ')} — article bodies in six (EN/FR/AR/ES/DE/IT); other UI languages fall back to English.
 Interactive map of the souk (zones, 13 numbered gates, routes): ${SITE}/en/map
 Facts: open Tuesday–Sunday ~9:00–20:00, closed Mondays; 13 hectares, 13 gates
 named after Moroccan cities; built during the post-1960-earthquake reconstruction;
