@@ -451,6 +451,8 @@ img {
   box-shadow: var(--shadow-soft);
   min-width: 170px;
   z-index: 1300;
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
 }
 .lang-option {
   width: 100%;

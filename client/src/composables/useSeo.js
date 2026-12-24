@@ -212,6 +212,15 @@ export const OG_LOCALE = {
   es: 'es_ES',
   de: 'de_DE',
   it: 'it_IT',
+  pt: 'pt_PT',
+  ru: 'ru_RU',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  fa: 'fa_IR',
+  tr: 'tr_TR',
+  nl: 'nl_NL',
+  hi: 'hi_IN',
 };
 
 /** Alternate-language list for a page kind. */

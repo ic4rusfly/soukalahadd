@@ -61,9 +61,9 @@ app.use((req, res, next) => {
 
 // Dynamic news articles (created in the admin panel after the build) are
 // not prerendered — serve the SPA shell and let the client fetch the API.
-const newsSlug = /^\/(en|fr|ar|es|de|it)\/news\/([\w-]+)$/;
+const newsSlug = /^\/(en|fr|ar|es|de|it|pt|ru|zh|ja|ko|fa|tr|nl|hi)\/news\/([\w-]+)$/;
 const adminPath = /^\/admin$/;
-const adminLangPath = /^\/(en|fr|ar|es|de|it)\/admin$/;
+const adminLangPath = /^\/(en|fr|ar|es|de|it|pt|ru|zh|ja|ko|fa|tr|nl|hi)\/admin$/;
 app.use((req, res, next) => {
   if (adminLangPath.test(req.path)) return res.redirect(308, '/admin');
   if ((newsSlug.test(req.path) || adminPath.test(req.path)) && existsSync(join(dist, 'shell.html'))) {

@@ -132,7 +132,7 @@ const gateway = `<!doctype html>
   p{color:#55594f}
 </style>
 <script>
-(function(){try{var s=localStorage.getItem('souk.lang');var n=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase().slice(0,2)});var l=s||n[0];if(['en','fr','ar','es','de','it'].indexOf(l)<0)l='en';location.replace('/'+l)}catch(e){location.replace('/en')}})();
+(function(){try{var s=localStorage.getItem('souk.lang');var n=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase().slice(0,2)});var l=s||n[0];if(['en','fr','ar','es','de','it','pt','ru','zh','ja','ko','fa','tr','nl','hi'].indexOf(l)<0)l='en';location.replace('/'+l)}catch(e){location.replace('/en')}})();
 </script>
 </head>
 <body>
@@ -140,7 +140,7 @@ const gateway = `<!doctype html>
     <div style="font-size:3.4rem" aria-hidden="true">🧺</div>
     <p class="tag">Agadir · Morocco</p>
     <h1>Souk El Had</h1>
-    <p>A practical visitor guide — market map, A→B walking routes and local tips, in six languages.</p>
+    <p>A practical visitor guide — market map, A→B walking routes and local tips, in fifteen languages.</p>
     <nav>
       <a href="/en" lang="en">English</a>
       <a href="/fr" lang="fr">Français</a>
@@ -148,6 +148,15 @@ const gateway = `<!doctype html>
       <a href="/es" lang="es">Español</a>
       <a href="/de" lang="de">Deutsch</a>
       <a href="/it" lang="it">Italiano</a>
+      <a href="/pt" lang="pt">Português</a>
+      <a href="/ru" lang="ru">Русский</a>
+      <a href="/zh" lang="zh">中文</a>
+      <a href="/ja" lang="ja">日本語</a>
+      <a href="/ko" lang="ko">한국어</a>
+      <a href="/fa" lang="fa" dir="rtl">فارسی</a>
+      <a href="/tr" lang="tr">Türkçe</a>
+      <a href="/nl" lang="nl">Nederlands</a>
+      <a href="/hi" lang="hi">हिन्दी</a>
     </nav>
   </div>
 </body>

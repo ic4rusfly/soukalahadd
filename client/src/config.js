@@ -16,6 +16,6 @@ export const MARKET = Object.freeze({
 });
 
 /** Languages served with full static routes. */
-export const PAGE_LANGS = ['en', 'fr', 'ar', 'es', 'de', 'it'];
+export const PAGE_LANGS = ['en', 'fr', 'ar', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ko', 'fa', 'tr', 'nl', 'hi'];
 /** Markdown guides exist in these languages only. */
 export const ARTICLE_LANGS = ['en', 'fr', 'ar'];

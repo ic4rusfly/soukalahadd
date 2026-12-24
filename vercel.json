@@ -10,7 +10,7 @@
       "statusCode": 308
     },
     {
-      "source": "/:lang(en|fr|ar|es|de|it)/admin",
+      "source": "/:lang(en|fr|ar|es|de|it|pt|ru|zh|ja|ko|fa|tr|nl|hi)/admin",
       "destination": "/admin",
       "statusCode": 308
     }
