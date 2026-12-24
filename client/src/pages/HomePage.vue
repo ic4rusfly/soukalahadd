@@ -63,12 +63,6 @@ const marketGroups = computed(() => tlist('market'));
 const phrases = computed(() => tlist('phrases').slice(0, 3));
 const faqIds = ['q1', 'q2', 'q3'];
 
-const stats = [
-  { n: '13+', label: () => t('facts.area') },
-  { n: '3,000+', label: () => t('facts.shops') },
-  { n: '13', label: () => t('facts.gates') },
-];
-
 const topics = [
   { to: 'history', icon: '🏛️', titleKey: 'topic.cultureTitle', descKey: 'page.history.description', name: 'history' },
   { to: 'culture', icon: '🎵', titleKey: 'topic.cultureTitle', descKey: 'page.culture.description', name: 'culture' },
@@ -84,90 +78,59 @@ const GOOGLE_MAPS =
 
 <template>
   <div>
-    <!-- HERO — the gate -->
-    <section class="hero hero-v3">
-      <div class="container hero-v3-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">
-            <span class="kicker-diamond" aria-hidden="true"></span>
-            {{ t('hero.eyebrow') }}
-          </p>
-          <h1 class="hero-display">
-            <span class="hero-wordmark">
-              <span class="hero-word-outline">Souk</span>
-              <span class="hero-word-solid">El Had</span>
-            </span>
-            <span class="hero-hook">{{ t('hero.title1') }} <em>{{ t('hero.title2') }}</em></span>
-            <span class="hero-arabic" lang="ar" dir="rtl">سوق الأحد — أكادير</span>
-          </h1>
-          <p class="lede">{{ t('hero.description') }}</p>
-          <div class="hero-actions">
-            <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
-              {{ t('hero.primary') }}
-            </RouterLink>
-            <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
-              {{ t('hero.secondary') }}
-            </RouterLink>
-            <a
-              class="btn btn-secondary"
-              href="https://www.google.com/maps/dir/?api=1&destination=30.4128,-9.5796"
-              target="_blank"
-              rel="noopener"
-            >
-              {{ t('hero.google') }} ↗
-            </a>
-          </div>
-          <ul class="hero-chips" :aria-label="t('hero.footnote')">
-            <li class="badge"><span aria-hidden="true">🕐</span> {{ t('hero.chipHours') }}</li>
-            <li class="badge"><span aria-hidden="true">💵</span> {{ t('hero.chipCash') }}</li>
-            <li>
-              <RouterLink class="badge badge-link" :to="`/${lang}/notes`">
-                <span aria-hidden="true">🗣️</span> {{ t('hero.chipPhrases') }}
-              </RouterLink>
-            </li>
-          </ul>
-          <p class="hero-footnote">{{ t('hero.footnote') }}</p>
-        </div>
+    <!-- HERO v4 — full-bleed immersive -->
+    <section class="hero-v4" aria-label="Souk El Had">
+      <img
+        class="hero-v4-bg"
+        src="/assets/publications/anime-souk-aerial.jpg"
+        alt=""
+        width="1600"
+        height="1152"
+        fetchpriority="high"
+      />
+      <div class="hero-v4-overlay" aria-hidden="true"></div>
 
-        <div class="hero-visual">
-          <figure class="hero-arch">
-            <div class="hero-picture">
-              <img
-                src="/assets/publications/anime-souk-aerial.jpg"
-                :alt="t('hero.imageAlt')"
-                width="960"
-                height="1152"
-              />
-              <div v-if="openNow !== null" class="hero-now" role="status">
-                <span class="now-dot" :class="openNow ? 'on' : 'off'" aria-hidden="true"></span>
-                <span class="now-text">
-                  <strong>{{ openNow ? t('hero.nowOpen') : t('hero.nowClosed') }}</strong>
-                  <small>{{ t('hero.chipHours') }}</small>
-                </span>
-              </div>
-            </div>
-            <div class="hero-stamp" role="note" :aria-label="t('hero.stamp.aria')">
-              <span class="overline">{{ t('hero.stamp.overline') }}</span>
-              <span class="big">13+<small>{{ t('hero.stamp.unit') }}</small></span>
-              <span class="caption">{{ t('hero.stamp.caption') }}</span>
-            </div>
-          </figure>
-        </div>
+      <div v-if="openNow !== null" class="hero-now" role="status">
+        <span class="now-dot" :class="openNow ? 'on' : 'off'" aria-hidden="true"></span>
+        <span class="now-text">
+          <strong>{{ openNow ? t('hero.nowOpen') : t('hero.nowClosed') }}</strong>
+          <small>{{ t('hero.chipHours') }}</small>
+        </span>
       </div>
-      <span class="hero-cue" aria-hidden="true">↓</span>
-    </section>
 
-    <!-- STATS -->
-    <section class="section" :aria-label="t('facts.aria')">
-      <div class="container stats">
-        <div v-for="s in stats" :key="s.n" class="stat">
-          <strong>{{ s.n }}</strong>
-          <span>{{ s.label() }}</span>
+      <div class="container hero-v4-content">
+        <p class="hero-v4-kicker">
+          <span lang="ar" dir="rtl">سوق الأحد</span>
+          <span class="v4-sep" aria-hidden="true"></span>
+          <span>{{ t('hero.eyebrow') }}</span>
+        </p>
+        <h1 class="hero-v4-title">
+          {{ t('hero.title1') }}
+          <em>{{ t('hero.title2') }}</em>
+        </h1>
+        <p class="hero-v4-lede">{{ t('hero.description') }}</p>
+        <div class="hero-actions">
+          <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
+            {{ t('hero.primary') }}
+          </RouterLink>
+          <RouterLink class="btn btn-v4-ghost" :to="`/${lang}/visit`">
+            {{ t('hero.secondary') }}
+          </RouterLink>
         </div>
-        <div class="stat">
-          <strong>{{ t('facts.kind') }}</strong>
-          <span>{{ t('facts.market') }}</span>
-        </div>
+        <ul class="hero-chips" :aria-label="t('hero.footnote')">
+          <li class="badge v4-badge"><span aria-hidden="true">💵</span> {{ t('hero.chipCash') }}</li>
+          <li>
+            <RouterLink class="badge badge-link v4-badge" :to="`/${lang}/notes`">
+              <span aria-hidden="true">🗣️</span> {{ t('hero.chipPhrases') }}
+            </RouterLink>
+          </li>
+        </ul>
+
+        <dl class="hero-v4-stats" :aria-label="t('facts.aria')">
+          <div class="v4-stat"><dt>13+</dt><dd>{{ t('facts.area') }}</dd></div>
+          <div class="v4-stat"><dt>3,000+</dt><dd>{{ t('facts.shops') }}</dd></div>
+          <div class="v4-stat"><dt>13</dt><dd>{{ t('facts.gates') }}</dd></div>
+        </dl>
       </div>
     </section>
 
