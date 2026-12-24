@@ -11,3 +11,6 @@ npm-debug.log*
 
 # local admin fallback store
 server/data/admin/
+
+# cPanel upload package
+soukelahad-cpanel.tar.gz

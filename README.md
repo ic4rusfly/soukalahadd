@@ -79,7 +79,8 @@ redirects to `/en/map`. Static files always win over rewrites.
 
 Set `VITE_SITE_URL` (build-time) to the canonical domain so canonical,
 hreflang and sitemap URLs are correct — production uses
-`https://soukalahad.vercel.app`.
+`https://soukelahad.com` (deployed on cPanel; see `CPANEL-DEPLOY.md`).
+The Vercel deployment acts as a mirror.
 
 ### Admin panel (`/admin`)
 

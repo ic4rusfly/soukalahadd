@@ -161,12 +161,12 @@ export function localBusinessJsonld() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://soukalahad.vercel.app/#souk-el-had',
+    '@id': `${SITE_URL}/#souk-el-had`,
     name: 'Souk El Had d\u2019Agadir',
     alternateName: ['Souk Al Ahed', 'Souk El Had Agadir', 'سوق الأحد أكادير'],
     description: 'The largest covered market in Agadir — 13 sections behind numbered gates, spices, argan oil, silver, crafts and street food. Closed Mondays.',
-    url: 'https://soukalahad.vercel.app/',
-    image: 'https://soukalahad.vercel.app/assets/images/pwa-icon-512.png',
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/assets/images/pwa-icon-512.png`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Agadir',

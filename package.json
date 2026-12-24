@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Souk El Had, Agadir \u2014 interactive market map, A\u2192B walking itineraries and visitor guide. Vue 3 + Express + Supabase, deployed on Vercel.",
+  "description": "Souk El Had, Agadir — interactive market map, A→B walking itineraries and visitor guide. Vue 3 + Express, MySQL (cPanel) or Supabase (Vercel).",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:client": "vite",
@@ -24,10 +24,14 @@
     "@supabase/supabase-js": "^2.54.0",
     "express": "^5.1.0",
     "vue": "^3.5.17",
-    "vue-router": "^4.5.1"
+    "vue-router": "^4.5.1",
+    "mysql2": "^3.11.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
     "vite": "^7.1.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

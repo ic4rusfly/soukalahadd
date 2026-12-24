@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE_URL } from '../shared/site.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const seedDir = join(root, 'content', 'publications');
@@ -33,7 +34,7 @@ if (!existsSync(storeFile)) {
 }
 
 // 3) llms.txt — generative-engine-optimised site summary (GEO)
-const SITE = 'https://soukalahad.vercel.app';
+const SITE = SITE_URL;
 const LANGS = ['en', 'fr', 'ar', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ko', 'fa', 'tr', 'nl', 'hi'];
 const CAT_LABEL = {
   history: 'History of Agadir', guide: 'Practical guides', culture: 'Culture & food',

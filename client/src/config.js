@@ -1,8 +1,9 @@
 /**
  * Site-wide constants shared by the app, SEO and the prerenderer.
- * SITE_URL is baked at build time (Vercel env `VITE_SITE_URL` overrides).
+ * SITE_URL lives in shared/site.js (single source of truth); Vercel builds
+ * can still override it with the `VITE_SITE_URL` env at build time.
  */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://soukalahadd.vercel.app').replace(/\/+$/, '');
+export { SITE_URL } from '~shared/site.js';
 
 /** Market centre (Souk El Had, Agadir) — geo/SEO constants. */
 export const MARKET = Object.freeze({
