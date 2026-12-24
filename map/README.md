@@ -17,17 +17,16 @@ files and media. Everything here was fetched from the public site on 2026-12-16.
 
 ```
 index.html                         prerendered shell of "/" (15 KB)
-_rendered.html                     DOM after the app hydrated in headless Chrome
 _manifest.txt                      HTTP status, size, content type of each URL
 sw.js                              hand-written service worker (cache logic)
 manifest.webmanifest               PWA manifest (shortcuts: categories, gates, info)
 robots.txt, sitemap.xml
 favicon.ico, icon.svg, apple-icon.png
 icons/                             PWA icons and shortcut icons
-d/c.bin                            map data fetched by the app (`/d/c.bin?v=40fa650a91`)
-d/stalls.webp                      stall texture used by the 3D view
-d/c.decoded.json                   c.bin decoded to JSON, coordinates expanded
-d/fallback-guide.decoded.json      guide dataset embedded (base64) in chunk 3omcm7y3hbp42.js
+d/                                 runtime data only: c.bin + stalls.webp
+                                   (reverse-engineering artifacts — _rendered.html,
+                                   decode.mjs, *.decoded.json — were removed in the
+                                   repo cleanup; recover them from git history)
 _next/static/immutable/chunks/     all CSS and JS chunks (hash names are immutable)
 _next/static/immutable/media/      Leaflet images referenced by the CSS
 ```
@@ -82,15 +81,16 @@ The app fetches `/d/c.bin?v=40fa650a91` and decodes it in
 3. UTF-8 JSON with delta-encoded coordinate arrays (`"~"` keys expand to
    `[lat/1e7, lng/1e7]` pairs).
 
-Decoded result (`d/c.decoded.json`): an OSM FeatureCollection, 1,055 features
+Decoded result: an OSM FeatureCollection, 1,055 features
 (727 Polygon, 239 LineString, 89 Point), `license: ODbL-1.0`,
 `source: https://www.openstreetmap.org/copyright`, retrieved 2026-09-24.
-See `d/decode.mjs` for a working decoder.
+(The working decoder `d/decode.mjs` and the two `*.decoded.json` outputs were
+removed in the repo cleanup — recover from git history if needed.)
 
 The same chunk embeds a second compressed dataset as a 5,956-character base64
 string (keys `source, blockUses, traced, aisles, squares, toilets, landmarks,
-access, yard, yardWall, cornerGate`). `d/fallback-guide.decoded.json` is that
-dataset decoded and expanded.
+access, yard, yardWall, cornerGate`). Its decoded form was previously kept as
+`d/fallback-guide.decoded.json` (removed in the cleanup).
 
 ## Checks performed
 
