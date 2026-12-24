@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router';
 import { useI18n } from '../composables/useI18n.js';
 import { useTheme } from '../composables/useTheme.js';
 import LangSwitcher from './LangSwitcher.vue';
-import ZelligeMark from './ZelligeMark.vue';
+import BrandLogo from './BrandLogo.vue';
 
 const { t, lang } = useI18n();
 const route = useRoute();
@@ -32,7 +32,7 @@ const links = [
     <div class="container header-inner">
       <RouterLink class="brand" :to="`/${lang}`" :aria-label="t('brand.aria')">
         <span class="brand-mark" aria-hidden="true">
-          <ZelligeMark :size="40" />
+          <BrandLogo :size="40" />
         </span>
         <span class="brand-text">
           <strong>Souk El Had</strong>
