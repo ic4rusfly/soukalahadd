@@ -1,6 +1,6 @@
 # Historical photo credits
 
-The history page uses two authentic archival photographs. Both files are reproduced unchanged; visible captions link to the source record and the applicable license. No AI-generated image is used.
+The history page uses two authentic archival photographs. Both files are reproduced unchanged; visible captions link to the source record and the applicable license.
 
 - `agadir-founti-port-1930.jpg` — “Agadir. Le quartier de Founti et le port en construction en 1930.” Photograph by Emile Bouvier, family collection. Original: 1,287 × 949 px. Licensed CC BY-SA 3.0. Source: [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Agadir_Founti_1930.jpg).
 - `agadir-founti-beach-1930.jpg` — “Agadir, Maroc — le quartier de Founti et la plage.” Photograph by Émile Bouvier, personal archive, taken in 1930. Original: 935 × 616 px. Licensed CC BY-SA 3.0. Source: [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Agadir_La_plage_1930.jpg).

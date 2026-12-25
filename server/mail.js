@@ -70,6 +70,17 @@ async function deliver(mailOptions) {
 
 const from = () => process.env.CONTACT_FROM || process.env.SMTP_USER;
 const to = () => process.env.CONTACT_TO || process.env.CONTACT_FROM || process.env.SMTP_USER;
+/* Every outgoing email is copied to the site's own inbox so each send is
+ * traceable in one place (plus the owner Gmail CC on contact notifications). */
+function trackingCc(primaryRecipient, ...extras) {
+  const inbox = to();
+  const ownerCc = process.env.CONTACT_CC || 'el.azzouzy.youssef@gmail.com';
+  const skip = [primaryRecipient, ...(extras || [])].filter(Boolean).map((a) => a.toLowerCase());
+  // self-CC (From == site inbox) is intentional: it puts a tracking copy in
+  // the site's own mailbox for every outgoing email.
+  return [...new Set([inbox, ownerCc, ...extras.filter(Boolean)])]
+    .filter((addr) => !skip.includes(addr.toLowerCase()));
+}
 
 const esc = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -106,7 +117,7 @@ export async function sendContactNotification(msg) {
       from: from(),
       to: to(),
       // every client contact message is copied to the owner's gmail
-      cc: process.env.CONTACT_CC || 'el.azzouzy.youssef@gmail.com',
+      cc: trackingCc(to()),
       replyTo: msg.email,
       subject,
       text,
@@ -142,6 +153,7 @@ export async function sendMail({ to, subject, text, html }) {
     const info = await deliver({
       from: from(),
       to: String(to).trim(),
+      cc: trackingCc(String(to).trim()),
       subject: String(subject).trim(),
       text: String(text),
       ...(html ? { html: String(html) } : {}),
@@ -159,6 +171,7 @@ export async function sendContactAutoreply(msg) {
     await deliver({
       from: from(),
       to: msg.email,
+      cc: trackingCc(msg.email),
       subject: 'Thank you for your message — Souk El Had visitor guide',
       text:
         `Thank you for contacting the Souk El Had visitor guide (soukelahad.com).\n\n` +

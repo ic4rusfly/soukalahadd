@@ -80,8 +80,6 @@ const GOOGLE_MAPS =
   <div>
     <!-- HERO v5 — the poster -->
     <section class="hero-v6">
-      <span class="hero-v6-glow" aria-hidden="true"></span>
-      <span class="hero-v6-mark" aria-hidden="true"></span>
       <div class="hero-v6-inner">
         <div class="hero-v6-copy">
           <p class="hero-v6-kicker">
@@ -114,6 +112,8 @@ const GOOGLE_MAPS =
         <figure class="hero-v6-art">
           <img
             src="/assets/images/hero-v6.jpg"
+            srcset="/assets/images/hero-v6-mob.jpg 640w, /assets/images/hero-v6.jpg 928w"
+            sizes="(max-width: 880px) 92vw, 40vw"
             alt=""
             width="928"
             height="1152"

@@ -20,7 +20,7 @@ function apply(value) {
   if (typeof document !== 'undefined') {
     document.documentElement.dataset.theme = value;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', value === 'dark' ? '#191510' : '#faf6ee');
+    if (meta) meta.setAttribute('content', value === 'dark' ? '#161a17' : '#f6f8f5');
   }
 }
 

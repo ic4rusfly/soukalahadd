@@ -86,7 +86,7 @@
   font-weight: 700;
 }
 .admin-lang-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-.admin-lang-btn.active { background: var(--saffron); border-color: var(--saffron); color: #26402f; }
+.admin-lang-btn.active { background: var(--saffron); border-color: var(--saffron); color: #1e4d33; }
 .admin-side-user {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 0.9rem;

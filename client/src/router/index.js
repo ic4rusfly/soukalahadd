@@ -20,7 +20,7 @@ import ContactPage from '../pages/ContactPage.vue';
 import ArticlePage from '../pages/ArticlePage.vue';
 import NewsPage from '../pages/NewsPage.vue';
 import NewsArticlePage from '../pages/NewsArticlePage.vue';
-import AdminPage from '../pages/AdminPage.vue';
+const AdminPage = () => import('../pages/AdminPage.vue');
 import NotFoundPage from '../pages/NotFoundPage.vue';
 
 const L = '(en|fr|ar|es|de|it|pt|ru|zh|ja|ko|fa|tr|nl|hi)';

@@ -146,7 +146,7 @@ Setup Node.js App (startup file `passenger.cjs`) → `.env` →
   ODbL) — credit kept in the map UI, not the site footer.
 - Historical photos of Agadir (1930s, public domain) — attributions in
   `public/assets/history/ATTRIBUTION.md`.
-- Illustrations are AI-generated or license-verified.
+- Illustrations are original artwork or licensed stock.
 - Fonts under the SIL Open Font License (`public/assets/fonts/`).
 
 ## License

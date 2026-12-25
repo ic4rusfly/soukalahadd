@@ -70,14 +70,19 @@ try {
 } catch { /* no seed publications yet */ }
 
 /* ---------- template filling ---------- */
-function fill(page) {
+function fill(page, url) {
   let out = template;
 
   // <html lang dir>
   out = out.replace(/<html\b[^>]*>/, `<html lang="${page.lang}" dir="${page.dir}">`);
 
   // Head markers (with structural fallbacks if Vite ever strips comments).
-  const headHtml = [VERIFY_META, ADSENSE_META, ADSENSE_SCRIPT, page.head].filter(Boolean).join('\n    ');
+  // Language-root pages: preload the hero image (the LCP element) at the
+  // right breakpoint so it starts downloading before the CSS is parsed.
+  const heroPreload = /^\/[a-z]{2}\/?$/.test(url || '')
+    ? '<link rel="preload" as="image" href="/assets/images/hero-v6-mob.jpg" media="(max-width: 880px)" fetchpriority="high"><link rel="preload" as="image" href="/assets/images/hero-v6.jpg" media="(min-width: 881px)" fetchpriority="high">'
+    : '';
+  const headHtml = [VERIFY_META, ADSENSE_META, ADSENSE_SCRIPT, heroPreload, page.head].filter(Boolean).join('\n    ');
   if (out.includes('<!--app-head-->')) {
     out = out.replace('<!--app-head-->', `\n    ${headHtml}\n  `);
   } else {
@@ -133,7 +138,7 @@ for (const url of urls) {
   const rel = url.replace(/^\//, ''); // en/map
   const outFile = rel ? join(dist, rel, 'index.html') : join(dist, 'index.html');
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, fill(page));
+  writeFileSync(outFile, fill(page, url));
   ok++;
 }
 if (failed) {
@@ -154,13 +159,13 @@ ${VERIFY_META}
 <meta name="description" content="A practical visitor guide to Souk El Had, the big market of Agadir — map, routes and local tips.">
 <link rel="canonical" href="${SITE_URL}/en">
 <style>
-  body{margin:0;background:#faf6ee;color:#23281f;font:17px/1.6 system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
+  body{margin:0;background:#f6f8f5;color:#1d221f;font:17px/1.6 system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
   .card{max-width:34rem}
   h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,6vw,3rem);margin:.2em 0}
   .tag{letter-spacing:.16em;font-size:.72rem;color:#777a55;text-transform:uppercase}
   nav{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-  a{padding:.65em 1.3em;border-radius:999px;background:#3a5744;color:#fffdf8;text-decoration:none;font-weight:600;font-size:.95rem}
-  a:hover{background:#26402f}
+  a{padding:.65em 1.3em;border-radius:999px;background:#2e6e4e;color:#ffffff;text-decoration:none;font-weight:600;font-size:.95rem}
+  a:hover{background:#1e4d33}
   p{color:#55594f}
 </style>
 <script>
@@ -170,12 +175,12 @@ ${VERIFY_META}
 <body>
   <div class="card">
     <svg width="72" height="72" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display:block;margin:0 auto">
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="#3a5744"/>
-      <rect x="2" y="2" width="60" height="60" rx="16" stroke="#26402f" stroke-width="2.5"/>
-      <rect x="18" y="18" width="28" height="28" fill="#f4bd5d"/>
-      <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" fill="#c25e3f"/>
-      <path d="M26.5 45 V37.5 A5.5 7 0 1 1 37.5 37.5 V45 Z" fill="#fffdf8"/>
-      <circle cx="32" cy="41" r="2.1" fill="#f4bd5d"/>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#2e6e4e"/>
+      <rect x="2" y="2" width="60" height="60" rx="16" stroke="#1e4d33" stroke-width="2.5"/>
+      <rect x="18" y="18" width="28" height="28" fill="#e9a13b"/>
+      <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" fill="#c65b40"/>
+      <path d="M26.5 45 V37.5 A5.5 7 0 1 1 37.5 37.5 V45 Z" fill="#ffffff"/>
+      <circle cx="32" cy="41" r="2.1" fill="#e9a13b"/>
     </svg>
     <p class="tag">Agadir · Morocco</p>
     <h1>Souk El Had</h1>
