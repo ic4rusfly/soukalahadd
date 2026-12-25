@@ -1,0 +1,104 @@
+/**
+ * SMTP mail transport (nodemailer) — used by the contact form.
+ *
+ * Enabled when SMTP_HOST + SMTP_USER are set (in the environment or the
+ * app-root .env file). Until then everything runs in scaffold mode: contact
+ * messages are still validated and stored in the database, only the actual
+ * sending is skipped.
+ *
+ * Env vars:
+ *   SMTP_HOST, SMTP_PORT (default 587), SMTP_USER, SMTP_PASS,
+ *   SMTP_SECURE ("1" for implicit TLS, default: auto for 465),
+ *   CONTACT_FROM (default SMTP_USER), CONTACT_TO (recipient of the
+ *   notification, default CONTACT_FROM).
+ */
+import { createTransport } from 'nodemailer';
+
+export function mailEnabled() {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER);
+}
+
+let transport = null;
+
+function getTransport() {
+  if (!transport) {
+    const port = Number(process.env.SMTP_PORT || 587);
+    transport = createTransport({
+      host: process.env.SMTP_HOST,
+      port,
+      secure: process.env.SMTP_SECURE
+        ? ['1', 'true', 'yes'].includes(String(process.env.SMTP_SECURE).toLowerCase())
+        : port === 465,
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    });
+  }
+  return transport;
+}
+
+const from = () => process.env.CONTACT_FROM || process.env.SMTP_USER;
+const to = () => process.env.CONTACT_TO || process.env.CONTACT_FROM || process.env.SMTP_USER;
+
+const esc = (s) =>
+  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Notification to the site owner. Returns { sent, error? }. */
+export async function sendContactNotification(msg) {
+  if (!mailEnabled()) return { sent: false, error: 'smtp_not_configured' };
+  const subject = `[soukelahad.com] ${msg.subject || 'Contact form message'}`;
+  const text = [
+    `New message from the contact form (soukelahad.com):`,
+    ``,
+    `Name:    ${msg.name || '—'}`,
+    `Email:   ${msg.email}`,
+    `Subject: ${msg.subject || '—'}`,
+    `Language: ${msg.lang || '—'}`,
+    `Date:    ${new Date().toISOString()}`,
+    ``,
+    msg.message,
+  ].join('\n');
+  const html = [
+    `<h2 style="margin:0 0 .5em">New contact form message</h2>`,
+    `<table cellpadding="6" style="border-collapse:collapse">`,
+    `<tr><td><strong>Name</strong></td><td>${esc(msg.name) || '—'}</td></tr>`,
+    `<tr><td><strong>Email</strong></td><td>${esc(msg.email)}</td></tr>`,
+    `<tr><td><strong>Subject</strong></td><td>${esc(msg.subject) || '—'}</td></tr>`,
+    `<tr><td><strong>Language</strong></td><td>${esc(msg.lang) || '—'}</td></tr>`,
+    `<tr><td><strong>Date</strong></td><td>${new Date().toISOString()}</td></tr>`,
+    `</table>`,
+    `<hr>`,
+    `<pre style="white-space:pre-wrap;font-family:inherit">${esc(msg.message)}</pre>`,
+  ].join('');
+  try {
+    await getTransport().sendMail({
+      from: from(),
+      to: to(),
+      replyTo: msg.email,
+      subject,
+      text,
+      html,
+    });
+    return { sent: true };
+  } catch (err) {
+    return { sent: false, error: String(err?.message || err) };
+  }
+}
+
+/** Auto-reply receipt to the visitor. Returns { sent, error? }. */
+export async function sendContactAutoreply(msg) {
+  if (!mailEnabled()) return { sent: false, error: 'smtp_not_configured' };
+  try {
+    await getTransport().sendMail({
+      from: from(),
+      to: msg.email,
+      subject: 'Thank you for your message — Souk El Had visitor guide',
+      text:
+        `Thank you for contacting the Souk El Had visitor guide (soukelahad.com).\n\n` +
+        `We received your message:\n\n  "${String(msg.subject || msg.message).slice(0, 120)}"\n\n` +
+        `and will reply to this address as soon as possible — usually within two business days.\n\n` +
+        `— Souk El Had visitor guide (automated receipt)`,
+    });
+    return { sent: true };
+  } catch (err) {
+    return { sent: false, error: String(err?.message || err) };
+  }
+}

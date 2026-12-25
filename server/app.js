@@ -13,6 +13,8 @@ import { createAdminStore } from './adminStore.js';
 import { createAdminRouter } from './admin.js';
 import { createVisitsStore, createCollectHandler } from './visits.js';
 import { notFoundHtml } from './notfound.js';
+import { sendContactNotification, sendContactAutoreply } from './mail.js';
+import { verifyCaptcha, captchaConfigured } from './captcha.js';
 
 export function createApp({ html404 = false } = {}) {
   const store = createStore();
@@ -61,13 +63,18 @@ export function createApp({ html404 = false } = {}) {
   // Privacy-friendly, cookieless visit beacon (feeds the /admin statistics)
   app.post('/api/collect', createCollectHandler({ visits }));
 
-  // Public config for the client runtime (GA4 id set from the admin panel)
+  // Public config for the client runtime (GA4 id set from the admin panel,
+  // reCAPTCHA v3 site key set via env)
   app.get('/api/public-config', async (_req, res) => {
     try {
       const settings = await adminStore.getSettings();
-      res.json({ ok: true, ga4Id: settings.ga4_id || null });
+      res.json({
+        ok: true,
+        ga4Id: settings.ga4_id || null,
+        recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null,
+      });
     } catch {
-      res.json({ ok: true, ga4Id: null });
+      res.json({ ok: true, ga4Id: null, recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null });
     }
   });
 
@@ -91,12 +98,18 @@ export function createApp({ html404 = false } = {}) {
     }
   });
 
-  // Newsletter subscribe (honeypot-protected; sending is configured later)
+  // Newsletter subscribe (honeypot-protected; reCAPTCHA v3 when configured)
   app.post('/api/subscribe', async (req, res) => {
-    const { email, lang, website } = req.body || {};
+    const { email, lang, website, captcha } = req.body || {};
     if (website) return res.json({ ok: true }); // honeypot: pretend success
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email))) {
       return res.status(400).json({ ok: false, error: 'bad_email' });
+    }
+    if (captchaConfigured()) {
+      const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || '';
+      if (!(await verifyCaptcha(captcha, 'subscribe', ip))) {
+        return res.status(400).json({ ok: false, error: 'captcha' });
+      }
     }
     try {
       await adminStore.addSubscriber(email, lang);
@@ -104,6 +117,72 @@ export function createApp({ html404 = false } = {}) {
     } catch (err) {
       res.status(500).json({ ok: false, error: String(err.message || err) });
     }
+  });
+
+  // Contact form (honeypot + rate limit + reCAPTCHA v3 when configured).
+  // Messages are always stored; email delivery activates once SMTP_* env
+  // vars are set (scaffold mode until then).
+  const contactHits = new Map(); // ip → [timestamps within the last hour]
+  const CONTACT_LIMIT = 5;
+  const CONTACT_WINDOW = 60 * 60 * 1000;
+
+  function contactLimited(ip) {
+    const now = Date.now();
+    const hits = (contactHits.get(ip) || []).filter((t) => now - t < CONTACT_WINDOW);
+    contactHits.set(ip, hits);
+    if (hits.length >= CONTACT_LIMIT) return true;
+    hits.push(now);
+    if (contactHits.size > 5000) contactHits.clear(); // bounded
+    return false;
+  }
+
+  app.post('/api/contact', async (req, res) => {
+    const { name, email, subject, message, lang, website, captcha } = req.body || {};
+    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || '?';
+
+    if (website) return res.json({ ok: true }); // honeypot: pretend success
+
+    // validation — lenient on name/subject, strict on email/message
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email)) || String(email).length > 255) {
+      return res.status(400).json({ ok: false, error: 'bad_email' });
+    }
+    const text = String(message || '');
+    if (text.trim().length < 10 || text.length > 4000) {
+      return res.status(400).json({ ok: false, error: 'bad_message' });
+    }
+    if (String(name || '').length > 120 || String(subject || '').length > 200) {
+      return res.status(400).json({ ok: false, error: 'bad_message' });
+    }
+    if (contactLimited(ip)) {
+      return res.status(429).json({ ok: false, error: 'rate_limited' });
+    }
+    if (!(await verifyCaptcha(captcha, 'contact', ip))) {
+      return res.status(400).json({ ok: false, error: 'captcha' });
+    }
+
+    const row = {
+      name: String(name || '').trim().slice(0, 120) || null,
+      email: String(email).trim().toLowerCase().slice(0, 255),
+      subject: String(subject || '').trim().slice(0, 200) || null,
+      message: text.trim(),
+      lang: String(lang || '').slice(0, 5),
+      ip: ip.slice(0, 64),
+      at: new Date().toISOString(),
+    };
+
+    try {
+      await adminStore.addContactMessage(row);
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: String(err.message || err) });
+    }
+
+    // mail delivery is best-effort and never blocks the response
+    const [notified, receipt] = await Promise.all([
+      sendContactNotification(row).catch(() => ({ sent: false })),
+      sendContactAutoreply(row).catch(() => ({ sent: false })),
+    ]);
+
+    res.json({ ok: true, sent: Boolean(notified.sent && receipt.sent) });
   });
 
   /* ---------- admin API (secure) ---------- */

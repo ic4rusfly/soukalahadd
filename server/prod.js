@@ -6,8 +6,13 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { existsSync, statSync } from 'node:fs';
+import { loadEnvFile } from './env.js';
 import { createApp } from './app.js';
 import { notFoundHtml } from './notfound.js';
+
+// Load app-root .env (cPanel Passenger does not inject env vars).
+// Real environment variables still win; .env only fills the gaps.
+loadEnvFile();
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');

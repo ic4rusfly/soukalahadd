@@ -16,6 +16,7 @@ import TopicPage from '../pages/TopicPage.vue';
 import FaqPage from '../pages/FaqPage.vue';
 import PrivacyPage from '../pages/PrivacyPage.vue';
 import TermsPage from '../pages/TermsPage.vue';
+import ContactPage from '../pages/ContactPage.vue';
 import ArticlePage from '../pages/ArticlePage.vue';
 import NewsPage from '../pages/NewsPage.vue';
 import NewsArticlePage from '../pages/NewsArticlePage.vue';
@@ -50,6 +51,7 @@ export function createAppRouter() {
       { path: `/:lang${L}/faq`, name: 'faq', component: FaqPage },
       { path: `/:lang${L}/privacy`, name: 'privacy', component: PrivacyPage },
       { path: `/:lang${L}/terms`, name: 'terms', component: TermsPage },
+      { path: `/:lang${L}/contact`, name: 'contact', component: ContactPage },
       {
         path: `/:lang${L}/:category(visit|history)/:slug`,
         name: 'article',

@@ -1,117 +1,167 @@
-# Souk El Had · Agadir — visitor guide
+# Souk El Had — soukelahad.com
 
-The Souk El Had market site: the **Souk Al Ahed Map** (an interactive market
-map with a native **A→B walking itinerary** and a 3D walk-through) embedded
-in a full visitor guide — in **six languages**, prerendered for **SEO**,
-deployed on **Vercel** with an **Express** API.
+Multilingual visitor guide for **Souk El Had** (Souk Al Ahed), the great
+traditional market of Agadir, Morocco — a static-first site of 846
+prerendered pages in **15 languages**, an embedded interactive market map,
+A→B walking itineraries, a publications/blog system and a full admin panel.
 
-> Stack: **Vue 3 + Vite** (client & SSR) · **Express 5** (API & fallbacks) ·
-> **Supabase-ready** persistence (in-memory today, `itineraries` table when
-> keys are set) · the map client is the recovered **soukmap** build served
-> from `soukmap/`.
+Production: **https://soukelahad.com** (cPanel + Node.js + MySQL).
+The same codebase also deploys to Vercel with Supabase as a mirror.
+
+---
+
+## Architecture
+
+```
+build (npm run build)
+  ├─ build:data          articles + publications indexes from content/
+  ├─ build:client        Vite → dist/ (browser bundle)
+  ├─ build:soukmap       map mirror → dist/soukmap (served at /app)
+  ├─ build:ssr           SSR bundle → dist-ssr/
+  └─ build:prerender     renders 846 static pages + sitemap + robots + llms.txt
+
+runtime (Passenger / Node)
+  └─ server/prod.js      serves dist/ statics + Express API + admin shell
+      ├─ POST /api/itineraries        saved walking routes
+      ├─ POST /api/collect            cookieless visit analytics (GDPR-friendly)
+      ├─ POST /api/contact            contact form (honeypot + rate limit + reCAPTCHA v3)
+      ├─ POST /api/subscribe          newsletter (honeypot + reCAPTCHA v3 when set)
+      ├─ GET  /api/publications(/:s)  published posts
+      ├─ GET  /api/public-config      GA4 id + reCAPTCHA site key
+      └─ /api/admin/*                 session auth (scrypt, CSRF, lockout)
+```
+
+**Database drivers (auto-selected at runtime, same interface):**
+
+| Priority | Driver | Enabled by | Used for |
+|---|---|---|---|
+| 1 | **MySQL** (mysql2 pool) | `DB_HOST` + `DB_USER` + `DB_NAME` | cPanel hosting |
+| 2 | Supabase | `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` | Vercel hosting |
+| 3 | in-memory / JSON file | (nothing) | local dev, zero config |
+
+Schema: [`deploy/mysql-schema.sql`](deploy/mysql-schema.sql) (phpMyAdmin
+import) — 9 tables, utf8mb4 (Arabic/Farsi safe). Supabase equivalent lives
+in [`supabase/migrations/`](supabase/migrations/).
+
+Environment: variables come from the real environment **or** a `.env` file
+in the app root (`server/env.js` loads `.env` without overriding existing
+vars — Passenger-friendly). See [`.env.example`](.env.example).
+
+---
 
 ## Features
 
-- **Souk Al Ahed Map** (`/{lang}/map`) — the recovered soukmap client served
-  at `/app` and embedded in the site's own chrome (site header/footer, the
-  page is prerendered and in the sitemap). 16 gates, 15 zones, category
-  search, 2D map and 3D view; deep links (`?place=…&from=…&panel=…&q=…`)
-  are forwarded into the app; the app language follows the site language.
-- **A→B itinerary** — the map app's native router: choose where you are
-  (tap the map, "my location" or a gate) and where you want to go; it draws
-  the walking route, turn-by-turn steps and a 3D walk-through. Shareable
-  URLs, no server round-trip.
-- **Google Maps directions** — visitors who are not in the souk yet get a
-  floating "Google Maps directions" button on the map page (and gate cards
-  across the site deep-link straight into the map's gate panels).
-- **3D hero** — the home hero renders the market's 15 zone rings + 13 gates
-  in WebGL (the map app's own zone data), slowly rotating, with a static
-  poster fallback when WebGL is unavailable.
-- **Zellige** — a Moroccan star-and-cross lattice texture (site palette,
-  hand-drawn SVG tile) runs quietly behind the whole site.
-- **Content** — visit guide, finds/products, 81 prerendered markdown
-  articles (27 guides × en/fr/ar), history/culture/agriculture/nearby topic
-  pages with sources, Darija phrases, FAQ, privacy & terms.
-- **Languages** — en, fr, ar (RTL), es, de, it. Per-route dictionaries,
-  hreflang alternates, language gateway at `/`.
-- **SEO & geo** — fully prerendered HTML (159 pages), canonical + hreflang +
-  OpenGraph/Twitter cards + geo meta (30.4128, −9.5796) + JSON-LD
-  (WebSite, TouristAttraction, Article, FAQPage, BreadcrumbList),
-  `sitemap.xml` with hreflang alternates, `robots.txt`, designed 404s.
+- **846 prerendered pages** in en fr ar es de it pt ru zh ja ko fa tr nl hi
+  (RTL for ar + fa; article bodies in six core languages, EN fallback).
+  Sitemap with hreflang ×15 + x-default; canonical URLs on
+  `https://soukelahad.com`.
+- **SEO/GEO**: per-route titles/descriptions, Open Graph + Twitter cards,
+  JSON-LD (`LocalBusiness`, `Article`, `BreadcrumbList`, `FAQPage`,
+  `HowTo`, `ContactPage`), `llms.txt` for answer engines, PWA manifest +
+  service worker.
+- **Interactive map** (2D/3D, zones, 13 gates) embedded at `/{lang}/map`,
+  powered by the mirrored client under `/app`.
+- **Publications**: multi-language draft/publish workflow from the admin
+  panel; seed posts prerendered, admin-created posts served through the API.
+- **Admin panel** at `/admin` (typed URL only, never linked in the UI):
+  scrypt-hashed passwords, escalating lockout, CSRF double-submit,
+  honeypot + timing antibot, users/roles, publications, subscribers,
+  contact messages, settings, visit statistics.
+- **Contact form** (`/{lang}/contact`): messages always stored
+  (`contact_messages` table), emailed via SMTP when configured, protected
+  by honeypot + 5/hour rate limit + reCAPTCHA v3 (when keys are set).
+- **Theming**: light/dark toggle, first visit follows device preference.
+- Self-hosted fonts (Fraunces, Hanken Grotesk, Noto Sans Arabic — OFL).
 
-## Commands
+---
+
+## Repository layout
+
+```
+api/                  Vercel serverless entry
+client/               Vue 3 app (pages, components, i18n ×15, router)
+content/              seed publications (JSON, multi-language)
+public/               static assets served at / (images, fonts, articles md)
+map/                  prebuilt map client mirror (served at /app)
+scripts/              build + prerender + tests (prerender.mjs, copy-soukmap.mjs, test-mysql-api.mjs)
+server/               Express app: app.js, admin.js, adminStore.js, store.js,
+                      visits.js, mail.js, captcha.js, mysql.js, env.js, prod.js
+shared/               constants shared by client + server + scripts (site.js)
+supabase/             Postgres migrations (Supabase driver)
+deploy/               cPanel kit: mysql-schema.sql, .htaccess, install script,
+                      package builder
+CPANEL-DEPLOY.md      full cPanel hosting runbook (start here for hosting)
+```
+
+---
+
+## Local development
 
 ```bash
 npm install
-npm run dev        # Vite (5173) + Express API (3001)
-npm run build      # articles index → client → soukmap → SSR → prerender
-npm run preview    # serve dist/ + API on :3001 (local mirror of prod)
+npm run build        # full build (846 pages)
+npm start            # http://localhost:3001 (statics + API)
+# or: npm run dev    # vite dev server + API proxy
 ```
 
-Build steps individually: `build:data` (articles index), `build:client`,
-`build:soukmap` (copies the map client into `dist/`), `build:ssr`,
-`build:prerender`.
-
-## Layout
-
-```
-client/            Vue app (src/pages, components, i18n, lib, styles)
-  index.html       prerender shell (<!--app-head--> / <!--app-html-->)
-soukmap/           the Souk Al Ahed Map client (served at /app)
-  data/            zone rings, gates, categories, overlays (zone colors feed
-                   the home 3D hero too)
-  chunks/          the built app bundle (UI rethemed to the site palette)
-server/            Express factory (app.js), itinerary store (JSON ⇄
-                   Supabase), prod/dev entrypoints
-api/index.js       Vercel function entry (html404 catch-all)
-shared/            site structure shared by router/prerenderer/sitemap
-scripts/           dev runner, articles index builder, prerenderer
-public/            static assets: fonts, images, history photos, content/
-supabase/          migrations (itineraries, poi_suggestions)
-```
-
-## Deploy (Vercel)
-
-`vercel.json` wires it up: `npm run build` → static `dist/` (CDN) with
-rewrites sending `/app` (+ its chunks/media/data paths) and `/api/*` **and
-unknown paths** to the Express function (`api/index.js`). `/map` 308-
-redirects to `/en/map`. Static files always win over rewrites.
-
-Set `VITE_SITE_URL` (build-time) to the canonical domain so canonical,
-hreflang and sitemap URLs are correct — production uses
-`https://soukelahad.com` (deployed on cPanel; see `CPANEL-DEPLOY.md`).
-The Vercel deployment acts as a mirror.
-
-### Admin panel (`/admin`)
-
-Multi-user admin (roles: admin / editor) secured by scrypt-hashed passwords,
-server-side sessions (HttpOnly cookie + CSRF), escalating lockout on failed
-logins (30 s → 15 min) and honeypot + timing antibot.
-
-First run — pick one:
+Without any env vars everything still works (in-memory store). To exercise
+the MySQL driver locally point `DB_*` at any MySQL/MariaDB with the schema
+imported, then run the driver test suite:
 
 ```bash
-# local / one-off:
-node scripts/seed-admin.mjs you@example.com "a-long-password" "Your Name" admin
-# or on Vercel: set env vars ADMIN_BOOTSTRAP_EMAIL + ADMIN_BOOTSTRAP_PASSWORD
-# (≥ 10 chars) and simply log in once — the account is created on first use.
+node scripts/test-mysql-api.mjs     # 25+ end-to-end API tests (shim engine)
 ```
 
-Inside: statistics (privacy-friendly, cookieless first-party beacon + optional
-GA4 id injected at runtime), publications (multi-language news/history/culture
-posts, draft → published), mailing subscribers + SMTP scaffold, users and
-settings. Data lives in Supabase tables (`supabase/migrations/0002_admin.sql`)
-when `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` are set, in `server/data/admin/`
-(gitignored) otherwise.
+## Deployment
 
-### Supabase
+### cPanel (primary)
 
-With `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` set, saved itineraries
-persist to the `itineraries` table (see `supabase/migrations/0001_init.sql`);
-without them the store keeps an in-memory Map. Same interface either way.
+Follow **[CPANEL-DEPLOY.md](CPANEL-DEPLOY.md)** — MySQL Database Wizard →
+phpMyAdmin import → upload package (`bash deploy/make-cpanel-package.sh`) →
+Setup Node.js App (startup file `passenger.cjs`) → `.env` →
+`bash deploy/install-cpanel.sh` → AutoSSL → done.
 
-## Data & attribution
+### Vercel (mirror)
 
-Map data inside the map app derived from © OpenStreetMap contributors
-(ODbL); historical photos from Wikimedia Commons (CC BY-SA 3.0, see
-`public/assets/history/ATTRIBUTION.md`); visitor facts from Visit Agadir.
+GitHub push → automatic deploy. Point `SUPABASE_URL` +
+`SUPABASE_SERVICE_ROLE_KEY` at a Supabase project with the migrations
+applied (service-role key is only used server-side, never shipped to the
+browser).
+
+## Environment variables reference
+
+| Variable | Purpose |
+|---|---|
+| `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASS` | MySQL driver (cPanel) |
+| `SUPABASE_URL` `SUPABASE_SERVICE_ROLE_KEY` | Supabase driver (Vercel) |
+| `NODE_ENV` | `production` → Secure cookies |
+| `ADMIN_BOOTSTRAP_EMAIL` `ADMIN_BOOTSTRAP_PASSWORD` | first admin, created on first login while the users table is empty |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` `SMTP_USER` `SMTP_PASS` | contact-form mail delivery |
+| `CONTACT_TO` `CONTACT_FROM` | notification inbox / from address |
+| `RECAPTCHA_SITE_KEY` `RECAPTCHA_SECRET_KEY` `RECAPTCHA_MIN_SCORE` | reCAPTCHA v3 on contact + subscribe |
+| `VITE_SITE_URL` | build-time canonical origin override (default `https://soukelahad.com`) |
+
+## Security notes
+
+- Passwords: scrypt (N=16384, per-user salt), never plaintext, never sent.
+- Sessions: random 256-bit tokens, stored hashed (sha256), 8 h TTL,
+  HttpOnly + SameSite=Strict cookies.
+- Admin API: CSRF double-submit on every mutating request; per-IP failed
+  login lockout with escalating timeouts; honeypot + elapsed-time antibot.
+- Contact/subscribe: honeypot, rate limiting, server-side reCAPTCHA v3
+  verification when configured.
+- The service-role/database credentials only ever live in server env —
+  never in client code or bundles.
+
+## Data / content sources
+
+- Map geometry derived from OpenStreetMap (© OpenStreetMap contributors,
+  ODbL) — credit kept in the map UI, not the site footer.
+- Historical photos of Agadir (1930s, public domain) — attributions in
+  `public/assets/history/ATTRIBUTION.md`.
+- Illustrations are AI-generated or license-verified.
+- Fonts under the SIL Open Font License (`public/assets/fonts/`).
+
+## License
+
+Private project. All rights reserved for original text and design.

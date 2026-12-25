@@ -23,6 +23,7 @@ const FILES = {
   publications: join(fileDir, 'publications.json'),
   subscribers: join(fileDir, 'subscribers.json'),
   settings: join(fileDir, 'settings.json'),
+  contacts: join(fileDir, 'contacts.json'),
 };
 
 const hasSupabase = () =>
@@ -437,6 +438,74 @@ export function createAdminStore() {
     }
   }
 
+  /* ================= contact messages ================= */
+  async function addContactMessage({ name, email, subject, message, lang, ip, at }) {
+    const row = {
+      name: name || null,
+      email: String(email).toLowerCase(),
+      subject: subject || null,
+      message: String(message),
+      lang: lang || null,
+      ip: ip || null,
+      status: 'new',
+      created_at: at || new Date().toISOString(),
+    };
+    if (hasMySQL()) {
+      const result = await query(
+        `INSERT INTO contact_messages (name, email, subject, message, lang, ip, status, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [row.name, row.email, row.subject, row.message, row.lang, row.ip, 'new', new Date(row.created_at)],
+      );
+      return { id: result.insertId ?? null, ...row };
+    }
+    if (hasSupabase()) {
+      const { data, error } = await supabase().from('contact_messages').insert(row).select().single();
+      if (error) throw error;
+      return data;
+    }
+    const list = await fRead('contacts', []);
+    const withId = { ...row, id: (list.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) || 0) + 1 };
+    list.push(withId);
+    await fWrite('contacts', list.slice(-5000));
+    return withId;
+  }
+
+  async function listContactMessages(limit = 200) {
+    if (hasMySQL()) {
+      const rows = await query(
+        `SELECT id, name, email, subject, message, lang, status, created_at
+         FROM contact_messages ORDER BY created_at DESC LIMIT ${Number(limit) || 200}`,
+      );
+      return rows.map((r) => ({ ...r, created_at: iso(r.created_at) }));
+    }
+    if (hasSupabase()) {
+      const { data, error } = await supabase()
+        .from('contact_messages')
+        .select('id,name,email,subject,message,lang,status,created_at')
+        .order('created_at', { ascending: false })
+        .limit(Number(limit) || 200);
+      if (error) throw error;
+      return data || [];
+    }
+    const list = await fRead('contacts', []);
+    return list
+      .slice()
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+      .slice(0, Number(limit) || 200)
+      .map(({ ip, ...safe }) => safe);
+  }
+
+  async function deleteContactMessage(id) {
+    if (hasMySQL()) {
+      await query('DELETE FROM contact_messages WHERE id = ?', [Number(id) || 0]);
+    } else if (hasSupabase()) {
+      await supabase().from('contact_messages').delete().eq('id', id);
+    } else {
+      const list = (await fRead('contacts', [])).filter((r) => String(r.id) !== String(id));
+      await fWrite('contacts', list);
+    }
+  }
+
   /* ================= settings ================= */
   async function getSettings() {
     if (hasMySQL()) {
@@ -479,6 +548,7 @@ export function createAdminStore() {
     saveSession, getSession, deleteSession,
     listPublications, getPublication, savePublication, deletePublication,
     addSubscriber, listSubscribers, deleteSubscriber,
+    addContactMessage, listContactMessages, deleteContactMessage,
     getSettings, setSettings,
   };
 }

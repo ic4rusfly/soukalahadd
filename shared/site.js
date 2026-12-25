@@ -25,6 +25,7 @@ export const STATIC_PATHS = [
   '/faq',
   '/privacy',
   '/terms',
+  '/contact',
 ];
 
 /** Languages that carry markdown guides. */

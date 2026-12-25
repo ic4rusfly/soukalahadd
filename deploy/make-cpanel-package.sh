@@ -24,7 +24,8 @@ tar czf soukelahad-cpanel.tar.gz \
   shared \
   package.json package-lock.json \
   passenger.cjs \
-  deploy/mysql-schema.sql deploy/.htaccess \
+  .env.example \
+  deploy \
   CPANEL-DEPLOY.md
 
 echo "→ soukelahad-cpanel.tar.gz  ($(du -h soukelahad-cpanel.tar.gz | cut -f1))"
