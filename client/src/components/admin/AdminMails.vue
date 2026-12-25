@@ -24,6 +24,7 @@ const subject = ref('');
 const body = ref('');
 const sending = ref(false);
 const sendState = ref(''); // '' | 'ok' | 'error'
+const sendResponse = ref('');
 const sendError = ref('');
 
 async function load() {
@@ -66,7 +67,8 @@ async function send() {
   sending.value = true;
   sendState.value = '';
   try {
-    await adminApi.sendMail({ to: to.value, subject: subject.value, message: body.value });
+    const res = await adminApi.sendMail({ to: to.value, subject: subject.value, message: body.value });
+    sendResponse.value = res.response || '';
     sendState.value = 'ok';
     to.value = subject.value = body.value = '';
   } catch (e) {
@@ -136,7 +138,7 @@ async function send() {
         <button class="btn btn-accent" :disabled="sending || !to || !subject || !body" @click="send">
           {{ sending ? t('admin.loading') : t('admin.mailsComposeSend') }}
         </button>
-        <span v-if="sendState === 'ok'" class="mails-ok">{{ t('admin.mailsComposeSent') }}</span>
+        <span v-if="sendState === 'ok'" class="mails-ok">{{ t('admin.mailsComposeSent') }}<small v-if="sendResponse"> · {{ sendResponse }}</small></span>
         <span v-else-if="sendState === 'error'" class="admin-error">{{ t('admin.mailsComposeError') }} ({{ sendError }})</span>
       </div>
     </div>

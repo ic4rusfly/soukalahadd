@@ -268,7 +268,7 @@ export function createAdminRouter({ adminStore, visits }) {
       const status = ['bad_email', 'bad_subject', 'bad_message'].includes(result.error) ? 400 : 502;
       return res.status(status).json({ ok: false, error: result.error || 'send_failed' });
     }
-    res.json({ ok: true, sent: true });
+    res.json({ ok: true, sent: true, response: result.response || '' });
   });
 
   /* ---------- statistics ---------- */
