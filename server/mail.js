@@ -102,7 +102,7 @@ export async function sendContactNotification(msg) {
     `<pre style="white-space:pre-wrap;font-family:inherit">${esc(msg.message)}</pre>`,
   ].join('');
   try {
-    await deliver({
+    const info = await deliver({
       from: from(),
       to: to(),
       // every client contact message is copied to the owner's gmail
@@ -112,7 +112,7 @@ export async function sendContactNotification(msg) {
       text,
       html,
     });
-    return { sent: true };
+    return { sent: true, response: info?.response || '' };
   } catch (err) {
     return { sent: false, error: String(err?.message || err) };
   }
@@ -139,14 +139,14 @@ export async function sendMail({ to, subject, text, html }) {
     return { sent: false, error: 'bad_message' };
   }
   try {
-    await deliver({
+    const info = await deliver({
       from: from(),
       to: String(to).trim(),
       subject: String(subject).trim(),
       text: String(text),
       ...(html ? { html: String(html) } : {}),
     });
-    return { sent: true };
+    return { sent: true, response: info?.response || '' };
   } catch (err) {
     return { sent: false, error: String(err?.message || err) };
   }
