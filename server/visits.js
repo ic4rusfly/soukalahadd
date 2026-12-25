@@ -3,8 +3,8 @@
  * POST /api/collect with { path, ref, lang, utm, screen } — no cookies, no
  * PII, no persistent identifiers. Device parsed from the User-Agent class,
  * source classified from referrer/UTM, country from the edge geo header
- * (Vercel / Cloudflare). Stored in MySQL (DB_* env) or Supabase (SUPABASE_*
- * env); a bounded in-memory ring otherwise. Powers the Statistics dashboard
+ * (Vercel / Cloudflare). Stored in MySQL (DB_* env); a bounded in-memory ring
+ * otherwise. Powers the Statistics dashboard
  * inside /admin.
  */
 import { hasMySQL, query, iso } from './mysql.js';
@@ -62,21 +62,6 @@ export function createCollectHandler({ visits }) {
 }
 
 export function createVisitsStore() {
-  const hasSupabase = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
-  let sb = null;
-  const client = () => {
-    if (!sb) {
-      // lazy import — keeps the memory-only path dependency-free
-      return import('@supabase/supabase-js').then(({ createClient }) => {
-        sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-          auth: { persistSession: false },
-        });
-        return sb;
-      });
-    }
-    return Promise.resolve(sb);
-  };
-
   return {
     async add(row) {
       if (hasMySQL()) {
@@ -87,9 +72,6 @@ export function createVisitsStore() {
           );
           return;
         } catch { /* fall through to memory */ }
-      }
-      if (hasSupabase) {
-        try { await (await client()).from('visits').insert(row); return; } catch { /* fall through */ }
       }
       memory.push(row);
       if (memory.length > MAX) memory.splice(0, memory.length - MAX);
@@ -104,14 +86,6 @@ export function createVisitsStore() {
             [since],
           );
           rows = dbRows.map((r) => ({ ...r, at: iso(r.at) }));
-        } catch { /* memory fallback */ }
-      } else if (hasSupabase) {
-        try {
-          const since = new Date(Date.now() - days * 86400_000).toISOString();
-          const { data } = await (await client())
-            .from('visits').select('path,ref,lang,source,device,country,at')
-            .gte('at', since).limit(50000);
-          if (data) rows = data;
         } catch { /* memory fallback */ }
       }
       const cutoff = Date.now() - days * 86400_000;

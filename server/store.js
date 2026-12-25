@@ -1,29 +1,12 @@
 /**
  * Itinerary persistence layer.
  *
- * Driver priority: MySQL (cPanel, DB_* env) → Supabase (SUPABASE_* env) →
- * bounded in-memory Map (zero config). The interface is identical either way.
- * Schema for MySQL: deploy/mysql-schema.sql; for Supabase:
- * supabase/migrations/0001_init.sql.
+ * Driver priority: MySQL (cPanel, DB_* env) → bounded in-memory Map (zero
+ * config). The interface is identical either way.
+ * Schema for MySQL: deploy/mysql-schema.sql (phpMyAdmin import).
  */
 import { randomBytes } from 'node:crypto';
 import { hasMySQL, query, iso, jparse } from './mysql.js';
-
-const hasSupabase = () =>
-  Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
-
-let supabaseClient = null;
-async function getSupabase() {
-  if (!supabaseClient) {
-    const { createClient } = await import('@supabase/supabase-js');
-    supabaseClient = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
-      { auth: { persistSession: false } },
-    );
-  }
-  return supabaseClient;
-}
 
 export function createStore() {
   const memoryItineraries = new Map();
@@ -55,12 +38,6 @@ export function createStore() {
       );
       return { id };
     }
-    if (hasSupabase()) {
-      const sb = await getSupabase();
-      const { error } = await sb.from('itineraries').insert(row);
-      if (error) throw error;
-      return { id };
-    }
     memoryItineraries.set(id, row);
     // keep the in-memory cache bounded
     if (memoryItineraries.size > 500) {
@@ -76,12 +53,6 @@ export function createStore() {
       if (!rows.length) return null;
       const r = rows[0];
       return { ...r, created_at: iso(r.created_at), steps: jparse(r.steps, []) };
-    }
-    if (hasSupabase()) {
-      const sb = await getSupabase();
-      const { data, error } = await sb.from('itineraries').select('*').eq('id', id).maybeSingle();
-      if (error) throw error;
-      return data;
     }
     return memoryItineraries.get(id) || null;
   }

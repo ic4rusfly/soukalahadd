@@ -1,7 +1,7 @@
 /**
  * Seed the first admin account — one-time bootstrap:
  *   node scripts/seed-admin.mjs admin@example.com "long password" [name] [role]
- * Works against Supabase when env vars are set, otherwise the local
+ * Works against MySQL when DB_* env vars are set, otherwise the local
  * fallback store (server/data/admin/). Password is stored scrypt-hashed.
  */
 import { createAdminStore } from '../server/adminStore.js';

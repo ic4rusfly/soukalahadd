@@ -3,7 +3,7 @@
 The site is a **Vue 3 app prerendered into 831 static HTML pages** plus an
 **Express API** (itineraries, visits, newsletter, publications, admin panel).
 On cPanel the Node.js app serves both. The database is your cPanel **MySQL**
-(phpMyAdmin) — the same code also runs on Vercel/Supabase unchanged.
+(phpMyAdmin) — MySQL is the one and only database driver.
 
 ```
 Browser ─► Apache (Passenger) ─► passenger.cjs ─► server/prod.js
@@ -133,8 +133,8 @@ Two equivalent ways — pick one:
 | `ADMIN_BOOTSTRAP_PASSWORD` | *your admin password* | bootstrap only runs while `admin_users` is empty |
 
 > `DB_HOST/DB_USER/DB_PASS/DB_NAME` switch the server to the MySQL driver.
-> Without them it falls back to Supabase (if configured) or an in-memory
-> store — that is why setting them matters.
+> Without them the server falls back to a JSON file store — that is why
+> setting them matters.
 
 Then click **Run NPM Install** (installs `express`, `mysql2`, `nodemailer`,
 `vue`, …) — or just run the one-time installer below — and **Restart**.
@@ -247,12 +247,23 @@ the form: the message is always stored first.
   domain at build time.
 - Keep `https://soukelahad.com/llms.txt` fetchable (GEO/answer engines).
 
-## 10. Vercel mirror (optional)
+## 10. The root .htaccess (server-local)
 
-The repo still deploys to Vercel automatically (Supabase driver there).
-Because every canonical tag now points to `soukelahad.com`, Google treats the
-Vercel copy as a mirror. To avoid any duplicate-content ambiguity you can
-delete the Vercel project, or keep it purely as a fallback.
+The app-root `.htaccess` is **not tracked in git** — cPanel's Setup Node.js
+App writes and maintains the Passenger block in it, and the auto-update cron
+(`git reset --hard`) must never overwrite that file. The repo ships only the
+security rules as [`deploy/htaccess-security.conf`](deploy/htaccess-security.conf).
+
+First-time setup (or after restoring from backup):
+
+```bash
+cd ~/souk.com
+cat deploy/htaccess-security.conf >> .htaccess   # dotfile deny + force-HTTPS
+```
+
+Then cPanel → Setup Node.js App → **Stop** → **Start** — the selector injects
+its Passenger block into the existing `.htaccess`. From then on, git deploys
+never touch it.
 
 ## Troubleshooting
 
@@ -260,7 +271,7 @@ delete the Vercel project, or keep it purely as a fallback.
 |---|---|
 | 503 / Passenger error page | Wrong startup file, or app root path — check Setup Node.js App; read the app's `stderr.log` in the app root |
 | LiteSpeed/Apache 404 on `/api/*` (but static pages load) | The Passenger `.htaccess` block is missing from the app root — happens after replacing the folder via `mv`/re-clone. Re-save the app in **Setup Node.js App** (regenerates it) or recreate the block per `deploy/.htaccess`; also ensure the app root equals the domain's document root |
-| Setup Node.js App: `FileNotFoundError … /app-root/.htaccess` | The app root has no `.htaccess` — the selector requires one to manage. The repo ships a root `.htaccess` (since the git-deploy workflow); after an `mv`/re-clone, restore it with `git checkout -- .htaccess` or recreate per `deploy/.htaccess`, then Start again |
+| Setup Node.js App: `FileNotFoundError … /app-root/.htaccess` | The app root has no `.htaccess` — the selector requires one to manage. Create one (`printf '# souk\n' > .htaccess`, plus `cat deploy/htaccess-security.conf >> .htaccess`), then Start — cPanel injects its Passenger block |
 | `touch tmp/restart.txt` fails | The folder is gitignored — `mkdir -p tmp` first (auto-update.sh does this automatically) |
 | `/api/health` OK but `/api/itineraries` 500 | DB env vars wrong — check user/password/database name (they must start with `CPANELUSER_`) |
 | Login says invalid on first try | Bootstrap creates the admin only when `admin_users` is empty AND both `ADMIN_BOOTSTRAP_*` vars are set |

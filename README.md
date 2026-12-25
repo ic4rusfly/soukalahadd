@@ -5,8 +5,7 @@ traditional market of Agadir, Morocco — a static-first site of 846
 prerendered pages in **15 languages**, an embedded interactive market map,
 A→B walking itineraries, a publications/blog system and a full admin panel.
 
-Production: **https://soukelahad.com** (cPanel + Node.js + MySQL).
-The same codebase also deploys to Vercel with Supabase as a mirror.
+Production: **https://soukelahad.com** (cPanel + Node.js + MySQL / phpMyAdmin).
 
 ---
 
@@ -36,12 +35,10 @@ runtime (Passenger / Node)
 | Priority | Driver | Enabled by | Used for |
 |---|---|---|---|
 | 1 | **MySQL** (mysql2 pool) | `DB_HOST` + `DB_USER` + `DB_NAME` | cPanel hosting |
-| 2 | Supabase | `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` | Vercel hosting |
-| 3 | in-memory / JSON file | (nothing) | local dev, zero config |
+| 2 | JSON file | (nothing) | local dev, zero config |
 
 Schema: [`deploy/mysql-schema.sql`](deploy/mysql-schema.sql) (phpMyAdmin
-import) — 9 tables, utf8mb4 (Arabic/Farsi safe). Supabase equivalent lives
-in [`supabase/migrations/`](supabase/migrations/).
+import) — 9 tables, utf8mb4 (Arabic/Farsi safe).
 
 Environment: variables come from the real environment **or** a `.env` file
 in the app root (`server/env.js` loads `.env` without overriding existing
@@ -78,7 +75,6 @@ vars — Passenger-friendly). See [`.env.example`](.env.example).
 ## Repository layout
 
 ```
-api/                  Vercel serverless entry
 client/               Vue 3 app (pages, components, i18n ×15, router)
 content/              seed publications (JSON, multi-language)
 public/               static assets served at / (images, fonts, articles md)
@@ -87,9 +83,8 @@ scripts/              build + prerender + tests (prerender.mjs, copy-soukmap.mjs
 server/               Express app: app.js, admin.js, adminStore.js, store.js,
                       visits.js, mail.js, captcha.js, mysql.js, env.js, prod.js
 shared/               constants shared by client + server + scripts (site.js)
-supabase/             Postgres migrations (Supabase driver)
-deploy/               cPanel kit: mysql-schema.sql, .htaccess, install script,
-                      package builder
+deploy/               cPanel kit: mysql-schema.sql, htaccess-security.conf,
+                      auto-update.sh, install script, package builder
 CPANEL-DEPLOY.md      full cPanel hosting runbook (start here for hosting)
 ```
 
@@ -121,19 +116,11 @@ phpMyAdmin import → upload package (`bash deploy/make-cpanel-package.sh`) →
 Setup Node.js App (startup file `passenger.cjs`) → `.env` →
 `bash deploy/install-cpanel.sh` → AutoSSL → done.
 
-### Vercel (mirror)
-
-GitHub push → automatic deploy. Point `SUPABASE_URL` +
-`SUPABASE_SERVICE_ROLE_KEY` at a Supabase project with the migrations
-applied (service-role key is only used server-side, never shipped to the
-browser).
-
 ## Environment variables reference
 
 | Variable | Purpose |
 |---|---|
 | `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASS` | MySQL driver (cPanel) |
-| `SUPABASE_URL` `SUPABASE_SERVICE_ROLE_KEY` | Supabase driver (Vercel) |
 | `NODE_ENV` | `production` → Secure cookies |
 | `ADMIN_BOOTSTRAP_EMAIL` `ADMIN_BOOTSTRAP_PASSWORD` | first admin, created on first login while the users table is empty |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` `SMTP_USER` `SMTP_PASS` | contact-form mail delivery |

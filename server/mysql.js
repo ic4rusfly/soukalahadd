@@ -2,7 +2,7 @@
  * MySQL connection pool — the cPanel / phpMyAdmin driver.
  *
  * Active when DB_HOST + DB_USER + DB_NAME are configured (Setup Node.js App
- * environment variables). Takes priority over the Supabase driver and the
+ * environment variables). Takes priority over the JSON file store and the
  * file/memory fallbacks. Schema: deploy/mysql-schema.sql (import via
  * phpMyAdmin).
  */
@@ -24,7 +24,7 @@ async function getPool() {
         waitForConnections: true,
         connectionLimit: Number(process.env.DB_POOL || 5),
         charset: 'utf8mb4',
-        // store/return UTC so timestamps match the Supabase behaviour
+        // store/return UTC for consistent API behaviour
         timezone: 'Z',
       }),
     );

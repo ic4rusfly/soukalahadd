@@ -21,3 +21,6 @@ tmp/
 # build artifacts (regenerate with deploy/make-cpanel-package.sh)
 down/*.tar.gz
 soukelahad-cpanel.tar.gz
+
+# Passenger .htaccess is managed by cPanel on the server — never tracked
+/.htaccess
