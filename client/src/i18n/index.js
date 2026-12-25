@@ -49,7 +49,7 @@ export function interpolate(str, vars) {
 }
 
 /** createI18n(currentLangRef) → { lang, dir, t, tp, structured } */
-export function createI18n(langRef) {
+export function createI18n(langRef, setLang) {
   const lang = computed(() => langRef.value)
   const dir = computed(() => dirOf(langRef.value))
 
@@ -81,5 +81,5 @@ export function createI18n(langRef) {
     return Array.isArray(v) ? v : (Array.isArray(pages.en[key]) ? pages.en[key] : [])
   }
 
-  return { lang, dir, t, tp, tlist, tarr, structured }
+  return { lang, dir, t, tp, tlist, tarr, structured, setLang }
 }

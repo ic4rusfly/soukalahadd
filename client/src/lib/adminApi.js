@@ -8,7 +8,7 @@ function readCookie(name) {
   return m ? m.slice(name.length + 1) : '';
 }
 
-async function call(path, { method = 'GET', body } = {}) {
+async function call(path, { method = 'GET', body, _retried } = {}) {
   const res = await fetch('/api/admin' + path, {
     method,
     headers: {
@@ -20,6 +20,12 @@ async function call(path, { method = 'GET', body } = {}) {
   let data = {};
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok && !data.ok) {
+    // A 'csrf' rejection means our token cookie went stale (e.g. kept from a
+    // previous deployment). Re-mint it via the server and retry once.
+    if (res.status === 403 && data.error === 'csrf' && method !== 'GET' && !_retried) {
+      try { await fetch('/api/admin/csrf'); } catch { /* session may be gone */ }
+      return call(path, { method, body, _retried: true });
+    }
     const err = new Error(data.error || 'request_failed');
     err.code = data.error;
     err.status = res.status;

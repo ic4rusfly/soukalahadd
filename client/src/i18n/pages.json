@@ -364,7 +364,12 @@
     "admin.mailsComposeSend": "Send via SMTP",
     "admin.mailsComposeSent": "Sent ✓",
     "admin.mailsComposeError": "Sending failed",
-    "admin.mailsCcNote": "Every contact-form notification is automatically copied (CC) to the owner's Gmail inbox."
+    "admin.mailsCcNote": "Every contact-form notification is automatically copied (CC) to the owner's Gmail inbox.",
+    "admin.navStats": "Statistics",
+    "admin.navPublications": "Publications",
+    "admin.navUsers": "Users",
+    "admin.navMailing": "Newsletter",
+    "admin.navSettings": "Settings"
   },
   "fr": {
     "article.further": "Pour aller plus loin :",
@@ -731,7 +736,12 @@
     "admin.mailsComposeSend": "Envoyer via SMTP",
     "admin.mailsComposeSent": "Envoyé ✓",
     "admin.mailsComposeError": "Échec de l'envoi",
-    "admin.mailsCcNote": "Chaque notification du formulaire de contact est copiée (CC) vers la boîte Gmail du propriétaire."
+    "admin.mailsCcNote": "Chaque notification du formulaire de contact est copiée (CC) vers la boîte Gmail du propriétaire.",
+    "admin.navStats": "Statistiques",
+    "admin.navPublications": "Publications",
+    "admin.navUsers": "Utilisateurs",
+    "admin.navMailing": "Newsletter",
+    "admin.navSettings": "Paramètres"
   },
   "ar": {
     "article.further": "للمزيد من المعلومات:",
@@ -1098,7 +1108,12 @@
     "admin.mailsComposeSend": "إرسال عبر SMTP",
     "admin.mailsComposeSent": "أُرسلت ✓",
     "admin.mailsComposeError": "فشل الإرسال",
-    "admin.mailsCcNote": "تُنسخ كل إشعارات نموذج التواصل تلقائيًا (CC) إلى بريد Gmail الخاص بالمالك."
+    "admin.mailsCcNote": "تُنسخ كل إشعارات نموذج التواصل تلقائيًا (CC) إلى بريد Gmail الخاص بالمالك.",
+    "admin.navStats": "الإحصائيات",
+    "admin.navPublications": "المنشورات",
+    "admin.navUsers": "المستخدمون",
+    "admin.navMailing": "النشرة البريدية",
+    "admin.navSettings": "الإعدادات"
   },
   "es": {
     "article.further": "Para saber más:",

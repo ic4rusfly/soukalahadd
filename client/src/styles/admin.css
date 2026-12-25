@@ -69,6 +69,24 @@
 .admin-nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .admin-nav-btn.active { background: var(--terracotta); color: #fff; font-weight: 700; }
 .admin-nav-btn .ico { width: 1.35rem; text-align: center; flex: none; }
+.admin-lang {
+  display: flex;
+  gap: 0.3rem;
+}
+.admin-lang-btn {
+  flex: 1;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #c9d1c4;
+  border-radius: 9px;
+  padding: 0.35rem 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.admin-lang-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+.admin-lang-btn.active { background: var(--saffron); border-color: var(--saffron); color: #22352b; }
 .admin-side-user {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 0.9rem;

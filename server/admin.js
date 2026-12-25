@@ -247,6 +247,14 @@ export function createAdminRouter({ adminStore, visits }) {
     res.json({ ok: true, smtp: mailEnabled(), from: mailEnabled() ? mailFrom() : null });
   });
 
+  // re-issue a fresh, JS-readable CSRF cookie for the current session — the
+  // admin client calls this once and retries whenever the token went stale
+  // (e.g. a cookie left over from a previous deployment).
+  r.get('/csrf', (req, res) => {
+    setCookie(res, CSRF_COOKIE, newToken(16), { maxAge: SESSION_TTL_MS, httpOnly: false });
+    res.json({ ok: true });
+  });
+
   r.post('/send-mail', async (req, res) => {
     const { to, subject, message } = req.body || {};
     const result = await sendMail({
