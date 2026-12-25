@@ -56,7 +56,9 @@ if [ -f "$MARKER" ] && [ "$FORCE" -ne 1 ] && [ -d node_modules ]; then
   ok "node_modules present — skipped (use --force to reinstall)"
 else
   echo "  installing (this can take a few minutes)…"
-  if npm ci --no-audit --no-fund > /tmp/npm-install.log 2>&1 || npm install --no-audit --no-fund > /tmp/npm-install.log 2>&1; then
+  # --include=dev: cPanel venvs set NODE_ENV=production, and npm would
+  # otherwise skip devDependencies (vite) which the build requires.
+  if npm ci --include=dev --no-audit --no-fund > /tmp/npm-install.log 2>&1 || npm install --include=dev --no-audit --no-fund > /tmp/npm-install.log 2>&1; then
     ok "dependencies installed"
   else
     fail "npm install failed — see /tmp/npm-install.log"

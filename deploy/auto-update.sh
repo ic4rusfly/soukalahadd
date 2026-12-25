@@ -55,10 +55,14 @@ log "update: $LOCAL -> $REMOTE ($(echo "$CHANGED" | wc -l | tr -d ' ') files cha
 # hard-sync to remote main (untracked files like .env survive this)
 git reset --hard "origin/$BRANCH" >> "$LOG" 2>&1 || { log "FATAL: git reset failed"; exit 1; }
 
-# reinstall dependencies only when the lockfile changed
+# reinstall dependencies only when the lockfile changed.
+# --include=dev is required: the cPanel node venv sets NODE_ENV=production,
+# which makes npm skip devDependencies (vite lives there — the build needs it).
 if echo "$CHANGED" | grep -q "^package-lock.json$\|^package.json$"; then
   log "npm ci…"
-  npm ci --no-audit --no-fund >> "$LOG" 2>&1 || npm install --no-audit --no-fund >> "$LOG" 2>&1 || { log "FATAL: npm install failed"; exit 1; }
+  npm ci --include=dev --no-audit --no-fund >> "$LOG" 2>&1 \
+    || npm install --include=dev --no-audit --no-fund >> "$LOG" 2>&1 \
+    || { log "FATAL: npm install failed"; exit 1; }
 fi
 
 # full build (846 pages) — the heavy step
