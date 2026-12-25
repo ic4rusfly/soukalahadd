@@ -50,7 +50,10 @@ export function createAdminRouter({ adminStore, visits }) {
 
   /* ---------- helpers ---------- */
   const setCookie = (res, name, value, opts = {}) => {
-    const parts = [`${name}=${value}`, 'Path=/', 'SameSite=Strict', 'HttpOnly'];
+    const parts = [`${name}=${value}`, 'Path=/', 'SameSite=Strict'];
+    // HttpOnly by default; the CSRF cookie must stay JS-readable — the
+    // double-submit pattern echoes it back in the X-CSRF-Token header.
+    if (opts.httpOnly !== false) parts.push('HttpOnly');
     if (opts.maxAge) parts.push(`Max-Age=${Math.floor(opts.maxAge / 1000)}`);
     if (isProd) parts.push('Secure');
     const prev = res.getHeader('Set-Cookie');
@@ -141,7 +144,7 @@ export function createAdminRouter({ adminStore, visits }) {
     const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString();
     await s.saveSession({ tokenHash: sha256(token), userId: user.id, expiresAt });
     setCookie(res, COOKIE, token, { maxAge: SESSION_TTL_MS });
-    setCookie(res, CSRF_COOKIE, newToken(16), { maxAge: SESSION_TTL_MS });
+    setCookie(res, CSRF_COOKIE, newToken(16), { maxAge: SESSION_TTL_MS, httpOnly: false });
     res.json({ ok: true, user: { email: user.email, name: user.name, role: user.role } });
   });
 
