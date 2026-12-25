@@ -36,7 +36,7 @@ function fail(msg) {
 class Engine {
   constructor() {
     this.tables = new Map();
-    for (const t of ['itineraries', 'poi_suggestions', 'admin_users', 'admin_sessions', 'publications', 'subscribers', 'visits', 'app_settings']) {
+    for (const t of ['itineraries', 'poi_suggestions', 'admin_users', 'admin_sessions', 'publications', 'subscribers', 'visits', 'app_settings', 'contact_messages']) {
       this.tables.set(t, []);
     }
     this.autoInc = 0;
@@ -74,8 +74,11 @@ class Engine {
       rows.push(row);
       return { affectedRows: 1, insertId: ++this.autoInc };
     }
+    if (table === 'contact_messages' && !('id' in row)) {
+      row.id = ++this.autoInc; // AUTO_INCREMENT
+    }
     rows.push(row);
-    return { affectedRows: 1, insertId: 0 };
+    return { affectedRows: 1, insertId: row.id ?? 0 };
   }
 
   select(sql, params) {

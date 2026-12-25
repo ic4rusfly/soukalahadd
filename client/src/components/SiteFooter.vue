@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
+import { executeRecaptcha } from '../lib/recaptcha.js';
 import BrandLogo from './BrandLogo.vue';
 
 const { t, lang } = useI18n();
@@ -17,10 +18,11 @@ const state = ref('idle'); // idle | done | error
 async function subscribe() {
   if (state.value !== 'idle' || !email.value) return;
   try {
+    const captcha = await executeRecaptcha('subscribe');
     const res = await fetch('/api/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value, lang: lang.value, website: website.value }),
+      body: JSON.stringify({ email: email.value, lang: lang.value, website: website.value, captcha }),
     });
     state.value = res.ok ? 'done' : 'error';
     if (res.ok) email.value = '';
@@ -53,6 +55,7 @@ async function subscribe() {
         <RouterLink :to="`/${lang}/pocket-guide`">{{ t('pocket.title') }}</RouterLink>
         <RouterLink :to="`/${lang}/explore`">{{ t('nav.explore') }}</RouterLink>
         <RouterLink :to="`/${lang}/faq`">{{ t('faq.title') }}</RouterLink>
+        <RouterLink :to="`/${lang}/contact`">{{ t('footer.contact') }}</RouterLink>
         <RouterLink :to="`/${lang}/privacy`">{{ t('footer.privacy') }}</RouterLink>
         <RouterLink :to="`/${lang}/terms`">{{ t('footer.terms') }}</RouterLink>
       </nav>

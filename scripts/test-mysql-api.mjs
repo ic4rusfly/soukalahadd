@@ -136,6 +136,41 @@ let itineraryId;
   ok('publications empty feed');
 }
 
+/* ---------------- contact form ---------------- */
+{
+  const { json } = await req('POST', '/api/contact', {
+    expectStatus: 200,
+    body: { name: 'Test Visitor', email: 'Visitor@Example.com', subject: 'Map feedback', message: 'The itinerary feature is great, thank you!', lang: 'fr' },
+  });
+  assert.equal(json.ok, true);
+  assert.equal(json.sent, false, 'SMTP not configured → scaffold mode');
+  const rows = __tables().get('contact_messages');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].email, 'visitor@example.com', 'email lowercased');
+  assert.equal(rows[0].status, 'new');
+  ok('contact → stored (scaffold mode, email lowercased)');
+}
+{
+  // honeypot must pretend success and store nothing
+  await req('POST', '/api/contact', {
+    expectStatus: 200,
+    body: { email: 'bot@example.com', message: 'spam spam spam spam', website: 'http://spam.example' },
+  });
+  assert.equal(__tables().get('contact_messages').length, 1);
+  ok('contact honeypot → fake success, no row');
+}
+{
+  await req('POST', '/api/contact', { expectStatus: 400, body: { email: 'nope', message: 'long enough message here' } });
+  await req('POST', '/api/contact', { expectStatus: 400, body: { email: 'ok@example.com', message: 'short' } });
+  ok('contact rejects bad email / short message');
+}
+let msgId;
+{
+  const { json } = await req('GET', '/api/public-config', { expectStatus: 200 });
+  assert.equal(json.recaptchaSiteKey, null, 'captcha unset → site key null');
+  ok('public-config exposes captcha key slot');
+}
+
 /* ---------------- admin auth ---------------- */
 {
   const { res, json } = await req('GET', '/api/admin/me', { expectStatus: 401 });
@@ -176,6 +211,20 @@ let csrfToken, sessionCookies;
   });
   assert.equal(json.error, 'csrf');
   ok('CSRF rejection without header');
+}
+{
+  const { json } = await req('GET', '/api/admin/messages', { cookies: sessionCookies, csrf: csrfToken, expectStatus: 200 });
+  assert.equal(json.messages.length, 1);
+  assert.equal(json.messages[0].subject, 'Map feedback');
+  assert.ok(!('ip' in json.messages[0]), 'no ip leak in admin list');
+  msgId = json.messages[0].id;
+  ok('admin can list contact messages');
+}
+{
+  await req('DELETE', `/api/admin/messages/${msgId}`, { cookies: sessionCookies, csrf: csrfToken, expectStatus: 200 });
+  const { json } = await req('GET', '/api/admin/messages', { cookies: sessionCookies, csrf: csrfToken, expectStatus: 200 });
+  assert.equal(json.messages.length, 0);
+  ok('admin can delete contact messages');
 }
 
 /* ---------------- publications ---------------- */

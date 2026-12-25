@@ -15,17 +15,32 @@ Browser ─► Apache (Passenger) ─► passenger.cjs ─► server/prod.js
 
 ## 1. Create the MySQL database
 
-1. cPanel → **MySQL® Databases**.
-2. Create database: `soukelahad`  → becomes `CPANELUSER_soukelahad`.
-3. Create user: `souk_app` + a strong password (save it) → becomes `CPANELUSER_souk_app`.
-4. **Add User To Database** → user `souk_app`, database `soukelahad`, privileges **ALL PRIVILEGES**.
+**Option A — MySQL® Database Wizard (recommended, 4 steps):**
+
+1. cPanel → **MySQL® Database Wizard**.
+2. **Step 1 — Create a database:** type `soukelahad` → *Next Step*.
+   cPanel creates `CPANELUSER_soukelahad` — note the full name shown.
+3. **Step 2 — Create the database users:** username `souk_app`, a strong
+   password (or generate one; **save it — it goes into `.env` later**) →
+   the user becomes `CPANELUSER_souk_app`.
+4. **Step 3 — Add user to the database:** tick **ALL PRIVILEGES** → *Next Step*.
+5. **Step 4 — Done.** You land on a summary page; nothing else to tick.
+
+**Option B — classic MySQL® Databases:** create database + user manually
+and use **Add User To Database** (same result — see the original steps below).
+
+Either way, write down three values now (used in step 5 / `.env`):
+`DB_NAME` = `CPANELUSER_soukelahad`, `DB_USER` = `CPANELUSER_souk_app`,
+`DB_PASS` = the password you chose.
 
 ## 2. Import the schema (phpMyAdmin)
 
 1. cPanel → **phpMyAdmin** → select `CPANELUSER_soukelahad` in the left tree.
-2. **Import** tab → choose `deploy/mysql-schema.sql` (from this repo) → **Go**.
-3. You should see 8 tables: `itineraries, poi_suggestions, admin_users,
-   admin_sessions, publications, subscribers, visits, app_settings`.
+2. **Import** tab → choose `deploy/mysql-schema.sql` (from this repo or the
+   upload package) → **Go**.
+3. You should see **9 tables**: `itineraries, poi_suggestions, admin_users,
+   admin_sessions, publications, subscribers, visits, app_settings,
+   contact_messages`.
 
 ## 3. Upload the site
 
@@ -35,8 +50,9 @@ Option A — prebuilt package (recommended):
 2. cPanel → **File Manager** → create folder `/home/CPANELUSER/soukelahad`.
 3. Upload `soukelahad-cpanel.tar.gz` there → right-click → **Extract**.
 
-Option B — git: clone the repo into `/home/CPANELUSER/soukelahad`, run
-`npm install && npm run build` (needs dev dependencies; slower on shared hosts).
+Option B — git: clone the repo into `/home/CPANELUSER/soukelahad`, then run
+`bash deploy/install-cpanel.sh` (installs deps, checks the DB, builds the
+site, prints a health report).
 
 ## 4. Register the Node.js app
 
@@ -53,9 +69,18 @@ cPanel → **Setup Node.js App** → **Create Application**:
 Click **Create**, then open the app's config again for the environment
 variables below.
 
-## 5. Environment variables
+## 5. Environment configuration
 
-Add in **Setup Node.js App → your app → Environment Variables**:
+Two equivalent ways — pick one:
+
+**Option A — `.env` file (recommended, survives app rebuilds):**
+1. In File Manager (app root), copy `.env.example` → `.env`.
+2. Edit `.env` and fill in: `DB_NAME`, `DB_USER`, `DB_PASS` (step 1),
+   `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`, plus `SMTP_*` and
+   `RECAPTCHA_*` when you enable mail/captcha (see below).
+3. The app loads `.env` at startup; real env vars win over `.env` values.
+
+**Option B — Setup Node.js App → Environment Variables UI:**
 
 | Name | Value | Notes |
 |---|---|---|
@@ -64,15 +89,27 @@ Add in **Setup Node.js App → your app → Environment Variables**:
 | `DB_USER` | `CPANELUSER_souk_app` | from step 1 |
 | `DB_PASS` | *the password from step 1* | |
 | `NODE_ENV` | `production` | enables Secure cookies + strict mode |
-| `ADMIN_BOOTSTRAP_EMAIL` | `admin@soukelahad.ma` | first login creates this admin |
+| `ADMIN_BOOTSTRAP_EMAIL` | *your admin email* | first login creates this admin |
 | `ADMIN_BOOTSTRAP_PASSWORD` | *your admin password* | bootstrap only runs while `admin_users` is empty |
 
 > `DB_HOST/DB_USER/DB_PASS/DB_NAME` switch the server to the MySQL driver.
 > Without them it falls back to Supabase (if configured) or an in-memory
 > store — that is why setting them matters.
 
-Then click **Run NPM Install** (installs `express`, `mysql2`, `vue`, …) and
-**Restart**.
+Then click **Run NPM Install** (installs `express`, `mysql2`, `nodemailer`,
+`vue`, …) — or just run the one-time installer below — and **Restart**.
+
+### 5b. One-time installer
+
+In a cPanel terminal (or SSH), inside the app root:
+
+```bash
+bash deploy/install-cpanel.sh
+```
+
+It installs dependencies, loads `.env`, verifies the MySQL connection and
+all 9 tables, builds `dist/` if missing, restarts Passenger and prints a
+health report. Safe to re-run (`--force` redoes everything).
 
 ## 6. Domain, SSL and DNS
 
@@ -94,14 +131,69 @@ Then click **Run NPM Install** (installs `express`, `mysql2`, `vue`, …) and
 curl https://soukelahad.com/api/health          # {"ok":true,...}
 curl -I https://soukelahad.com/en/              # 200
 curl -I https://soukelahad.com/sitemap.xml      # 200
+curl -I https://soukelahad.com/contact          # 200 (redirects to /{lang}/contact)
+curl -X POST https://soukelahad.com/api/contact \
+     -H 'Content-Type: application/json' \
+     -d '{"email":"test@example.com","message":"Hello from curl test","name":"Test"}'
+# → {"ok":true,"sent":false}  (sent:true once SMTP_* is configured)
 ```
 
 Then in a browser:
 - `https://soukelahad.com` — gateway page → language sites
+- `https://soukelahad.com/contact` — the contact form (every language)
 - `https://soukelahad.com/admin` — log in with the bootstrap credentials
   (type the URL — there is deliberately no link to it anywhere in the UI)
 
-## 8. SEO/GEO checklist after go-live
+Contact messages are stored in the `contact_messages` table and readable
+via `GET /api/admin/messages` (session cookie from an admin login).
+
+## 8. Contact form: SMTP + reCAPTCHA v3
+
+**SMTP** — until configured, the form stores every message in the database
+(scaffold mode) but does not send email.
+
+1. Create the sending mailbox: cPanel → **Email Accounts** → e.g.
+   `contact@soukelahad.com`.
+2. Get the connection details from the account's *Connect Devices / mail
+   client settings*: server `mail.soukelahad.com`, port 465 (SSL) or 587
+   (STARTTLS), the mailbox password.
+3. Put them into `.env` (see `.env.example`):
+
+   | Var | Example |
+   |---|---|
+   | `SMTP_HOST` | `mail.soukelahad.com` |
+   | `SMTP_PORT` | `465` (SSL) or `587` (STARTTLS) |
+   | `SMTP_SECURE` | `1` for 465, `0` for 587 |
+   | `SMTP_USER` | `contact@soukelahad.com` |
+   | `SMTP_PASS` | *mailbox password* |
+   | `CONTACT_TO` | inbox that receives notifications |
+   | `CONTACT_FROM` | `contact@soukelahad.com` (must exist on the domain) |
+
+4. Restart the app (touch tmp/restart.txt or the Restart button) and repeat
+   the curl test from step 7 — `sent` should now be `true`.
+
+Every submission sends a notification to `CONTACT_TO` (reply-to = visitor)
+plus an auto-reply receipt to the visitor. Delivery problems never break
+the form: the message is always stored first.
+
+**reCAPTCHA v3** (invisible, no user interaction):
+
+1. Google Admin: https://www.google.com/recaptcha/admin → create a **v3**
+   site for `soukelahad.com` (and `www.soukelahad.com`).
+2. Copy the two tokens into `.env`:
+
+   | Var | Where from |
+   |---|---|
+   | `RECAPTCHA_SITE_KEY` | "Site key" (public — also served by `/api/public-config`) |
+   | `RECAPTCHA_SECRET_KEY` | "Secret key" (server-side only) |
+   | `RECAPTCHA_MIN_SCORE` | optional, default `0.5` |
+
+3. Restart. Both `/api/contact` and `/api/subscribe` now verify the token
+   server-side (action `contact` / `subscribe`, score threshold enforced).
+   While the keys are empty, verification is skipped — the site works
+   before and after adding tokens with zero code changes.
+
+## 9. SEO/GEO checklist after go-live
 
 - Canonicals, hreflang (15 languages + x-default), OG/Twitter tags, JSON-LD
   (`LocalBusiness`, `Article`, FAQ/HowTo) are baked into the prerendered
@@ -113,7 +205,7 @@ Then in a browser:
   domain at build time.
 - Keep `https://soukelahad.com/llms.txt` fetchable (GEO/answer engines).
 
-## 9. Vercel mirror (optional)
+## 10. Vercel mirror (optional)
 
 The repo still deploys to Vercel automatically (Supabase driver there).
 Because every canonical tag now points to `soukelahad.com`, Google treats the
@@ -127,5 +219,7 @@ delete the Vercel project, or keep it purely as a fallback.
 | 503 / Passenger error page | Wrong startup file, or app root path — check Setup Node.js App; read the app's `stderr.log` in the app root |
 | `/api/health` OK but `/api/itineraries` 500 | DB env vars wrong — check user/password/database name (they must start with `CPANELUSER_`) |
 | Login says invalid on first try | Bootstrap creates the admin only when `admin_users` is empty AND both `ADMIN_BOOTSTRAP_*` vars are set |
+| Contact form returns `sent:false` | SMTP not configured or wrong credentials — the message is still stored in `contact_messages`; check host/port/secure combination |
+| Contact form → 400 `captcha` | `RECAPTCHA_SECRET_KEY` set but the token failed verification — check the site key matches the domain and is a **v3** key |
 | Arabic renders as `????` | Database was created without utf8mb4 — re-import `deploy/mysql-schema.sql` |
 | Mixed-content warnings | Force-HTTPS .htaccess rule missing |

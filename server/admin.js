@@ -227,6 +227,17 @@ export function createAdminRouter({ adminStore, visits }) {
     res.json({ ok: true });
   });
 
+  /* ---------- contact messages ---------- */
+  r.get('/messages', async (req, res) => {
+    const limit = Math.min(Math.max(Number(req.query.limit) || 200, 1), 500);
+    res.json({ ok: true, messages: await s.listContactMessages(limit) });
+  });
+
+  r.delete('/messages/:id', async (req, res) => {
+    await s.deleteContactMessage(req.params.id);
+    res.json({ ok: true });
+  });
+
   /* ---------- statistics ---------- */
   r.get('/stats', async (req, res) => {
     const days = Math.min(Math.max(Number(req.query.days) || 30, 1), 90);

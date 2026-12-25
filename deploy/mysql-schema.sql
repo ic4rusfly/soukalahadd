@@ -102,3 +102,18 @@ CREATE TABLE IF NOT EXISTS app_settings (
   `key`   VARCHAR(64) NOT NULL PRIMARY KEY,
   `value` JSON        NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Contact form messages (POST /api/contact — stored always, emailed when
+-- SMTP_* env vars are configured; readable in /admin → GET /api/admin/messages)
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id         BIGINT        NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  created_at DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  name       VARCHAR(120)  NULL,
+  email      VARCHAR(255)  NOT NULL,
+  subject    VARCHAR(200)  NULL,
+  message    TEXT          NOT NULL,
+  lang       VARCHAR(8)    NULL,
+  ip         VARCHAR(64)   NULL,
+  status     VARCHAR(16)   NOT NULL DEFAULT 'new',
+  INDEX contact_messages_created_idx (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
