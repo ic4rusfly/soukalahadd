@@ -350,7 +350,10 @@
     "contact.errorRate": "Too many messages from this connection — please try again later.",
     "contact.replyNote": "We usually reply within two business days.",
     "contact.captchaNote": "This form is protected by reCAPTCHA v3 (Google Privacy Policy and Terms apply).",
-    "contact.privacyLead": "How we handle your data:"
+    "contact.privacyLead": "How we handle your data:",
+    "privacy.adsTitle": "Advertising",
+    "privacy.ads1": "This site may display advertising through Google AdSense. Google and its partners use limited data to serve ads, which may be personalized based on your visits to this and other sites. The ads never include your personal data from this site's forms.",
+    "privacy.ads2": "You can opt out of personalized advertising in Google's Ads Settings (adssettings.google.com), or via www.aboutads.info. Where required by law (for example in the EU/EEA), non-personalized ads are shown until you consent."
   },
   "fr": {
     "article.further": "Pour aller plus loin :",
@@ -703,7 +706,10 @@
     "contact.errorRate": "Trop de messages depuis cette connexion — réessayez plus tard.",
     "contact.replyNote": "Nous répondons généralement sous deux jours ouvrés.",
     "contact.captchaNote": "Ce formulaire est protégé par reCAPTCHA v3 (politique de confidentialité et conditions d'utilisation de Google applicables).",
-    "contact.privacyLead": "Comment nous traitons vos données :"
+    "contact.privacyLead": "Comment nous traitons vos données :",
+    "privacy.adsTitle": "Publicité",
+    "privacy.ads1": "Ce site peut afficher des annonces via Google AdSense. Google et ses partenaires utilisent des données limitées pour diffuser des annonces, qui peuvent être personnalisées selon vos visites sur ce site et d'autres. Les annonces ne contiennent jamais vos données personnelles issues des formulaires de ce site.",
+    "privacy.ads2": "Vous pouvez désactiver la publicité personnalisée dans les paramètres des annonces Google (adssettings.google.com) ou via www.aboutads.info. Là où la loi l'exige (par exemple dans l'UE/EEE), des annonces non personnalisées sont affichées jusqu'à votre consentement."
   },
   "ar": {
     "article.further": "للمزيد من المعلومات:",
@@ -1056,7 +1062,10 @@
     "contact.errorRate": "رسائل كثيرة من هذا الاتصال — حاول لاحقًا.",
     "contact.replyNote": "نرد عادةً خلال يومي عمل.",
     "contact.captchaNote": "هذا النموذج محمي بواسطة reCAPTCHA v3 (سياسة الخصوصية وشروط Google سارية).",
-    "contact.privacyLead": "كيف نتعامل مع بياناتك:"
+    "contact.privacyLead": "كيف نتعامل مع بياناتك:",
+    "privacy.adsTitle": "الإعلانات",
+    "privacy.ads1": "قد يعرض هذا الموقع إعلانات عبر Google AdSense. تستخدم Google وشركاؤها بيانات محدودة لعرض الإعلانات، وقد تكون مخصّصة بحسب زياراتك لهذا الموقع ومواقع أخرى. لا تتضمن الإعلانات مطلقًا بياناتك الشخصية من نماذج هذا الموقع.",
+    "privacy.ads2": "يمكنك إيقاف الإعلانات المخصّصة من إعدادات إعلانات Google‏ (adssettings.google.com) أو عبر www.aboutads.info. وحيثما يتطلب القانون ذلك (مثل الاتحاد الأوروبي)، تُعرض إعلانات غير مخصّصة حتى تمنح موافقتك."
   },
   "es": {
     "article.further": "Para saber más:",
@@ -1409,7 +1418,10 @@
     "contact.errorRate": "Demasiados mensajes desde esta conexión: prueba más tarde.",
     "contact.replyNote": "Solemos responder en dos días laborables.",
     "contact.captchaNote": "Este formulario está protegido por reCAPTCHA v3 (se aplican la Política de privacidad y las Condiciones de Google).",
-    "contact.privacyLead": "Cómo tratamos tus datos:"
+    "contact.privacyLead": "Cómo tratamos tus datos:",
+    "privacy.adsTitle": "Publicidad",
+    "privacy.ads1": "Este sitio puede mostrar publicidad mediante Google AdSense. Google y sus socios usan datos limitados para servir anuncios, que pueden personalizarse según tus visitas a este y otros sitios. Los anuncios nunca incluyen tus datos personales de los formularios de este sitio.",
+    "privacy.ads2": "Puedes desactivar la publicidad personalizada en la configuración de anuncios de Google (adssettings.google.com) o en www.aboutads.info. Donde la ley lo exija (por ejemplo, en la UE/EEE), se muestran anuncios no personalizados hasta que des tu consentimiento."
   },
   "de": {
     "article.further": "Weiterführende Informationen:",
@@ -1762,7 +1774,10 @@
     "contact.errorRate": "Zu viele Nachrichten über diese Verbindung — bitte später erneut versuchen.",
     "contact.replyNote": "Wir antworten meist innerhalb von zwei Werktagen.",
     "contact.captchaNote": "Dieses Formular ist durch reCAPTCHA v3 geschützt (Datenschutzerklärung und Nutzungsbedingungen von Google gelten).",
-    "contact.privacyLead": "Wie wir mit deinen Daten umgehen:"
+    "contact.privacyLead": "Wie wir mit deinen Daten umgehen:",
+    "privacy.adsTitle": "Werbung",
+    "privacy.ads1": "Diese Website kann Werbung über Google AdSense anzeigen. Google und seine Partner nutzen begrenzte Daten zur Ausspielung von Anzeigen, die auf Ihren Besuchen auf dieser und anderen Websites basieren können. Die Anzeigen enthalten niemals Ihre persönlichen Daten aus den Formularen dieser Website.",
+    "privacy.ads2": "Sie können personalisierte Werbung in den Google-Anzeigeneinstellungen (adssettings.google.com) oder über www.aboutads.info deaktivieren. Wo gesetzlich erforderlich (z. B. in der EU/dem EWR), werden nicht personalisierte Anzeigen gezeigt, bis Sie zustimmen."
   },
   "it": {
     "article.further": "Per approfondire:",
@@ -2115,7 +2130,10 @@
     "contact.errorRate": "Troppi messaggi da questa connessione: riprova più tardi.",
     "contact.replyNote": "Di solito rispondiamo entro due giorni lavorativi.",
     "contact.captchaNote": "Questo modulo è protetto da reCAPTCHA v3 (si applicano la Privacy policy e i Termini di Google).",
-    "contact.privacyLead": "Come tratteremo i tuoi dati:"
+    "contact.privacyLead": "Come tratteremo i tuoi dati:",
+    "privacy.adsTitle": "Pubblicità",
+    "privacy.ads1": "Questo sito può mostrare pubblicità tramite Google AdSense. Google e i suoi partner utilizzano dati limitati per erogare annunci, che possono essere personalizzati in base alle tue visite su questo e altri siti. Gli annunci non includono mai i tuoi dati personali provenienti dai moduli di questo sito.",
+    "privacy.ads2": "Puoi disattivare la pubblicità personalizzata nelle Impostazioni annunci di Google (adssettings.google.com) o tramite www.aboutads.info. Dove previsto dalla legge (ad esempio in UE/SEE), vengono mostrati annunci non personalizzati fino al tuo consenso."
   },
   "pt": {
     "news.nav": "Diário",
@@ -2155,7 +2173,10 @@
     "contact.errorRate": "Mensagens a mais desta ligação: tente mais tarde.",
     "contact.replyNote": "Normalmente respondemos em dois dias úteis.",
     "contact.captchaNote": "Este formulário é protegido pelo reCAPTCHA v3 (aplicam-se a Política de Privacidade e os Termos da Google).",
-    "contact.privacyLead": "Como tratamos os seus dados:"
+    "contact.privacyLead": "Como tratamos os seus dados:",
+    "privacy.adsTitle": "Publicidade",
+    "privacy.ads1": "Este site pode apresentar publicidade através do Google AdSense. A Google e os seus parceiros utilizam dados limitados para servir anúncios, que podem ser personalizados com base nas suas visitas a este e outros sites. Os anúncios nunca incluem os seus dados pessoais dos formulários deste site.",
+    "privacy.ads2": "Pode desativar a publicidade personalizada nas Definições de anúncios da Google (adssettings.google.com) ou em www.aboutads.info. Onde a lei exigir (por exemplo, na UE/EEE), são apresentados anúncios não personalizados até dar consentimento."
   },
   "ru": {
     "news.nav": "Дневник",
@@ -2195,7 +2216,10 @@
     "contact.errorRate": "Слишком много сообщений с этого соединения — попробуйте позже.",
     "contact.replyNote": "Обычно отвечаем в течение двух рабочих дней.",
     "contact.captchaNote": "Форма защищена reCAPTCHA v3 (применяются Политика конфиденциальности и Условия использования Google).",
-    "contact.privacyLead": "Как мы обращаемся с вашими данными:"
+    "contact.privacyLead": "Как мы обращаемся с вашими данными:",
+    "privacy.adsTitle": "Реклама",
+    "privacy.ads1": "Этот сайт может показывать рекламу через Google AdSense. Google и её партнёры используют ограниченные данные для показа объявлений, которые могут персонализироваться на основе ваших посещений этого и других сайтов. Объявления никогда не содержат ваших персональных данных из форм этого сайта.",
+    "privacy.ads2": "Отключить персонализированную рекламу можно в настройках рекламы Google (adssettings.google.com) или на www.aboutads.info. Там, где этого требует закон (например, в ЕС/ЕЭЗ), до вашего согласия показываются неперсонализированные объявления."
   },
   "zh": {
     "news.nav": "市集日志",
@@ -2235,7 +2259,10 @@
     "contact.errorRate": "此连接消息过多——请稍后再试。",
     "contact.replyNote": "我们通常在两个工作日内回复。",
     "contact.captchaNote": "本表单由 reCAPTCHA v3 保护（适用 Google 隐私政策和服务条款）。",
-    "contact.privacyLead": "我们如何处理您的数据："
+    "contact.privacyLead": "我们如何处理您的数据：",
+    "privacy.adsTitle": "广告",
+    "privacy.ads1": "本网站可能通过 Google AdSense 展示广告。Google 及其合作伙伴会使用有限的数据投放广告，广告可能根据您对本网站及其他网站的访问进行个性化。广告绝不会包含您通过本网站表单提交的个人数据。",
+    "privacy.ads2": "您可以在 Google 广告设置（adssettings.google.com）或 www.aboutads.info 中停用个性化广告。在法律要求的地区（例如欧盟/欧洲经济区），在您同意之前会展示非个性化广告。"
   },
   "ja": {
     "news.nav": "市場ジャーナル",
@@ -2275,7 +2302,10 @@
     "contact.errorRate": "この接続からの送信が多すぎます。しばらくしてからお試しください。",
     "contact.replyNote": "通常2営業日以内に返信します。",
     "contact.captchaNote": "このフォームは reCAPTCHA v3 で保護されています（Google のプライバシーポリシーと利用規約が適用されます）。",
-    "contact.privacyLead": "データの取り扱いについて："
+    "contact.privacyLead": "データの取り扱いについて：",
+    "privacy.adsTitle": "広告",
+    "privacy.ads1": "当サイトでは Google AdSense による広告を表示する場合があります。Google およびそのパートナーは、当サイトおよび他サイトへの訪問に基づいて、限定的なデータを利用して広告を配信します（パーソナライズされる場合があります）。広告に、当サイトのフォームからお預かりした個人情報が含まれることは一切ありません。",
+    "privacy.ads2": "パーソナライズ広告は Google の広告設定（adssettings.google.com）または www.aboutads.info でオフにできます。法律で義務付けられている地域（EU/EEA など）では、同意が得られるまでパーソナライズされていない広告を表示します。"
   },
   "ko": {
     "news.nav": "시장 저널",
@@ -2315,7 +2345,10 @@
     "contact.errorRate": "이 연결에서 너무 많은 메시지가 전송되었습니다. 나중에 다시 시도해 주세요.",
     "contact.replyNote": "보통 영업일 2일 이내에 답장합니다.",
     "contact.captchaNote": "이 양식은 reCAPTCHA v3로 보호됩니다(Google 개인정보처리방침 및 이용약관 적용).",
-    "contact.privacyLead": "데이터 처리 방식:"
+    "contact.privacyLead": "데이터 처리 방식:",
+    "privacy.adsTitle": "광고",
+    "privacy.ads1": "본 사이트는 Google AdSense를 통해 광고를 표시할 수 있습니다. Google 및 파트너는 제한된 데이터를 사용하여 광고를 게재하며, 이용자의 본 사이트 및 기타 사이트 방문을 기반으로 맞춤화될 수 있습니다. 광고에는 본 사이트 양식에서 제출한 개인정보가 절대 포함되지 않습니다.",
+    "privacy.ads2": "맞춤 광고는 Google 광고 설정(adssettings.google.com) 또는 www.aboutads.info에서 해제할 수 있습니다. 법률에서 요구하는 지역(예: EU/EEA)에서는 동의 전까지 맞춤화되지 않은 광고가 표시됩니다."
   },
   "fa": {
     "news.nav": "روزنوشت",
@@ -2355,7 +2388,10 @@
     "contact.errorRate": "پیام‌های زیادی از این اتصال — بعداً تلاش کنید.",
     "contact.replyNote": "معمولاً ظرف دو روز کاری پاسخ می‌دهیم.",
     "contact.captchaNote": "این فرم با reCAPTCHA v3 محافظت می‌شود (سیاست حفظ حریم خصوصی و شرایط Google اعمال می‌شود).",
-    "contact.privacyLead": "نحوه مدیریت داده‌های شما:"
+    "contact.privacyLead": "نحوه مدیریت داده‌های شما:",
+    "privacy.adsTitle": "تبلیغات",
+    "privacy.ads1": "این وب‌گاه ممکن است از طریق Google AdSense تبلیغ نمایش دهد. Google و شرکای آن از داده‌های محدودی برای نمایش تبلیغات استفاده می‌کنند که ممکن است بر اساس بازدیدهای شما از این وب‌گاه و وب‌گاه‌های دیگر شخصی‌سازی شود. تبلیغات هرگز شامل داده‌های شخصی شما از فرم‌های این وب‌گاه نیست.",
+    "privacy.ads2": "می‌توانید تبلیغات شخصی‌سازی‌شده را در تنظیمات تبلیغات Google‏ (adssettings.google.com) یا در www.aboutads.info خاموش کنید. در جایی که قانون لازم بداند (مثل اتحادیه اروپا)، تا زمان رضایت شما تبلیغات غیرشخصی‌سازی‌شده نمایش داده می‌شود."
   },
   "tr": {
     "news.nav": "Günlük",
@@ -2395,7 +2431,10 @@
     "contact.errorRate": "Bu bağlantıdan çok fazla mesaj — lütfen daha sonra tekrar deneyin.",
     "contact.replyNote": "Genellikle iki iş günü içinde yanıtlıyoruz.",
     "contact.captchaNote": "Bu form reCAPTCHA v3 ile korunmaktadır (Google Gizlilik Politikası ve Şartları geçerlidir).",
-    "contact.privacyLead": "Verilerinizi nasıl işliyoruz:"
+    "contact.privacyLead": "Verilerinizi nasıl işliyoruz:",
+    "privacy.adsTitle": "Reklamlar",
+    "privacy.ads1": "Bu site Google AdSense üzerinden reklam gösterebilir. Google ve iş ortakları, reklam sunmak için sınırlı veri kullanır; reklamlar bu ve diğer sitelerdeki ziyaretlerinize göre kişiselleştirilebilir. Reklamlar asla bu sitenin formlarından aldığı kişisel verilerinizi içermez.",
+    "privacy.ads2": "Kişiselleştirilmiş reklamları Google Reklam Ayarları'ndan (adssettings.google.com) veya www.aboutads.info üzerinden kapatabilirsiniz. Yasal zorunluluk olan yerlerde (örn. AB/AEA), onay verene kadar kişiselleştirilmemiş reklamlar gösterilir."
   },
   "nl": {
     "news.nav": "Dagboek",
@@ -2435,7 +2474,10 @@
     "contact.errorRate": "Te veel berichten vanaf deze verbinding — probeer het later opnieuw.",
     "contact.replyNote": "Meestal antwoorden we binnen twee werkdagen.",
     "contact.captchaNote": "Dit formulier is beveiligd met reCAPTCHA v3 (Google Privacybeleid en Voorwaarden zijn van toepassing).",
-    "contact.privacyLead": "Hoe we uw gegevens verwerken:"
+    "contact.privacyLead": "Hoe we uw gegevens verwerken:",
+    "privacy.adsTitle": "Advertenties",
+    "privacy.ads1": "Deze site kan advertenties tonen via Google AdSense. Google en haar partners gebruiken beperkte gegevens om advertenties te tonen, die gepersonaliseerd kunnen zijn op basis van uw bezoeken aan deze en andere sites. Advertenties bevatten nooit uw persoonlijke gegevens uit de formulieren van deze site.",
+    "privacy.ads2": "U kunt gepersonaliseerde advertenties uitschakelen in de advertentie-instellingen van Google (adssettings.google.com) of via www.aboutads.info. Waar de wet dit vereist (bijv. in de EU/EER), worden niet-gepersonaliseerde advertenties getoond totdat u toestemming geeft."
   },
   "hi": {
     "news.nav": "संचिका",
@@ -2475,6 +2517,9 @@
     "contact.errorRate": "इस कनेक्शन से बहुत अधिक संदेश — कृपया बाद में प्रयास करें।",
     "contact.replyNote": "हम आमतौर पर दो कार्य दिवसों में उत्तर देते हैं।",
     "contact.captchaNote": "यह फ़ॉर्म reCAPTCHA v3 द्वारा सुरक्षित है (Google गोपनीयता नीति और शर्तें लागू)।",
-    "contact.privacyLead": "हम आपका डेटा कैसे संभालते हैं:"
+    "contact.privacyLead": "हम आपका डेटा कैसे संभालते हैं:",
+    "privacy.adsTitle": "विज्ञापन",
+    "privacy.ads1": "यह साइट Google AdSense के माध्यम से विज्ञापन दिखा सकती है। Google और उसके भागीदार विज्ञापन दिखाने के लिए सीमित डेटा का उपयोग करते हैं, जो आपकी इस और अन्य साइटों की विज़िटों के आधार पर व्यक्तिगत हो सकते हैं। विज्ञापनों में इस साइट के फ़ॉर्म से आपका व्यक्तिगत डेटा कभी नहीं होता।",
+    "privacy.ads2": "आप Google की विज्ञापन सेटिंग्स (adssettings.google.com) या www.aboutads.info में व्यक्तिगत विज्ञापन बंद कर सकते हैं। जहाँ कानून अनिवार्य है (जैसे EU/EEA), आपकी सहमति तक गैर-व्यक्तिगत विज्ञापन दिखाए जाते हैं।"
   }
 }

@@ -23,6 +23,23 @@ const VERIFY_META = GOOGLE_SITE_VERIFICATION
   ? `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}">`
   : '';
 
+// Optional Google AdSense publisher id ("ca-pub-…"). Set ADSENSE_CLIENT
+// before the build to bake the AdSense loader into every page head and to
+// generate dist/ads.txt. Leave empty until the site is AdSense-approved —
+// nothing is loaded or generated while unset.
+const ADSENSE_CLIENT = String(process.env.ADSENSE_CLIENT || '').trim();
+if (ADSENSE_CLIENT && !/^ca-pub-\d{10,20}$/.test(ADSENSE_CLIENT)) {
+  console.error(`prerender: ADSENSE_CLIENT looks wrong ("${ADSENSE_CLIENT}") — expected ca-pub-XXXXXXXXXX`);
+  process.exit(1);
+}
+const ADSENSE_PUB = ADSENSE_CLIENT ? ADSENSE_CLIENT.replace(/^ca-/, '') : '';
+const ADSENSE_SCRIPT = ADSENSE_CLIENT
+  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`
+  : '';
+const ADSENSE_META = ADSENSE_CLIENT
+  ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">`
+  : '';
+
 const templatePath = join(dist, 'index.html');
 if (!existsSync(templatePath)) {
   console.error('prerender: dist/index.html missing — run `vite build` first.');
@@ -55,7 +72,7 @@ function fill(page) {
   out = out.replace(/<html\b[^>]*>/, `<html lang="${page.lang}" dir="${page.dir}">`);
 
   // Head markers (with structural fallbacks if Vite ever strips comments).
-  const headHtml = [VERIFY_META, page.head].filter(Boolean).join('\n    ');
+  const headHtml = [VERIFY_META, ADSENSE_META, ADSENSE_SCRIPT, page.head].filter(Boolean).join('\n    ');
   if (out.includes('<!--app-head-->')) {
     out = out.replace('<!--app-head-->', `\n    ${headHtml}\n  `);
   } else {
@@ -243,3 +260,12 @@ writeFileSync(
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
 );
 console.log('prerender: robots.txt');
+
+/* ---------- ads.txt (AdSense monetization authorization) ---------- */
+if (ADSENSE_CLIENT) {
+  writeFileSync(
+    join(dist, 'ads.txt'),
+    `google.com, ${ADSENSE_PUB}, DIRECT, f08c47fec0942fa0\n`,
+  );
+  console.log(`prerender: ads.txt (${ADSENSE_PUB})`);
+}

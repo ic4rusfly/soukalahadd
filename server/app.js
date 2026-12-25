@@ -72,9 +72,15 @@ export function createApp({ html404 = false } = {}) {
         ok: true,
         ga4Id: settings.ga4_id || null,
         recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null,
+        adsenseClient: process.env.ADSENSE_CLIENT || null,
       });
     } catch {
-      res.json({ ok: true, ga4Id: null, recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null });
+      res.json({
+        ok: true,
+        ga4Id: null,
+        recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null,
+        adsenseClient: process.env.ADSENSE_CLIENT || null,
+      });
     }
   });
 

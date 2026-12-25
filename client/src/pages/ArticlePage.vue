@@ -5,6 +5,7 @@ import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs, langPath } from '../composables/useSeo.js';
 import { articleEntry, cachedArticleHtml, articleIndex, articleLangs } from '../lib/articles.js';
 import { ARTICLE_LANGS } from '../config.js';
+import AdSlot from '../components/AdSlot.vue';
 
 const { t, lang } = useI18n();
 const route = useRoute();
@@ -70,6 +71,7 @@ const LANG_LABELS = { en: 'English', fr: 'Français', ar: 'العربية' };
 
     <div class="container">
     <article class="article-body prose" v-html="html" />
+    <AdSlot label="article" />
 
     <div v-if="availableLangs.length < 6" class="lang-note">
       <strong>{{ t('misc.availableIn') }}:</strong>

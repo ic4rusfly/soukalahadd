@@ -11,6 +11,7 @@ import { useI18n } from '../composables/useI18n.js';
 import { useSeo, breadcrumbJsonld, crumbs, faqJsonld, howtoJsonld } from '../composables/useSeo.js';
 import { renderMarkdown } from '../lib/tinymd.js';
 import { PAGE_LANGS, SITE_URL } from '../config.js';
+import AdSlot from '../components/AdSlot.vue';
 
 import seedPubs from '../data/publications.json';
 
@@ -146,6 +147,7 @@ else {
 
     <!-- eslint-disable-next-line vue/no-v-html — markdown is escaped in tinymd -->
     <div class="prose article-body" v-html="html"></div>
+    <AdSlot label="article" />
 
     <div class="article-foot">
       <RouterLink class="btn btn-secondary" :to="`/${lang}/news`">← {{ t('news.back') }}</RouterLink>
