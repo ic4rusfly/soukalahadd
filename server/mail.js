@@ -59,7 +59,7 @@ const TLS_MISMATCH = /certificate|altnames|self[- ]signed|SSL|TLS|EPROTO|ESOCKET
 
 async function deliver(mailOptions) {
   try {
-    return await deliver(mailOptions);
+    return await getTransport().sendMail(mailOptions);
   } catch (err) {
     if (TLS_MISMATCH.test(String(err?.message || err))) {
       return getLooseTransport().sendMail(mailOptions);
