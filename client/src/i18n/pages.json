@@ -364,7 +364,7 @@
     "admin.mailsComposeSend": "Send via SMTP",
     "admin.mailsComposeSent": "Sent ✓",
     "admin.mailsComposeError": "Sending failed",
-    "admin.mailsCcNote": "Every contact-form notification is automatically copied (CC) to the owner's Gmail inbox.",
+    "admin.mailsCcNote": "A copy of every email you send is kept in the site inbox (contact@soukelahad.com) so you can track all usage.",
     "admin.navStats": "Statistics",
     "admin.navPublications": "Publications",
     "admin.navUsers": "Users",
@@ -736,7 +736,7 @@
     "admin.mailsComposeSend": "Envoyer via SMTP",
     "admin.mailsComposeSent": "Envoyé ✓",
     "admin.mailsComposeError": "Échec de l'envoi",
-    "admin.mailsCcNote": "Chaque notification du formulaire de contact est copiée (CC) vers la boîte Gmail du propriétaire.",
+    "admin.mailsCcNote": "Une copie de chaque e-mail envoyé est conservée dans la boîte du site (contact@soukelahad.com) pour suivre toute utilisation.",
     "admin.navStats": "Statistiques",
     "admin.navPublications": "Publications",
     "admin.navUsers": "Utilisateurs",
@@ -1108,7 +1108,7 @@
     "admin.mailsComposeSend": "إرسال عبر SMTP",
     "admin.mailsComposeSent": "أُرسلت ✓",
     "admin.mailsComposeError": "فشل الإرسال",
-    "admin.mailsCcNote": "تُنسخ كل إشعارات نموذج التواصل تلقائيًا (CC) إلى بريد Gmail الخاص بالمالك.",
+    "admin.mailsCcNote": "يُحتفظ بنسخة من كل بريد ترسله في صندوق الموقع (contact@soukelahad.com) لتتبع كل استخدام.",
     "admin.navStats": "الإحصائيات",
     "admin.navPublications": "المنشورات",
     "admin.navUsers": "المستخدمون",
@@ -1480,7 +1480,7 @@
     "admin.mailsComposeSend": "Enviar vía SMTP",
     "admin.mailsComposeSent": "Enviado ✓",
     "admin.mailsComposeError": "Error al enviar",
-    "admin.mailsCcNote": "Cada notificación del formulario de contacto se copia (CC) al Gmail del propietario."
+    "admin.mailsCcNote": "Se guarda una copia de cada correo enviado en la bandeja del sitio (contact@soukelahad.com) para registrar todo el uso."
   },
   "de": {
     "article.further": "Weiterführende Informationen:",
@@ -1847,7 +1847,7 @@
     "admin.mailsComposeSend": "Per SMTP senden",
     "admin.mailsComposeSent": "Gesendet ✓",
     "admin.mailsComposeError": "Senden fehlgeschlagen",
-    "admin.mailsCcNote": "Jede Kontaktformular-Benachrichtigung wird automatisch (CC) an das Gmail des Inhabers kopiert."
+    "admin.mailsCcNote": "Eine Kopie jeder gesendeten E-Mail bleibt im Site-Postfach (contact@soukelahad.com), um die Nutzung zu verfolgen."
   },
   "it": {
     "article.further": "Per approfondire:",
@@ -2214,7 +2214,7 @@
     "admin.mailsComposeSend": "Invia via SMTP",
     "admin.mailsComposeSent": "Inviata ✓",
     "admin.mailsComposeError": "Invio non riuscito",
-    "admin.mailsCcNote": "Ogni notifica del modulo di contatto viene copiata (CC) nella Gmail del proprietario."
+    "admin.mailsCcNote": "Una copia di ogni e-mail inviata resta nella casella del sito (contact@soukelahad.com) per tracciare l’utilizzo."
   },
   "pt": {
     "news.nav": "Diário",
@@ -2268,7 +2268,7 @@
     "admin.mailsComposeSend": "Enviar via SMTP",
     "admin.mailsComposeSent": "Enviado ✓",
     "admin.mailsComposeError": "Falha no envio",
-    "admin.mailsCcNote": "Cada notificação do formulário de contato é copiada (CC) para o Gmail do proprietário.",
+    "admin.mailsCcNote": "Uma cópia de cada e-mail enviado fica na caixa do site (contact@soukelahad.com) para acompanhar o uso.",
     "page.history.photosIntro": "Fotografias de arquivo de Emile Bouvier, tiradas em 1930."
   },
   "ru": {
@@ -2323,7 +2323,7 @@
     "admin.mailsComposeSend": "Отправить через SMTP",
     "admin.mailsComposeSent": "Отправлено ✓",
     "admin.mailsComposeError": "Не удалось отправить",
-    "admin.mailsCcNote": "Каждое уведомление из формы связи копируется (CC) на Gmail владельца.",
+    "admin.mailsCcNote": "Копия каждого отправленного письма сохраняется в почте сайта (contact@soukelahad.com) для отслеживания.",
     "page.history.photosIntro": "Архивные фотографии Эмиля Бувье, сделанные в 1930 году."
   },
   "zh": {
@@ -2378,7 +2378,7 @@
     "admin.mailsComposeSend": "通过 SMTP 发送",
     "admin.mailsComposeSent": "已发送 ✓",
     "admin.mailsComposeError": "发送失败",
-    "admin.mailsCcNote": "每条联系表单通知都会自动抄送（CC）到站主的 Gmail 邮箱。",
+    "admin.mailsCcNote": "您发送的每封邮件都会在站点邮箱（contact@soukelahad.com）留档，方便跟踪使用情况。",
     "page.history.photosIntro": "埃米尔·布维耶1930年拍摄的档案照片。"
   },
   "ja": {
@@ -2433,7 +2433,7 @@
     "admin.mailsComposeSend": "SMTP で送信",
     "admin.mailsComposeSent": "送信済み ✓",
     "admin.mailsComposeError": "送信に失敗しました",
-    "admin.mailsCcNote": "フォームからの通知はすべて、所有者の Gmail へ自動で CC されます。",
+    "admin.mailsCcNote": "送信したすべてのメールの控えをサイトの受信箱（contact@soukelahad.com）に残して、利用を把握できます。",
     "page.history.photosIntro": "エミール・ブヴィエが1930年に撮影したアーカイブ写真。"
   },
   "ko": {
@@ -2488,7 +2488,7 @@
     "admin.mailsComposeSend": "SMTP로 보내기",
     "admin.mailsComposeSent": "전송됨 ✓",
     "admin.mailsComposeError": "전송 실패",
-    "admin.mailsCcNote": "모든 문의 폼 알림은 소유자의 Gmail로 자동 CC됩니다.",
+    "admin.mailsCcNote": "보내는 모든 메일의 사본이 사이트 수신함(contact@soukelahad.com)에 저장되어 사용 내역을 확인할 수 있습니다.",
     "page.history.photosIntro": "1930년 에밀 부비에가 촬영한 아카이브 사진."
   },
   "fa": {
@@ -2543,7 +2543,7 @@
     "admin.mailsComposeSend": "ارسال با SMTP",
     "admin.mailsComposeSent": "ارسال شد ✓",
     "admin.mailsComposeError": "ارسال ناموفق بود",
-    "admin.mailsCcNote": "هر اعلان فرم تماس به‌طور خودکار (CC) به Gmail مالک ارسال می‌شود.",
+    "admin.mailsCcNote": "رونوشت هر ایمیلی که می‌فرستید در صندوق سایت (contact@soukelahad.com) نگه داشته می‌شود تا همه استفاده‌ها را پیگیری کنید.",
     "page.history.photosIntro": "عکس‌های آرشیوی اμίل بوویه، گرفته‌شده در ۱۹۳۰."
   },
   "tr": {
@@ -2598,7 +2598,7 @@
     "admin.mailsComposeSend": "SMTP ile gönder",
     "admin.mailsComposeSent": "Gönderildi ✓",
     "admin.mailsComposeError": "Gönderim başarısız",
-    "admin.mailsCcNote": "Her iletişim formu bildirimi otomatik olarak (CC) sahibin Gmail'ine kopyalanır.",
+    "admin.mailsCcNote": "Gönderdiğiniz her e-postanın bir kopyası site gelen kutusunda (contact@soukelahad.com) saklanır.",
     "page.history.photosIntro": "Emile Bouvier’in 1930’da çektiği arşiv fotoğrafları."
   },
   "nl": {
@@ -2653,7 +2653,7 @@
     "admin.mailsComposeSend": "Verzenden via SMTP",
     "admin.mailsComposeSent": "Verzonden ✓",
     "admin.mailsComposeError": "Verzenden mislukt",
-    "admin.mailsCcNote": "Elke contactformulier-melding wordt automatisch (CC) naar de Gmail van de eigenaar gestuurd.",
+    "admin.mailsCcNote": "Een kopie van elke verzonden e-mail blijft in de inbox van de site (contact@soukelahad.com) zodat je alles kunt volgen.",
     "page.history.photosIntro": "Archieffoto’s van Emile Bouvier, genomen in 1930."
   },
   "hi": {
@@ -2708,7 +2708,7 @@
     "admin.mailsComposeSend": "SMTP से भेजें",
     "admin.mailsComposeSent": "भेज दिया गया ✓",
     "admin.mailsComposeError": "भेजना विफल",
-    "admin.mailsCcNote": "संपर्क फ़ॉर्म की हर सूचना स्वतः (CC) स्वामी के Gmail पर जाती है।",
+    "admin.mailsCcNote": "आपकी भेजी हर ईमेल की प्रति साइट के इनबॉक्स (contact@soukelahad.com) में रखी जाती है ताकि उपयोग पर नज़र रहे।",
     "page.history.photosIntro": "1930 में ली गई एमिल बूविए की अभिलेखीय तस्वीरें।"
   }
 }

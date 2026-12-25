@@ -71,10 +71,10 @@ async function deliver(mailOptions) {
 const from = () => process.env.CONTACT_FROM || process.env.SMTP_USER;
 const to = () => process.env.CONTACT_TO || process.env.CONTACT_FROM || process.env.SMTP_USER;
 /* Every outgoing email is copied to the site's own inbox so each send is
- * traceable in one place (plus the owner Gmail CC on contact notifications). */
+ * traceable in one place. Set CONTACT_CC in .env to add another fixed CC. */
 function trackingCc(primaryRecipient, ...extras) {
   const inbox = to();
-  const ownerCc = process.env.CONTACT_CC || 'el.azzouzy.youssef@gmail.com';
+  const ownerCc = process.env.CONTACT_CC || '';
   const skip = [primaryRecipient, ...(extras || [])].filter(Boolean).map((a) => a.toLowerCase());
   // self-CC (From == site inbox) is intentional: it puts a tracking copy in
   // the site's own mailbox for every outgoing email.
