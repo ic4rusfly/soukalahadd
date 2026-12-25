@@ -4,8 +4,8 @@
  *  2. writes client/src/data/publications-index.json (slug list for the
  *     prerenderer + sitemap),
  *  3. seeds the server fallback store with the same content so /api
- *     serves published posts even before Supabase is configured.
- * Posts created later in the admin panel live in Supabase (or the fallback
+ *     serves published posts even before the database is configured.
+ * Posts created later in the admin panel live in MySQL (or the fallback
  * store) and are served through /api/publications at runtime.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';

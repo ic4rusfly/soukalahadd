@@ -3,7 +3,7 @@
  *
  * The map client (soukmap mirror in /map, served at /app) ships its data as
  * static JSON and computes A→B itineraries entirely in the browser. The
- * server API covers: saved itineraries (Supabase when configured, in-memory
+ * server API covers: saved itineraries (MySQL when configured, in-memory
  * otherwise), the privacy-friendly visit collector, the public publications
  * feed, newsletter subscribe, and the secured /api/admin router.
  */
@@ -40,7 +40,7 @@ export function createApp({ html404 = false } = {}) {
 
   /* ---------- public API ---------- */
 
-  // Itineraries (Supabase-backed when configured; in-memory otherwise)
+  // Itineraries (MySQL-backed when configured; in-memory otherwise)
   app.post('/api/itineraries', async (req, res) => {
     try {
       const saved = await store.saveItinerary(req.body || {});
