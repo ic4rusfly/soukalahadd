@@ -16,6 +16,7 @@ useSeo({
 const sections = [
   { id: 'information', title: 'privacy.informationTitle', paras: ['privacy.information1', 'privacy.information2', 'privacy.information3'] },
   { id: 'cookies', title: 'privacy.cookiesTitle', paras: ['privacy.cookies1', 'privacy.cookies2'] },
+  { id: 'ads', title: 'privacy.adsTitle', paras: ['privacy.ads1', 'privacy.ads2'] },
   { id: 'links', title: 'privacy.linksTitle', paras: ['privacy.links', 'privacy.youtubeNote'] },
   { id: 'choices', title: 'privacy.choicesTitle', paras: ['privacy.choices', 'privacy.termsLead'] },
 ];

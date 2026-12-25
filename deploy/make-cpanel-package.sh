@@ -27,6 +27,7 @@ tar czf soukelahad-cpanel.tar.gz \
   .env.example \
   deploy \
   CPANEL-DEPLOY.md \
-  GOOGLE-SERVICES.md
+  GOOGLE-SERVICES.md \
+  ADSENSE-GUIDE.md
 
 echo "→ soukelahad-cpanel.tar.gz  ($(du -h soukelahad-cpanel.tar.gz | cut -f1))"
