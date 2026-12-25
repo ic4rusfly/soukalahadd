@@ -258,7 +258,7 @@ const GOOGLE_MAPS =
           <h2>{{ t('more.title') }}</h2>
           <p class="lede">{{ t('more.intro') }}</p>
         </header>
-        <div class="grid grid-3" role="list" :aria-label="t('more.topicsAria')">
+        <div class="grid grid-3" :aria-label="t('more.topicsAria')">
           <RouterLink
             v-for="topic in topics"
             :key="topic.name"
