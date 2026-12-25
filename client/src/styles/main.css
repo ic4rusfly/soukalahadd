@@ -1037,63 +1037,128 @@ img {
   font-size: 0.85rem;
 }
 
-/* ---------- footer ---------- */
+/* ---------- footer — the ledger ---------- */
 .site-footer {
+  position: relative;
+  overflow: hidden;
   margin-top: clamp(3rem, 6vw, 5rem);
   background-color: var(--moss-deep);
   /* quiet khatam lattice washed into the moss */
   background-image: url('../assets/zellige-dark.svg');
   background-size: 120px 120px;
   color: #d8dcd4;
-  padding: clamp(2.5rem, 5vw, 4rem) 0 1.5rem;
+  padding: clamp(2.6rem, 5vw, 4rem) 0 1.4rem;
   border-top: 3px solid var(--terracotta);
   box-shadow: inset 0 3px 0 0 var(--saffron);
 }
 .site-footer a {
   color: #eef1ea;
 }
-.footer-grid {
+/* giant outlined khatam watermark, top corner */
+.footer-mark {
+  position: absolute;
+  top: -120px;
+  inset-inline-end: -110px;
+  width: 380px;
+  height: 380px;
+  transform: rotate(45deg);
+  border: 2.5px solid rgba(240, 187, 102, 0.14);
+  border-radius: 28px;
+  pointer-events: none;
+}
+.footer-mark::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 2.5px solid rgba(252, 250, 246, 0.07);
+}
+.site-footer .container {
+  position: relative;
+}
+
+/* top row: brand story + newsletter */
+.footer-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+  align-items: start;
 }
-.footer-brand strong.footer-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.footer-brand strong {
+.footer-title {
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.1;
   color: #fff;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  letter-spacing: -0.01em;
 }
 .footer-tag {
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
   color: var(--saffron);
+  margin-top: 0.6rem;
 }
 .footer-note,
 .footer-hours,
 .footer-source {
   font-size: 0.92rem;
+  line-height: 1.6;
   color: #b9c0b4;
+}
+.footer-note { margin: 1rem 0 0; }
+.footer-hours { margin: 0.55rem 0 0; }
+.footer-source { margin: 0.55rem 0 0; }
+.footer-source a {
+  color: #eef1ea;
+  font-weight: 600;
+}
+.footer-sub-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--saffron);
+  margin: 0;
+}
+
+/* grouped link columns, ticket-divider style */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
 }
 .footer-col {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
 }
+.footer-col-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--saffron);
+  margin: 0 0 0.8rem;
+}
 .footer-col a {
   text-decoration: none;
   font-size: 0.95rem;
 }
 .footer-col a:hover {
+  color: #fff;
   text-decoration: underline;
 }
+
 .footer-base {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -1102,12 +1167,13 @@ img {
   font-size: 0.8rem;
   color: #97a091;
 }
-.footer-admin {
-  color: rgba(252, 250, 246, 0.45);
+.footer-base a {
+  color: #b9c0b4;
   text-decoration: none;
+  font-weight: 600;
 }
-.footer-admin:hover {
-  color: rgba(252, 250, 246, 0.85);
+.footer-base a:hover {
+  color: #fff;
   text-decoration: underline;
 }
 
@@ -1215,7 +1281,10 @@ img {
 /* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
-  .footer-grid {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+  .footer-cols {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -1282,7 +1351,7 @@ img {
   body {
     font-size: 16px;
   }
-  .footer-grid {
+  .footer-cols {
     grid-template-columns: 1fr;
   }
 }
