@@ -9,7 +9,12 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadEnvFile } from '../server/env.js';
 import { PAGE_LANG_CODES, ARTICLE_LANG_CODES, STATIC_PATHS, SITE_URL as DEFAULT_SITE_URL } from '../shared/site.js';
+
+// Pick up .env (GOOGLE_SITE_VERIFICATION, ADSENSE_CLIENT, SITE_URL…)
+// so builds on cPanel read the same configuration the server does.
+loadEnvFile();
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');

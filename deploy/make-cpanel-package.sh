@@ -22,12 +22,19 @@ tar czf soukelahad-cpanel.tar.gz \
   dist \
   server \
   shared \
+  client \
+  content \
+  public \
+  map \
+  scripts \
+  vite.config.js \
   package.json package-lock.json \
   passenger.cjs \
   .env.example \
   deploy \
   CPANEL-DEPLOY.md \
   GOOGLE-SERVICES.md \
-  ADSENSE-GUIDE.md
+  ADSENSE-GUIDE.md \
+  README.md
 
 echo "→ soukelahad-cpanel.tar.gz  ($(du -h soukelahad-cpanel.tar.gz | cut -f1))"
