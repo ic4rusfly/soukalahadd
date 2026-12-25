@@ -1,13 +1,19 @@
 <script setup>
-import { computed, provide, watchEffect, onMounted } from 'vue';
+import { computed, ref, provide, watchEffect, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { createI18n, isLang, dirOf, DEFAULT_LANG } from './i18n/index.js';
 import SiteHeader from './components/SiteHeader.vue';
 import SiteFooter from './components/SiteFooter.vue';
 
 const route = useRoute();
-const lang = computed(() => (isLang(route.params.lang) ? route.params.lang : DEFAULT_LANG));
-const i18n = createI18n(lang);
+// adminLang lets the /admin panel pick its own language (ar/fr/en) without
+// touching the public site, which always follows the route's :lang param.
+const adminLang = ref(null);
+const lang = computed(() =>
+  adminLang.value || (isLang(route.params.lang) ? route.params.lang : DEFAULT_LANG),
+);
+const setLang = (code) => { adminLang.value = isLang(code) ? code : null; };
+const i18n = createI18n(lang, setLang);
 provide('i18n', i18n);
 
 // Keep <html lang/dir> in step with the route (SSR sets it in the shell).

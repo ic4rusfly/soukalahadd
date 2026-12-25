@@ -4,7 +4,7 @@
  * /api/admin session auth (scrypt + lockout + CSRF + honeypot).
  * Shared design system: ../styles/admin.css (imported below).
  */
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useI18n } from '../composables/useI18n.js';
 import { useSeo } from '../composables/useSeo.js';
 import { adminApi } from '../lib/adminApi.js';
@@ -18,7 +18,7 @@ import AdminMails from '../components/admin/AdminMails.vue';
 import AdminSettings from '../components/admin/AdminSettings.vue';
 import '../styles/admin.css';
 
-const { t } = useI18n();
+const { t, lang, setLang } = useI18n();
 useSeo({ title: t('admin.title'), description: 'Admin', path: '/admin', noindex: true });
 
 const user = ref(null);
@@ -26,7 +26,18 @@ const checking = ref(true);
 const view = ref('stats');
 const toast = ref('');
 
+/* the admin panel speaks 3 languages only — AR / FR / EN (site stays ×15) */
+const ADMIN_LANGS = [
+  { code: 'ar', label: 'عربية' },
+  { code: 'fr', label: 'FR' },
+  { code: 'en', label: 'EN' },
+];
+const ADMIN_LANG_CODES = ADMIN_LANGS.map((l) => l.code);
+
 onMounted(async () => {
+  const saved = localStorage.getItem('admin_lang');
+  const wanted = ADMIN_LANG_CODES.includes(saved) ? saved : 'en';
+  if (lang.value !== wanted) setLang(wanted);
   try {
     const res = await adminApi.me();
     user.value = res.user;
@@ -36,6 +47,12 @@ onMounted(async () => {
     checking.value = false;
   }
 });
+onUnmounted(() => setLang(null));
+
+function pickAdminLang(code) {
+  localStorage.setItem('admin_lang', code);
+  setLang(code);
+}
 
 function showToast(msg) {
   toast.value = msg;
@@ -86,6 +103,18 @@ const navItems = [
             {{ t(item.labelKey) }}
           </button>
         </nav>
+
+        <div class="admin-lang" role="group" :aria-label="t('nav.language')">
+          <button
+            v-for="l in ADMIN_LANGS"
+            :key="l.code"
+            class="admin-lang-btn"
+            :class="{ active: lang === l.code }"
+            @click="pickAdminLang(l.code)"
+          >
+            {{ l.label }}
+          </button>
+        </div>
 
         <div class="admin-side-user">
           <div class="who">
