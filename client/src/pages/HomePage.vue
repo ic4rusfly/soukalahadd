@@ -79,58 +79,62 @@ const GOOGLE_MAPS =
 <template>
   <div>
     <!-- HERO v5 — the poster -->
-    <section class="hero-v5">
-      <div class="hero-v5-art" aria-hidden="true">
-        <img
-          src="/assets/images/hero-v5.jpg"
-          alt=""
-          width="960"
-          height="1344"
-          fetchpriority="high"
-        />
-        <div v-if="openNow !== null" class="hero-now" role="status">
-          <span class="now-dot" :class="openNow ? 'on' : 'off'"></span>
-          <span class="now-text">
-            <strong>{{ openNow ? t('hero.nowOpen') : t('hero.nowClosed') }}</strong>
-            <small>{{ t('hero.chipHours') }}</small>
-          </span>
+    <section class="hero-v6">
+      <span class="hero-v6-glow" aria-hidden="true"></span>
+      <span class="hero-v6-mark" aria-hidden="true"></span>
+      <div class="hero-v6-inner">
+        <div class="hero-v6-copy">
+          <p class="hero-v6-kicker">
+            <span lang="ar" dir="rtl">سوق الأحد</span>
+            <span class="v6-sep"></span>
+            <span>{{ t('hero.eyebrow') }}</span>
+          </p>
+          <h1 class="hero-v6-title">
+            {{ t('hero.title1') }}
+            <em>{{ t('hero.title2') }}</em>
+          </h1>
+          <p class="hero-v6-lede">{{ t('hero.description') }}</p>
+          <div class="hero-actions">
+            <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
+              {{ t('hero.primary') }}
+            </RouterLink>
+            <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
+              {{ t('hero.secondary') }}
+            </RouterLink>
+          </div>
+          <div class="hero-v6-meta">
+            <span>🕐 {{ t('hero.chipHours') }}</span>
+            <span class="v6-dot"></span>
+            <span>💵 {{ t('hero.chipCash') }}</span>
+            <span class="v6-dot"></span>
+            <RouterLink class="v6-link" :to="`/${lang}/notes`">🗣️ {{ t('hero.chipPhrases') }}</RouterLink>
+          </div>
         </div>
+
+        <figure class="hero-v6-art">
+          <img
+            src="/assets/images/hero-v6.jpg"
+            alt=""
+            width="928"
+            height="1152"
+            fetchpriority="high"
+          />
+          <div v-if="openNow !== null" class="hero-now" role="status">
+            <span class="now-dot" :class="openNow ? 'on' : 'off'"></span>
+            <span class="now-text">
+              <strong>{{ openNow ? t('hero.nowOpen') : t('hero.nowClosed') }}</strong>
+              <small>{{ t('hero.chipHours') }}</small>
+            </span>
+          </div>
+        </figure>
       </div>
 
-      <div class="hero-v5-panel">
-        <span class="hero-v5-star" aria-hidden="true"></span>
-        <p class="hero-v5-kicker">
-          <span lang="ar" dir="rtl">سوق الأحد</span>
-          <span class="v5-sep"></span>
-          <span>{{ t('hero.eyebrow') }}</span>
-        </p>
-        <h1 class="hero-v5-title">
-          {{ t('hero.title1') }}
-          <em>{{ t('hero.title2') }}</em>
-        </h1>
-        <p class="hero-v5-lede">{{ t('hero.description') }}</p>
-        <div class="hero-actions">
-          <RouterLink class="btn btn-accent" :to="`/${lang}/map`">
-            {{ t('hero.primary') }}
-          </RouterLink>
-          <RouterLink class="btn btn-secondary" :to="`/${lang}/visit`">
-            {{ t('hero.secondary') }}
-          </RouterLink>
-        </div>
-        <div class="hero-v5-meta">
-          <span>🕐 {{ t('hero.chipHours') }}</span>
-          <span class="v5-dot"></span>
-          <span>💵 {{ t('hero.chipCash') }}</span>
-          <span class="v5-dot"></span>
-          <RouterLink class="v5-link" :to="`/${lang}/notes`">🗣️ {{ t('hero.chipPhrases') }}</RouterLink>
-        </div>
-        <dl class="hero-v5-stats" :aria-label="t('facts.aria')">
-          <div class="v5-stat"><dt>13+</dt><dd>{{ t('facts.area') }}</dd></div>
-          <div class="v5-stat"><dt>3,000+</dt><dd>{{ t('facts.shops') }}</dd></div>
-          <div class="v5-stat"><dt>13</dt><dd>{{ t('facts.gates') }}</dd></div>
-          <div class="v5-stat"><dt class="v5-word">{{ t('facts.kind') }}</dt><dd>{{ t('facts.market') }}</dd></div>
-        </dl>
-      </div>
+      <dl class="hero-v6-stats" :aria-label="t('facts.aria')">
+        <div class="v6-stat"><dt>13+</dt><dd>{{ t('facts.area') }}</dd></div>
+        <div class="v6-stat"><dt>3,000+</dt><dd>{{ t('facts.shops') }}</dd></div>
+        <div class="v6-stat"><dt>13</dt><dd>{{ t('facts.gates') }}</dd></div>
+        <div class="v6-stat"><dt class="v6-word">{{ t('facts.kind') }}</dt><dd>{{ t('facts.market') }}</dd></div>
+      </dl>
     </section>
 
     <div class="zellige-band" aria-hidden="true"></div>

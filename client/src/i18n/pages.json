@@ -353,7 +353,18 @@
     "contact.privacyLead": "How we handle your data:",
     "privacy.adsTitle": "Advertising",
     "privacy.ads1": "This site may display advertising through Google AdSense. Google and its partners use limited data to serve ads, which may be personalized based on your visits to this and other sites. The ads never include your personal data from this site's forms.",
-    "privacy.ads2": "You can opt out of personalized advertising in Google's Ads Settings (adssettings.google.com), or via www.aboutads.info. Where required by law (for example in the EU/EEA), non-personalized ads are shown until you consent."
+    "privacy.ads2": "You can opt out of personalized advertising in Google's Ads Settings (adssettings.google.com), or via www.aboutads.info. Where required by law (for example in the EU/EEA), non-personalized ads are shown until you consent.",
+    "admin.navMails": "Mails",
+    "admin.mailsTitle": "Mails",
+    "admin.mailsInbox": "Contact inbox",
+    "admin.mailsComposeTab": "Compose",
+    "admin.mailsInboxEmpty": "No contact messages yet — submissions from the site's contact form appear here.",
+    "admin.mailsReply": "Reply",
+    "admin.mailsTo": "To (email)",
+    "admin.mailsComposeSend": "Send via SMTP",
+    "admin.mailsComposeSent": "Sent ✓",
+    "admin.mailsComposeError": "Sending failed",
+    "admin.mailsCcNote": "Every contact-form notification is automatically copied (CC) to the owner's Gmail inbox."
   },
   "fr": {
     "article.further": "Pour aller plus loin :",
@@ -709,7 +720,18 @@
     "contact.privacyLead": "Comment nous traitons vos données :",
     "privacy.adsTitle": "Publicité",
     "privacy.ads1": "Ce site peut afficher des annonces via Google AdSense. Google et ses partenaires utilisent des données limitées pour diffuser des annonces, qui peuvent être personnalisées selon vos visites sur ce site et d'autres. Les annonces ne contiennent jamais vos données personnelles issues des formulaires de ce site.",
-    "privacy.ads2": "Vous pouvez désactiver la publicité personnalisée dans les paramètres des annonces Google (adssettings.google.com) ou via www.aboutads.info. Là où la loi l'exige (par exemple dans l'UE/EEE), des annonces non personnalisées sont affichées jusqu'à votre consentement."
+    "privacy.ads2": "Vous pouvez désactiver la publicité personnalisée dans les paramètres des annonces Google (adssettings.google.com) ou via www.aboutads.info. Là où la loi l'exige (par exemple dans l'UE/EEE), des annonces non personnalisées sont affichées jusqu'à votre consentement.",
+    "admin.navMails": "E-mails",
+    "admin.mailsTitle": "E-mails",
+    "admin.mailsInbox": "Boîte contact",
+    "admin.mailsComposeTab": "Rédiger",
+    "admin.mailsInboxEmpty": "Aucun message pour le moment — les envois du formulaire de contact apparaissent ici.",
+    "admin.mailsReply": "Répondre",
+    "admin.mailsTo": "À (e-mail)",
+    "admin.mailsComposeSend": "Envoyer via SMTP",
+    "admin.mailsComposeSent": "Envoyé ✓",
+    "admin.mailsComposeError": "Échec de l'envoi",
+    "admin.mailsCcNote": "Chaque notification du formulaire de contact est copiée (CC) vers la boîte Gmail du propriétaire."
   },
   "ar": {
     "article.further": "للمزيد من المعلومات:",
@@ -1065,7 +1087,18 @@
     "contact.privacyLead": "كيف نتعامل مع بياناتك:",
     "privacy.adsTitle": "الإعلانات",
     "privacy.ads1": "قد يعرض هذا الموقع إعلانات عبر Google AdSense. تستخدم Google وشركاؤها بيانات محدودة لعرض الإعلانات، وقد تكون مخصّصة بحسب زياراتك لهذا الموقع ومواقع أخرى. لا تتضمن الإعلانات مطلقًا بياناتك الشخصية من نماذج هذا الموقع.",
-    "privacy.ads2": "يمكنك إيقاف الإعلانات المخصّصة من إعدادات إعلانات Google‏ (adssettings.google.com) أو عبر www.aboutads.info. وحيثما يتطلب القانون ذلك (مثل الاتحاد الأوروبي)، تُعرض إعلانات غير مخصّصة حتى تمنح موافقتك."
+    "privacy.ads2": "يمكنك إيقاف الإعلانات المخصّصة من إعدادات إعلانات Google‏ (adssettings.google.com) أو عبر www.aboutads.info. وحيثما يتطلب القانون ذلك (مثل الاتحاد الأوروبي)، تُعرض إعلانات غير مخصّصة حتى تمنح موافقتك.",
+    "admin.navMails": "الرسائل",
+    "admin.mailsTitle": "الرسائل",
+    "admin.mailsInbox": "بريد التواصل",
+    "admin.mailsComposeTab": "إنشاء رسالة",
+    "admin.mailsInboxEmpty": "لا توجد رسائل بعد — تظهر هنا رسائل نموذج التواصل من الموقع.",
+    "admin.mailsReply": "رد",
+    "admin.mailsTo": "إلى (البريد الإلكتروني)",
+    "admin.mailsComposeSend": "إرسال عبر SMTP",
+    "admin.mailsComposeSent": "أُرسلت ✓",
+    "admin.mailsComposeError": "فشل الإرسال",
+    "admin.mailsCcNote": "تُنسخ كل إشعارات نموذج التواصل تلقائيًا (CC) إلى بريد Gmail الخاص بالمالك."
   },
   "es": {
     "article.further": "Para saber más:",
@@ -1421,7 +1454,18 @@
     "contact.privacyLead": "Cómo tratamos tus datos:",
     "privacy.adsTitle": "Publicidad",
     "privacy.ads1": "Este sitio puede mostrar publicidad mediante Google AdSense. Google y sus socios usan datos limitados para servir anuncios, que pueden personalizarse según tus visitas a este y otros sitios. Los anuncios nunca incluyen tus datos personales de los formularios de este sitio.",
-    "privacy.ads2": "Puedes desactivar la publicidad personalizada en la configuración de anuncios de Google (adssettings.google.com) o en www.aboutads.info. Donde la ley lo exija (por ejemplo, en la UE/EEE), se muestran anuncios no personalizados hasta que des tu consentimiento."
+    "privacy.ads2": "Puedes desactivar la publicidad personalizada en la configuración de anuncios de Google (adssettings.google.com) o en www.aboutads.info. Donde la ley lo exija (por ejemplo, en la UE/EEE), se muestran anuncios no personalizados hasta que des tu consentimiento.",
+    "admin.navMails": "Correos",
+    "admin.mailsTitle": "Correos",
+    "admin.mailsInbox": "Buzón de contacto",
+    "admin.mailsComposeTab": "Redactar",
+    "admin.mailsInboxEmpty": "Aún no hay mensajes: los envíos del formulario de contacto aparecen aquí.",
+    "admin.mailsReply": "Responder",
+    "admin.mailsTo": "Para (correo)",
+    "admin.mailsComposeSend": "Enviar vía SMTP",
+    "admin.mailsComposeSent": "Enviado ✓",
+    "admin.mailsComposeError": "Error al enviar",
+    "admin.mailsCcNote": "Cada notificación del formulario de contacto se copia (CC) al Gmail del propietario."
   },
   "de": {
     "article.further": "Weiterführende Informationen:",
@@ -1777,7 +1821,18 @@
     "contact.privacyLead": "Wie wir mit deinen Daten umgehen:",
     "privacy.adsTitle": "Werbung",
     "privacy.ads1": "Diese Website kann Werbung über Google AdSense anzeigen. Google und seine Partner nutzen begrenzte Daten zur Ausspielung von Anzeigen, die auf Ihren Besuchen auf dieser und anderen Websites basieren können. Die Anzeigen enthalten niemals Ihre persönlichen Daten aus den Formularen dieser Website.",
-    "privacy.ads2": "Sie können personalisierte Werbung in den Google-Anzeigeneinstellungen (adssettings.google.com) oder über www.aboutads.info deaktivieren. Wo gesetzlich erforderlich (z. B. in der EU/dem EWR), werden nicht personalisierte Anzeigen gezeigt, bis Sie zustimmen."
+    "privacy.ads2": "Sie können personalisierte Werbung in den Google-Anzeigeneinstellungen (adssettings.google.com) oder über www.aboutads.info deaktivieren. Wo gesetzlich erforderlich (z. B. in der EU/dem EWR), werden nicht personalisierte Anzeigen gezeigt, bis Sie zustimmen.",
+    "admin.navMails": "E-Mails",
+    "admin.mailsTitle": "E-Mails",
+    "admin.mailsInbox": "Kontakt-Posteingang",
+    "admin.mailsComposeTab": "Verfassen",
+    "admin.mailsInboxEmpty": "Noch keine Nachrichten — Einsendungen über das Kontaktformular erscheinen hier.",
+    "admin.mailsReply": "Antworten",
+    "admin.mailsTo": "An (E-Mail)",
+    "admin.mailsComposeSend": "Per SMTP senden",
+    "admin.mailsComposeSent": "Gesendet ✓",
+    "admin.mailsComposeError": "Senden fehlgeschlagen",
+    "admin.mailsCcNote": "Jede Kontaktformular-Benachrichtigung wird automatisch (CC) an das Gmail des Inhabers kopiert."
   },
   "it": {
     "article.further": "Per approfondire:",
@@ -2133,7 +2188,18 @@
     "contact.privacyLead": "Come tratteremo i tuoi dati:",
     "privacy.adsTitle": "Pubblicità",
     "privacy.ads1": "Questo sito può mostrare pubblicità tramite Google AdSense. Google e i suoi partner utilizzano dati limitati per erogare annunci, che possono essere personalizzati in base alle tue visite su questo e altri siti. Gli annunci non includono mai i tuoi dati personali provenienti dai moduli di questo sito.",
-    "privacy.ads2": "Puoi disattivare la pubblicità personalizzata nelle Impostazioni annunci di Google (adssettings.google.com) o tramite www.aboutads.info. Dove previsto dalla legge (ad esempio in UE/SEE), vengono mostrati annunci non personalizzati fino al tuo consenso."
+    "privacy.ads2": "Puoi disattivare la pubblicità personalizzata nelle Impostazioni annunci di Google (adssettings.google.com) o tramite www.aboutads.info. Dove previsto dalla legge (ad esempio in UE/SEE), vengono mostrati annunci non personalizzati fino al tuo consenso.",
+    "admin.navMails": "E-mail",
+    "admin.mailsTitle": "E-mail",
+    "admin.mailsInbox": "Posta dei contatti",
+    "admin.mailsComposeTab": "Scrivi",
+    "admin.mailsInboxEmpty": "Ancora nessun messaggio — gli invii dal modulo di contatto appaiono qui.",
+    "admin.mailsReply": "Rispondi",
+    "admin.mailsTo": "A (e-mail)",
+    "admin.mailsComposeSend": "Invia via SMTP",
+    "admin.mailsComposeSent": "Inviata ✓",
+    "admin.mailsComposeError": "Invio non riuscito",
+    "admin.mailsCcNote": "Ogni notifica del modulo di contatto viene copiata (CC) nella Gmail del proprietario."
   },
   "pt": {
     "news.nav": "Diário",
@@ -2176,7 +2242,18 @@
     "contact.privacyLead": "Como tratamos os seus dados:",
     "privacy.adsTitle": "Publicidade",
     "privacy.ads1": "Este site pode apresentar publicidade através do Google AdSense. A Google e os seus parceiros utilizam dados limitados para servir anúncios, que podem ser personalizados com base nas suas visitas a este e outros sites. Os anúncios nunca incluem os seus dados pessoais dos formulários deste site.",
-    "privacy.ads2": "Pode desativar a publicidade personalizada nas Definições de anúncios da Google (adssettings.google.com) ou em www.aboutads.info. Onde a lei exigir (por exemplo, na UE/EEE), são apresentados anúncios não personalizados até dar consentimento."
+    "privacy.ads2": "Pode desativar a publicidade personalizada nas Definições de anúncios da Google (adssettings.google.com) ou em www.aboutads.info. Onde a lei exigir (por exemplo, na UE/EEE), são apresentados anúncios não personalizados até dar consentimento.",
+    "admin.navMails": "E-mails",
+    "admin.mailsTitle": "E-mails",
+    "admin.mailsInbox": "Caixa de contato",
+    "admin.mailsComposeTab": "Escrever",
+    "admin.mailsInboxEmpty": "Ainda sem mensagens — os envios do formulário de contato aparecem aqui.",
+    "admin.mailsReply": "Responder",
+    "admin.mailsTo": "Para (e-mail)",
+    "admin.mailsComposeSend": "Enviar via SMTP",
+    "admin.mailsComposeSent": "Enviado ✓",
+    "admin.mailsComposeError": "Falha no envio",
+    "admin.mailsCcNote": "Cada notificação do formulário de contato é copiada (CC) para o Gmail do proprietário."
   },
   "ru": {
     "news.nav": "Дневник",
@@ -2219,7 +2296,18 @@
     "contact.privacyLead": "Как мы обращаемся с вашими данными:",
     "privacy.adsTitle": "Реклама",
     "privacy.ads1": "Этот сайт может показывать рекламу через Google AdSense. Google и её партнёры используют ограниченные данные для показа объявлений, которые могут персонализироваться на основе ваших посещений этого и других сайтов. Объявления никогда не содержат ваших персональных данных из форм этого сайта.",
-    "privacy.ads2": "Отключить персонализированную рекламу можно в настройках рекламы Google (adssettings.google.com) или на www.aboutads.info. Там, где этого требует закон (например, в ЕС/ЕЭЗ), до вашего согласия показываются неперсонализированные объявления."
+    "privacy.ads2": "Отключить персонализированную рекламу можно в настройках рекламы Google (adssettings.google.com) или на www.aboutads.info. Там, где этого требует закон (например, в ЕС/ЕЭЗ), до вашего согласия показываются неперсонализированные объявления.",
+    "admin.navMails": "Письма",
+    "admin.mailsTitle": "Письма",
+    "admin.mailsInbox": "Входящие контактов",
+    "admin.mailsComposeTab": "Написать",
+    "admin.mailsInboxEmpty": "Писем пока нет — отправки из формы связи появятся здесь.",
+    "admin.mailsReply": "Ответить",
+    "admin.mailsTo": "Кому (e-mail)",
+    "admin.mailsComposeSend": "Отправить через SMTP",
+    "admin.mailsComposeSent": "Отправлено ✓",
+    "admin.mailsComposeError": "Не удалось отправить",
+    "admin.mailsCcNote": "Каждое уведомление из формы связи копируется (CC) на Gmail владельца."
   },
   "zh": {
     "news.nav": "市集日志",
@@ -2262,7 +2350,18 @@
     "contact.privacyLead": "我们如何处理您的数据：",
     "privacy.adsTitle": "广告",
     "privacy.ads1": "本网站可能通过 Google AdSense 展示广告。Google 及其合作伙伴会使用有限的数据投放广告，广告可能根据您对本网站及其他网站的访问进行个性化。广告绝不会包含您通过本网站表单提交的个人数据。",
-    "privacy.ads2": "您可以在 Google 广告设置（adssettings.google.com）或 www.aboutads.info 中停用个性化广告。在法律要求的地区（例如欧盟/欧洲经济区），在您同意之前会展示非个性化广告。"
+    "privacy.ads2": "您可以在 Google 广告设置（adssettings.google.com）或 www.aboutads.info 中停用个性化广告。在法律要求的地区（例如欧盟/欧洲经济区），在您同意之前会展示非个性化广告。",
+    "admin.navMails": "邮件",
+    "admin.mailsTitle": "邮件",
+    "admin.mailsInbox": "联系收件箱",
+    "admin.mailsComposeTab": "写邮件",
+    "admin.mailsInboxEmpty": "暂无消息——网站联系表单的提交会显示在这里。",
+    "admin.mailsReply": "回复",
+    "admin.mailsTo": "收件人（邮箱）",
+    "admin.mailsComposeSend": "通过 SMTP 发送",
+    "admin.mailsComposeSent": "已发送 ✓",
+    "admin.mailsComposeError": "发送失败",
+    "admin.mailsCcNote": "每条联系表单通知都会自动抄送（CC）到站主的 Gmail 邮箱。"
   },
   "ja": {
     "news.nav": "市場ジャーナル",
@@ -2305,7 +2404,18 @@
     "contact.privacyLead": "データの取り扱いについて：",
     "privacy.adsTitle": "広告",
     "privacy.ads1": "当サイトでは Google AdSense による広告を表示する場合があります。Google およびそのパートナーは、当サイトおよび他サイトへの訪問に基づいて、限定的なデータを利用して広告を配信します（パーソナライズされる場合があります）。広告に、当サイトのフォームからお預かりした個人情報が含まれることは一切ありません。",
-    "privacy.ads2": "パーソナライズ広告は Google の広告設定（adssettings.google.com）または www.aboutads.info でオフにできます。法律で義務付けられている地域（EU/EEA など）では、同意が得られるまでパーソナライズされていない広告を表示します。"
+    "privacy.ads2": "パーソナライズ広告は Google の広告設定（adssettings.google.com）または www.aboutads.info でオフにできます。法律で義務付けられている地域（EU/EEA など）では、同意が得られるまでパーソナライズされていない広告を表示します。",
+    "admin.navMails": "メール",
+    "admin.mailsTitle": "メール",
+    "admin.mailsInbox": "お問い合わせ受信箱",
+    "admin.mailsComposeTab": "作成",
+    "admin.mailsInboxEmpty": "メッセージはまだありません。サイトのフォームからの送信はここに表示されます。",
+    "admin.mailsReply": "返信",
+    "admin.mailsTo": "宛先（メール）",
+    "admin.mailsComposeSend": "SMTP で送信",
+    "admin.mailsComposeSent": "送信済み ✓",
+    "admin.mailsComposeError": "送信に失敗しました",
+    "admin.mailsCcNote": "フォームからの通知はすべて、所有者の Gmail へ自動で CC されます。"
   },
   "ko": {
     "news.nav": "시장 저널",
@@ -2348,7 +2458,18 @@
     "contact.privacyLead": "데이터 처리 방식:",
     "privacy.adsTitle": "광고",
     "privacy.ads1": "본 사이트는 Google AdSense를 통해 광고를 표시할 수 있습니다. Google 및 파트너는 제한된 데이터를 사용하여 광고를 게재하며, 이용자의 본 사이트 및 기타 사이트 방문을 기반으로 맞춤화될 수 있습니다. 광고에는 본 사이트 양식에서 제출한 개인정보가 절대 포함되지 않습니다.",
-    "privacy.ads2": "맞춤 광고는 Google 광고 설정(adssettings.google.com) 또는 www.aboutads.info에서 해제할 수 있습니다. 법률에서 요구하는 지역(예: EU/EEA)에서는 동의 전까지 맞춤화되지 않은 광고가 표시됩니다."
+    "privacy.ads2": "맞춤 광고는 Google 광고 설정(adssettings.google.com) 또는 www.aboutads.info에서 해제할 수 있습니다. 법률에서 요구하는 지역(예: EU/EEA)에서는 동의 전까지 맞춤화되지 않은 광고가 표시됩니다.",
+    "admin.navMails": "메일",
+    "admin.mailsTitle": "메일",
+    "admin.mailsInbox": "문의 수함함",
+    "admin.mailsComposeTab": "작성",
+    "admin.mailsInboxEmpty": "아직 메시지가 없습니다. 사이트 문의 폼의 제출이 여기에 표시됩니다.",
+    "admin.mailsReply": "답장",
+    "admin.mailsTo": "받는 사람 (이메일)",
+    "admin.mailsComposeSend": "SMTP로 보내기",
+    "admin.mailsComposeSent": "전송됨 ✓",
+    "admin.mailsComposeError": "전송 실패",
+    "admin.mailsCcNote": "모든 문의 폼 알림은 소유자의 Gmail로 자동 CC됩니다."
   },
   "fa": {
     "news.nav": "روزنوشت",
@@ -2391,7 +2512,18 @@
     "contact.privacyLead": "نحوه مدیریت داده‌های شما:",
     "privacy.adsTitle": "تبلیغات",
     "privacy.ads1": "این وب‌گاه ممکن است از طریق Google AdSense تبلیغ نمایش دهد. Google و شرکای آن از داده‌های محدودی برای نمایش تبلیغات استفاده می‌کنند که ممکن است بر اساس بازدیدهای شما از این وب‌گاه و وب‌گاه‌های دیگر شخصی‌سازی شود. تبلیغات هرگز شامل داده‌های شخصی شما از فرم‌های این وب‌گاه نیست.",
-    "privacy.ads2": "می‌توانید تبلیغات شخصی‌سازی‌شده را در تنظیمات تبلیغات Google‏ (adssettings.google.com) یا در www.aboutads.info خاموش کنید. در جایی که قانون لازم بداند (مثل اتحادیه اروپا)، تا زمان رضایت شما تبلیغات غیرشخصی‌سازی‌شده نمایش داده می‌شود."
+    "privacy.ads2": "می‌توانید تبلیغات شخصی‌سازی‌شده را در تنظیمات تبلیغات Google‏ (adssettings.google.com) یا در www.aboutads.info خاموش کنید. در جایی که قانون لازم بداند (مثل اتحادیه اروپا)، تا زمان رضایت شما تبلیغات غیرشخصی‌سازی‌شده نمایش داده می‌شود.",
+    "admin.navMails": "نامه‌ها",
+    "admin.mailsTitle": "نامه‌ها",
+    "admin.mailsInbox": "صندوق تماس‌ها",
+    "admin.mailsComposeTab": "نوشتن",
+    "admin.mailsInboxEmpty": "هنوز پیامی نیست — ارسال‌های فرم تماس سایت اینجا نمایش داده می‌شود.",
+    "admin.mailsReply": "پاسخ",
+    "admin.mailsTo": "به (ایمیل)",
+    "admin.mailsComposeSend": "ارسال با SMTP",
+    "admin.mailsComposeSent": "ارسال شد ✓",
+    "admin.mailsComposeError": "ارسال ناموفق بود",
+    "admin.mailsCcNote": "هر اعلان فرم تماس به‌طور خودکار (CC) به Gmail مالک ارسال می‌شود."
   },
   "tr": {
     "news.nav": "Günlük",
@@ -2434,7 +2566,18 @@
     "contact.privacyLead": "Verilerinizi nasıl işliyoruz:",
     "privacy.adsTitle": "Reklamlar",
     "privacy.ads1": "Bu site Google AdSense üzerinden reklam gösterebilir. Google ve iş ortakları, reklam sunmak için sınırlı veri kullanır; reklamlar bu ve diğer sitelerdeki ziyaretlerinize göre kişiselleştirilebilir. Reklamlar asla bu sitenin formlarından aldığı kişisel verilerinizi içermez.",
-    "privacy.ads2": "Kişiselleştirilmiş reklamları Google Reklam Ayarları'ndan (adssettings.google.com) veya www.aboutads.info üzerinden kapatabilirsiniz. Yasal zorunluluk olan yerlerde (örn. AB/AEA), onay verene kadar kişiselleştirilmemiş reklamlar gösterilir."
+    "privacy.ads2": "Kişiselleştirilmiş reklamları Google Reklam Ayarları'ndan (adssettings.google.com) veya www.aboutads.info üzerinden kapatabilirsiniz. Yasal zorunluluk olan yerlerde (örn. AB/AEA), onay verene kadar kişiselleştirilmemiş reklamlar gösterilir.",
+    "admin.navMails": "Postalar",
+    "admin.mailsTitle": "Postalar",
+    "admin.mailsInbox": "İletişim gelen kutusu",
+    "admin.mailsComposeTab": "Oluştur",
+    "admin.mailsInboxEmpty": "Henüz mesaj yok — site iletişim formundan gönderilenler burada görünür.",
+    "admin.mailsReply": "Yanıtla",
+    "admin.mailsTo": "Alıcı (e-posta)",
+    "admin.mailsComposeSend": "SMTP ile gönder",
+    "admin.mailsComposeSent": "Gönderildi ✓",
+    "admin.mailsComposeError": "Gönderim başarısız",
+    "admin.mailsCcNote": "Her iletişim formu bildirimi otomatik olarak (CC) sahibin Gmail'ine kopyalanır."
   },
   "nl": {
     "news.nav": "Dagboek",
@@ -2477,7 +2620,18 @@
     "contact.privacyLead": "Hoe we uw gegevens verwerken:",
     "privacy.adsTitle": "Advertenties",
     "privacy.ads1": "Deze site kan advertenties tonen via Google AdSense. Google en haar partners gebruiken beperkte gegevens om advertenties te tonen, die gepersonaliseerd kunnen zijn op basis van uw bezoeken aan deze en andere sites. Advertenties bevatten nooit uw persoonlijke gegevens uit de formulieren van deze site.",
-    "privacy.ads2": "U kunt gepersonaliseerde advertenties uitschakelen in de advertentie-instellingen van Google (adssettings.google.com) of via www.aboutads.info. Waar de wet dit vereist (bijv. in de EU/EER), worden niet-gepersonaliseerde advertenties getoond totdat u toestemming geeft."
+    "privacy.ads2": "U kunt gepersonaliseerde advertenties uitschakelen in de advertentie-instellingen van Google (adssettings.google.com) of via www.aboutads.info. Waar de wet dit vereist (bijv. in de EU/EER), worden niet-gepersonaliseerde advertenties getoond totdat u toestemming geeft.",
+    "admin.navMails": "E-mails",
+    "admin.mailsTitle": "E-mails",
+    "admin.mailsInbox": "Contactpostvak",
+    "admin.mailsComposeTab": "Opstellen",
+    "admin.mailsInboxEmpty": "Nog geen berichten — inzendingen van het contactformulier verschijnen hier.",
+    "admin.mailsReply": "Beantwoorden",
+    "admin.mailsTo": "Aan (e-mail)",
+    "admin.mailsComposeSend": "Verzenden via SMTP",
+    "admin.mailsComposeSent": "Verzonden ✓",
+    "admin.mailsComposeError": "Verzenden mislukt",
+    "admin.mailsCcNote": "Elke contactformulier-melding wordt automatisch (CC) naar de Gmail van de eigenaar gestuurd."
   },
   "hi": {
     "news.nav": "संचिका",
@@ -2520,6 +2674,17 @@
     "contact.privacyLead": "हम आपका डेटा कैसे संभालते हैं:",
     "privacy.adsTitle": "विज्ञापन",
     "privacy.ads1": "यह साइट Google AdSense के माध्यम से विज्ञापन दिखा सकती है। Google और उसके भागीदार विज्ञापन दिखाने के लिए सीमित डेटा का उपयोग करते हैं, जो आपकी इस और अन्य साइटों की विज़िटों के आधार पर व्यक्तिगत हो सकते हैं। विज्ञापनों में इस साइट के फ़ॉर्म से आपका व्यक्तिगत डेटा कभी नहीं होता।",
-    "privacy.ads2": "आप Google की विज्ञापन सेटिंग्स (adssettings.google.com) या www.aboutads.info में व्यक्तिगत विज्ञापन बंद कर सकते हैं। जहाँ कानून अनिवार्य है (जैसे EU/EEA), आपकी सहमति तक गैर-व्यक्तिगत विज्ञापन दिखाए जाते हैं।"
+    "privacy.ads2": "आप Google की विज्ञापन सेटिंग्स (adssettings.google.com) या www.aboutads.info में व्यक्तिगत विज्ञापन बंद कर सकते हैं। जहाँ कानून अनिवार्य है (जैसे EU/EEA), आपकी सहमति तक गैर-व्यक्तिगत विज्ञापन दिखाए जाते हैं।",
+    "admin.navMails": "मेल",
+    "admin.mailsTitle": "मेल",
+    "admin.mailsInbox": "संपर्क इनबॉक्स",
+    "admin.mailsComposeTab": "लिखें",
+    "admin.mailsInboxEmpty": "अभी कोई संदेश नहीं — साइट के संपर्क फ़ॉर्म की प्रस्तुतियाँ यहाँ दिखती हैं।",
+    "admin.mailsReply": "उत्तर दें",
+    "admin.mailsTo": "प्राप्तकर्ता (ईमेल)",
+    "admin.mailsComposeSend": "SMTP से भेजें",
+    "admin.mailsComposeSent": "भेज दिया गया ✓",
+    "admin.mailsComposeError": "भेजना विफल",
+    "admin.mailsCcNote": "संपर्क फ़ॉर्म की हर सूचना स्वतः (CC) स्वामी के Gmail पर जाती है।"
   }
 }

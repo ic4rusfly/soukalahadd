@@ -12,6 +12,7 @@ import AdminDashboard from '../components/admin/AdminDashboard.vue';
 import AdminPublications from '../components/admin/AdminPublications.vue';
 import AdminUsers from '../components/admin/AdminUsers.vue';
 import AdminMailing from '../components/admin/AdminMailing.vue';
+import AdminMails from '../components/admin/AdminMails.vue';
 import AdminSettings from '../components/admin/AdminSettings.vue';
 
 const { t } = useI18n();
@@ -47,6 +48,7 @@ async function logout() {
 const navItems = [
   { id: 'stats', labelKey: 'admin.navStats', adminOnly: false },
   { id: 'publications', labelKey: 'admin.navPublications', adminOnly: false },
+  { id: 'mails', labelKey: 'admin.navMails', adminOnly: false },
   { id: 'users', labelKey: 'admin.navUsers', adminOnly: true },
   { id: 'mailing', labelKey: 'admin.navMailing', adminOnly: false },
   { id: 'settings', labelKey: 'admin.navSettings', adminOnly: true },
@@ -84,6 +86,7 @@ const navItems = [
         <main class="admin-main">
           <AdminDashboard v-if="view === 'stats'" />
           <AdminPublications v-else-if="view === 'publications'" />
+          <AdminMails v-else-if="view === 'mails'" @toast="showToast" />
           <AdminUsers v-else-if="view === 'users'" @toast="showToast" />
           <AdminMailing v-else-if="view === 'mailing'" @toast="showToast" />
           <AdminSettings v-else-if="view === 'settings'" @toast="showToast" />

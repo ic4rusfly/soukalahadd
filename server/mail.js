@@ -72,10 +72,46 @@ export async function sendContactNotification(msg) {
     await getTransport().sendMail({
       from: from(),
       to: to(),
+      // every client contact message is copied to the owner's gmail
+      cc: process.env.CONTACT_CC || 'el.azzouzy.youssef@gmail.com',
       replyTo: msg.email,
       subject,
       text,
       html,
+    });
+    return { sent: true };
+  } catch (err) {
+    return { sent: false, error: String(err?.message || err) };
+  }
+}
+
+/** The From address used for outbound mail (admin UI shows it). */
+export function mailFrom() {
+  return from();
+}
+
+/**
+ * Generic send (admin "Mails → Compose"): { to, subject, text, html? }.
+ * Returns { sent, error? } — never throws.
+ */
+export async function sendMail({ to, subject, text, html }) {
+  if (!mailEnabled()) return { sent: false, error: 'smtp_not_configured' };
+  if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(to))) {
+    return { sent: false, error: 'bad_email' };
+  }
+  if (!subject || !String(subject).trim() || String(subject).length > 200) {
+    return { sent: false, error: 'bad_subject' };
+  }
+  if (!text || !String(text).trim() || String(text).length > 10000) {
+    return { sent: false, error: 'bad_message' };
+  }
+  try {
+    await getTransport().sendMail({
+      from: from(),
+      to: String(to).trim(),
+      subject: String(subject).trim(),
+      text: String(text),
+      ...(html ? { html: String(html) } : {}),
     });
     return { sent: true };
   } catch (err) {
