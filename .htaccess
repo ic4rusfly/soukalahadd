@@ -5,13 +5,34 @@
 # Keep this file present in the app root at all times — the Node.js
 # selector fails with FileNotFoundError if it is missing.
 #
-# Do NOT hardcode Passenger lines with absolute paths here; let cPanel
-# inject them (they are user/host specific).
+# The Passenger lines below are TEMPLATED for the standard case where the
+# application root equals the domain document root (the setup documented in
+# CPANEL-DEPLOY.md). If cPanel injects its own block on Start, duplicates
+# are harmless (last match wins); edit the paths if your layout differs.
 
+# --- Passenger (Node.js app wiring) ---
+<IfModule mod_passenger.c>
+  PassengerAppRoot "/home/needkhcf/souk.com"
+  PassengerBaseURI "/"
+  PassengerStartupFile passenger.cjs
+  PassengerAppType node
+</IfModule>
+
+# --- Never serve secrets / internals (also protects the window before
+#     Passenger engages, when LiteSpeed would raw-serve the folder) ---
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(^|/)\.env|\.git">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/\.git
+RedirectMatch 404 ^/server/data
+RedirectMatch 404 ^/dist-ssr
+
+# --- Force HTTPS (AutoSSL certificate) ---
 <IfModule mod_rewrite.c>
   RewriteEngine On
-
-  # Force HTTPS (AutoSSL certificate)
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
