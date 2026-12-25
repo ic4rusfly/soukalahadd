@@ -14,3 +14,10 @@ server/data/admin/
 
 # cPanel upload package
 soukelahad-cpanel.tar.gz
+
+# Passenger restart token
+tmp/
+
+# build artifacts (regenerate with deploy/make-cpanel-package.sh)
+down/*.tar.gz
+soukelahad-cpanel.tar.gz

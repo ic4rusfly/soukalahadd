@@ -1,7 +1,14 @@
-# down/ — downloadable distribution files
+# down/ — distribution notes
 
-`soukelahad-cpanel.tar.gz` — the prebuilt cPanel upload package (prerendered
-site + Express server + deploy kit). Download it, upload to your cPanel app
-root, extract, then follow `CPANEL-DEPLOY.md`.
+The prebuilt cPanel upload package (`soukelahad-cpanel.tar.gz`) is **not
+stored in git anymore** — it is a build artifact (17 MB) that regenerates
+in seconds:
 
-Rebuild after code changes with:  `bash deploy/make-cpanel-package.sh`
+```bash
+npm install && npm run build
+bash deploy/make-cpanel-package.sh   # → soukelahad-cpanel.tar.gz at repo root
+```
+
+For ongoing updates you do not need the package at all: connect the repo to
+cPanel with Git Version Control and let `deploy/auto-update.sh` pull + build
+automatically (see CPANEL-DEPLOY.md → "Git deploy").
