@@ -1,0 +1,19 @@
+# Souk El Had — app-root .htaccess (cPanel / LiteSpeed / Apache)
+#
+# The "Setup Node.js App" service MANAGES this file: on start it appends
+# its own Passenger block (PassengerAppRoot / PassengerStartupFile / …).
+# Keep this file present in the app root at all times — the Node.js
+# selector fails with FileNotFoundError if it is missing.
+#
+# Do NOT hardcode Passenger lines with absolute paths here; let cPanel
+# inject them (they are user/host specific).
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS (AutoSSL certificate)
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- cPanel Passenger block (auto-managed) ---
