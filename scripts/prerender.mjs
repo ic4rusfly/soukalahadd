@@ -170,14 +170,12 @@ ${VERIFY_META}
 <body>
   <div class="card">
     <svg width="72" height="72" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display:block;margin:0 auto">
-      <rect x="2" y="2" width="60" height="60" rx="15" fill="#b95b3f"/>
-      <rect x="2" y="2" width="60" height="60" rx="15" stroke="#98432f" stroke-width="2.5"/>
-      <g stroke="#f0bb66" stroke-width="2.6" stroke-linejoin="miter">
-        <rect x="26.2" y="10.2" width="11.6" height="11.6"/>
-        <rect x="26.2" y="10.2" width="11.6" height="11.6" transform="rotate(45 32 16)"/>
-      </g>
-      <path d="M21 50 V34.5 A11 13.5 0 1 1 43 34.5 V50 Z" fill="#fcfaf6"/>
-      <rect x="15" y="50" width="34" height="5" rx="2.5" fill="#34483a"/>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#34483a"/>
+      <rect x="2" y="2" width="60" height="60" rx="16" stroke="#22352b" stroke-width="2.5"/>
+      <rect x="18" y="18" width="28" height="28" fill="#f0bb66"/>
+      <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" fill="#b95b3f"/>
+      <path d="M26.5 45 V37.5 A5.5 7 0 1 1 37.5 37.5 V45 Z" fill="#fcfaf6"/>
+      <circle cx="32" cy="41" r="2.1" fill="#f0bb66"/>
     </svg>
     <p class="tag">Agadir · Morocco</p>
     <h1>Souk El Had</h1>

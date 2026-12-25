@@ -1,9 +1,10 @@
 <script setup>
 /**
- * BrandLogo — the Souk El Had mark: a terracotta tile, a cream horseshoe
- * arch opening, the saffron khatam (eight-pointed star) hanging in it and
- * a moss ground bar. Fixed brand colours so the mark reads identically in
- * both themes, on any surface.
+ * BrandLogo v2 — "Gate in the Star".
+ * A deep-moss glazed tile; inside, a saffron square and a terracotta
+ * diamond overlap into a layered khatam (eight-pointed star); the cream
+ * horseshoe gate is punched through the centre with a tiny saffron
+ * lantern hanging in it. Fixed brand colours — identical in both themes.
  */
 defineProps({
   size: { type: Number, default: 40 },
@@ -19,17 +20,15 @@ defineProps({
     role="img"
     aria-hidden="true"
   >
-    <!-- glazed tile -->
-    <rect x="2" y="2" width="60" height="60" rx="15" fill="#b95b3f" />
-    <rect x="2" y="2" width="60" height="60" rx="15" stroke="#98432f" stroke-width="2.5" />
-    <!-- khatam star hanging in the arch: two squares, one rotated 45° -->
-    <g stroke="#f0bb66" stroke-width="2.6" stroke-linejoin="miter">
-      <rect x="26.2" y="10.2" width="11.6" height="11.6" />
-      <rect x="26.2" y="10.2" width="11.6" height="11.6" transform="rotate(45 32 16)" />
-    </g>
-    <!-- horseshoe arch opening -->
-    <path d="M21 50 V34.5 A11 13.5 0 1 1 43 34.5 V50 Z" fill="#fcfaf6" />
-    <!-- moss ground -->
-    <rect x="15" y="50" width="34" height="5" rx="2.5" fill="#34483a" />
+    <!-- glazed moss tile -->
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#34483a" />
+    <rect x="2" y="2" width="60" height="60" rx="16" stroke="#22352b" stroke-width="2.5" />
+    <!-- khatam layers: saffron square under a rotated terracotta diamond -->
+    <rect x="18" y="18" width="28" height="28" fill="#f0bb66" />
+    <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" fill="#b95b3f" />
+    <!-- cream gate punched through the centre -->
+    <path d="M26.5 45 V37.5 A5.5 7 0 1 1 37.5 37.5 V45 Z" fill="#fcfaf6" />
+    <!-- lantern dot inside the gate -->
+    <circle cx="32" cy="41" r="2.1" fill="#f0bb66" />
   </svg>
 </template>

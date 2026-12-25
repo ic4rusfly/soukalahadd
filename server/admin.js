@@ -7,6 +7,7 @@
 import express from 'express';
 import { createHash } from 'node:crypto';
 import { verifyPassword, newToken } from './passwords.js';
+import { mailEnabled, mailFrom, sendMail } from './mail.js';
 
 const COOKIE = 'admin_session';
 const CSRF_COOKIE = 'admin_csrf';
@@ -236,6 +237,27 @@ export function createAdminRouter({ adminStore, visits }) {
   r.delete('/messages/:id', async (req, res) => {
     await s.deleteContactMessage(req.params.id);
     res.json({ ok: true });
+  });
+
+  /* ---------- mails (compose via the configured SMTP) ---------- */
+  r.get('/mail-status', async (_req, res) => {
+    res.json({ ok: true, smtp: mailEnabled(), from: mailEnabled() ? mailFrom() : null });
+  });
+
+  r.post('/send-mail', async (req, res) => {
+    const { to, subject, message } = req.body || {};
+    const result = await sendMail({
+      to,
+      subject,
+      text: message,
+      html: `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#242921;white-space:pre-wrap">${String(message || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`,
+    });
+    if (!result.sent) {
+      const status = ['bad_email', 'bad_subject', 'bad_message'].includes(result.error) ? 400 : 502;
+      return res.status(status).json({ ok: false, error: result.error || 'send_failed' });
+    }
+    res.json({ ok: true, sent: true });
   });
 
   /* ---------- statistics ---------- */
