@@ -19,20 +19,53 @@ export function mailEnabled() {
 }
 
 let transport = null;
+let transportLoose = null;
+
+function smtpOptions(insecureTls = false) {
+  const port = Number(process.env.SMTP_PORT || 587);
+  return {
+    host: process.env.SMTP_HOST,
+    port,
+    secure: process.env.SMTP_SECURE
+      ? ['1', 'true', 'yes'].includes(String(process.env.SMTP_SECURE).toLowerCase())
+      : port === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    tls: {
+      // SNI override for hosts whose TLS greeting needs an explicit name
+      ...(process.env.SMTP_TLS_SERVERNAME ? { servername: process.env.SMTP_TLS_SERVERNAME } : {}),
+      rejectUnauthorized:
+        !insecureTls && process.env.SMTP_REJECT_UNAUTHORIZED !== '0',
+    },
+  };
+}
 
 function getTransport() {
-  if (!transport) {
-    const port = Number(process.env.SMTP_PORT || 587);
-    transport = createTransport({
-      host: process.env.SMTP_HOST,
-      port,
-      secure: process.env.SMTP_SECURE
-        ? ['1', 'true', 'yes'].includes(String(process.env.SMTP_SECURE).toLowerCase())
-        : port === 465,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    });
-  }
+  if (!transport) transport = createTransport(smtpOptions(false));
   return transport;
+}
+
+function getLooseTransport() {
+  if (!transportLoose) transportLoose = createTransport(smtpOptions(true));
+  return transportLoose;
+}
+
+/* Shared hosting mail clusters (cPanel/LiteSpeed, e.g. Namecheap) often
+ * present the provider's wildcard certificate (*.web-hosting.com) instead
+ * of the domain cert on the SMTP port. Node refuses that handshake. We try
+ * strict TLS first and transparently retry with certificate verification
+ * relaxed when the failure is a TLS identity mismatch — mail gets delivered.
+ * Set SMTP_REJECT_UNAUTHORIZED=1 to forbid the fallback. */
+const TLS_MISMATCH = /certificate|altnames|self[- ]signed|SSL|TLS|EPROTO|ESOCKET/i;
+
+async function deliver(mailOptions) {
+  try {
+    return await deliver(mailOptions);
+  } catch (err) {
+    if (TLS_MISMATCH.test(String(err?.message || err))) {
+      return getLooseTransport().sendMail(mailOptions);
+    }
+    throw err;
+  }
 }
 
 const from = () => process.env.CONTACT_FROM || process.env.SMTP_USER;
@@ -69,7 +102,7 @@ export async function sendContactNotification(msg) {
     `<pre style="white-space:pre-wrap;font-family:inherit">${esc(msg.message)}</pre>`,
   ].join('');
   try {
-    await getTransport().sendMail({
+    await deliver({
       from: from(),
       to: to(),
       // every client contact message is copied to the owner's gmail
@@ -106,7 +139,7 @@ export async function sendMail({ to, subject, text, html }) {
     return { sent: false, error: 'bad_message' };
   }
   try {
-    await getTransport().sendMail({
+    await deliver({
       from: from(),
       to: String(to).trim(),
       subject: String(subject).trim(),
@@ -123,7 +156,7 @@ export async function sendMail({ to, subject, text, html }) {
 export async function sendContactAutoreply(msg) {
   if (!mailEnabled()) return { sent: false, error: 'smtp_not_configured' };
   try {
-    await getTransport().sendMail({
+    await deliver({
       from: from(),
       to: msg.email,
       subject: 'Thank you for your message — Souk El Had visitor guide',

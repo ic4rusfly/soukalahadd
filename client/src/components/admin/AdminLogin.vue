@@ -139,7 +139,7 @@ async function submit() {
 }
 .admin-error {
   color: var(--terracotta-deep);
-  background: rgba(185, 91, 63, 0.08);
+  background: rgba(194, 94, 63, 0.08);
   border-radius: 10px;
   padding: 0.6rem 0.9rem;
   font-size: 0.9rem;
