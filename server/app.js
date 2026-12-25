@@ -71,14 +71,14 @@ export function createApp({ html404 = false } = {}) {
       res.json({
         ok: true,
         // GA4 id: admin-panel setting wins, then GA4_ID env, then the baked default
-        ga4Id: settings.ga4_id || process.env.GA4_ID || 'G-NS470PF6T8',
+        ga4Id: settings.ga4_id || process.env.GA4_ID || 'G-8XJB0KHEVC',
         recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null,
         adsenseClient: process.env.ADSENSE_CLIENT || null,
       });
     } catch {
       res.json({
         ok: true,
-        ga4Id: process.env.GA4_ID || 'G-NS470PF6T8',
+        ga4Id: process.env.GA4_ID || 'G-8XJB0KHEVC',
         recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || null,
         adsenseClient: process.env.ADSENSE_CLIENT || null,
       });
