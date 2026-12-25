@@ -260,6 +260,7 @@ delete the Vercel project, or keep it purely as a fallback.
 |---|---|
 | 503 / Passenger error page | Wrong startup file, or app root path — check Setup Node.js App; read the app's `stderr.log` in the app root |
 | LiteSpeed/Apache 404 on `/api/*` (but static pages load) | The Passenger `.htaccess` block is missing from the app root — happens after replacing the folder via `mv`/re-clone. Re-save the app in **Setup Node.js App** (regenerates it) or recreate the block per `deploy/.htaccess`; also ensure the app root equals the domain's document root |
+| Setup Node.js App: `FileNotFoundError … /app-root/.htaccess` | The app root has no `.htaccess` — the selector requires one to manage. The repo ships a root `.htaccess` (since the git-deploy workflow); after an `mv`/re-clone, restore it with `git checkout -- .htaccess` or recreate per `deploy/.htaccess`, then Start again |
 | `touch tmp/restart.txt` fails | The folder is gitignored — `mkdir -p tmp` first (auto-update.sh does this automatically) |
 | `/api/health` OK but `/api/itineraries` 500 | DB env vars wrong — check user/password/database name (they must start with `CPANELUSER_`) |
 | Login says invalid on first try | Bootstrap creates the admin only when `admin_users` is empty AND both `ADMIN_BOOTSTRAP_*` vars are set |
