@@ -44,15 +44,55 @@ Either way, write down three values now (used in step 5 / `.env`):
 
 ## 3. Upload the site
 
-Option A — prebuilt package (recommended):
+### Option A — Git deploy (recommended once live; enables auto-updates)
+
+Connect the repo directly to cPanel so every `git push` to `main` can be
+pulled and rebuilt automatically (full walkthrough in the repo):
+
+1. **Deploy key:** cPanel → **Terminal** →
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/souk_deploy -N '' -C 'cpanel-deploy'
+   cat ~/.ssh/souk_deploy.pub
+   ```
+   GitHub → repo → **Settings → Deploy keys → Add deploy key** → paste it
+   (read-only is enough). Then tell SSH to use it:
+   ```bash
+   printf 'Host github.com\n  IdentityFile ~/.ssh/souk_deploy\n' >> ~/.ssh/config
+   ssh -T git@github.com   # should greet your account
+   ```
+2. **Clone as the app root** (first time only — move the extracted-tarball
+   folder aside and keep its `.env`):
+   ```bash
+   mv ~/souk.com ~/souk.com.old            # keep .env from it
+   ```
+   cPanel → **Git Version Control** → Create:
+   - Clone URL: `git@github.com:ic4rusfly/soukalahadd.git`
+   - Repository path: `souk.com` (must match the app root!)
+   After creation: **Manage → Deploy from Git** / or Terminal:
+   ```bash
+   git clone git@github.com:ic4rusfly/soukalahadd.git ~/souk.com
+   cp ~/souk.com.old/.env ~/souk.com/.env
+   source /home/needkhcf/nodevenv/souk.com/*/bin/activate
+   cd ~/souk.com && npm ci && npm run build && touch tmp/restart.txt
+   ```
+3. **Automatic updates** — the repo ships `deploy/auto-update.sh`
+   (pull → rebuild only when files changed → restart → log). Install the
+   cron in cPanel → **Terminal**:
+   ```bash
+   cd ~/souk.com && chmod +x deploy/auto-update.sh
+   (crontab -l 2>/dev/null; echo '*/15 * * * * bash ~/souk.com/deploy/auto-update.sh') | crontab -
+   ```
+   From now on: merge a PR on GitHub → the site updates itself within
+   15 minutes (log: `~/souk.com/auto-update.log`).
+
+### Option B — prebuilt package (one-off / no git)
+
 1. Run `bash deploy/make-cpanel-package.sh` (or download the already-built
    `soukelahad-cpanel.tar.gz` from the workspace).
 2. cPanel → **File Manager** → create folder `/home/CPANELUSER/soukelahad`.
 3. Upload `soukelahad-cpanel.tar.gz` there → right-click → **Extract**.
-
-Option B — git: clone the repo into `/home/CPANELUSER/soukelahad`, then run
-`bash deploy/install-cpanel.sh` (installs deps, checks the DB, builds the
-site, prints a health report).
+4. After extraction make the scripts executable:
+   `chmod +x deploy/*.sh passenger.cjs` (or run them via `bash …`).
 
 ## 4. Register the Node.js app
 
