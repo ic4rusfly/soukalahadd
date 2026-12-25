@@ -154,7 +154,7 @@ ${VERIFY_META}
 <meta name="description" content="A practical visitor guide to Souk El Had, the big market of Agadir — map, routes and local tips.">
 <link rel="canonical" href="${SITE_URL}/en">
 <style>
-  body{margin:0;background:#f7f4ed;color:#242921;font:17px/1.6 system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
+  body{margin:0;background:#faf6ee;color:#23281f;font:17px/1.6 system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
   .card{max-width:34rem}
   h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,6vw,3rem);margin:.2em 0}
   .tag{letter-spacing:.16em;font-size:.72rem;color:#777a55;text-transform:uppercase}
