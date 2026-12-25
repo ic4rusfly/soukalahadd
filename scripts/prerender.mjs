@@ -15,6 +15,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
+// Optional ownership-verification token (Google Search Console / Google Ads
+// "HTML tag" method). Set GOOGLE_SITE_VERIFICATION before the build; the
+// matching meta tag is baked into the <head> of every page.
+const GOOGLE_SITE_VERIFICATION = String(process.env.GOOGLE_SITE_VERIFICATION || '').trim().replace(/"/g, '');
+const VERIFY_META = GOOGLE_SITE_VERIFICATION
+  ? `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}">`
+  : '';
+
 const templatePath = join(dist, 'index.html');
 if (!existsSync(templatePath)) {
   console.error('prerender: dist/index.html missing — run `vite build` first.');
@@ -47,10 +55,11 @@ function fill(page) {
   out = out.replace(/<html\b[^>]*>/, `<html lang="${page.lang}" dir="${page.dir}">`);
 
   // Head markers (with structural fallbacks if Vite ever strips comments).
+  const headHtml = [VERIFY_META, page.head].filter(Boolean).join('\n    ');
   if (out.includes('<!--app-head-->')) {
-    out = out.replace('<!--app-head-->', `\n    ${page.head}\n  `);
+    out = out.replace('<!--app-head-->', `\n    ${headHtml}\n  `);
   } else {
-    out = out.replace('</head>', `  ${page.head}\n  </head>`);
+    out = out.replace('</head>', `  ${headHtml}\n  </head>`);
   }
 
   // Body markers.
@@ -118,6 +127,7 @@ const gateway = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
+${VERIFY_META}
 <title>Souk El Had, Agadir — Visitor Guide</title>
 <meta name="description" content="A practical visitor guide to Souk El Had, the big market of Agadir — map, routes and local tips.">
 <link rel="canonical" href="${SITE_URL}/en">

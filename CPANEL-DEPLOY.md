@@ -198,8 +198,10 @@ the form: the message is always stored first.
 - Canonicals, hreflang (15 languages + x-default), OG/Twitter tags, JSON-LD
   (`LocalBusiness`, `Article`, FAQ/HowTo) are baked into the prerendered
   pages with `https://soukelahad.com` — nothing to change on the host.
-- Google Search Console → add property `https://soukelahad.com` → submit
-  `https://soukelahad.com/sitemap.xml`.
+- Google Search Console, Google Analytics 4 and Google Ads setup:
+  **[GOOGLE-SERVICES.md](GOOGLE-SERVICES.md)** (verification via
+  `GOOGLE_SITE_VERIFICATION` in `.env`, GA4 id via `/admin → Settings`,
+  conversion-ready `generate_lead` / `sign_up` events).
 - Bing Webmaster Tools → import from GSC → same sitemap.
 - `llms.txt` and `robots.txt` at the site root are regenerated with the new
   domain at build time.

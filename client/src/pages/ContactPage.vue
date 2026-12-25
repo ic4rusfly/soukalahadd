@@ -63,6 +63,12 @@ async function submit() {
     if (res.ok && json.ok) {
       state.value = 'done';
       name.value = subject.value = message.value = '';
+      // GA4 lead event (importable as a Google Ads conversion).
+      // gtag exists once GA4 is enabled in the admin panel; silently skip
+      // otherwise — the beacon in App.vue still records the visit.
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { method: 'contact_form', transport_type: 'beacon' });
+      }
     } else {
       errorKind.value = json.error || 'network';
       state.value = 'error';

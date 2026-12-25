@@ -26,6 +26,7 @@ tar czf soukelahad-cpanel.tar.gz \
   passenger.cjs \
   .env.example \
   deploy \
-  CPANEL-DEPLOY.md
+  CPANEL-DEPLOY.md \
+  GOOGLE-SERVICES.md
 
 echo "→ soukelahad-cpanel.tar.gz  ($(du -h soukelahad-cpanel.tar.gz | cut -f1))"
