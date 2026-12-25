@@ -42,24 +42,24 @@ const cards = [
               <path
                 class="x-line"
                 d="M46 106 C 86 132, 132 44, 176 58"
-                fill="none" stroke="#b95b3f" stroke-width="4"
+                fill="none" stroke="#c25e3f" stroke-width="4"
                 stroke-linecap="round" pathLength="100"
               />
               <!-- walker loops from A to B -->
-              <circle class="x-dot" r="4.5" fill="#f0bb66" stroke="#242921" stroke-width="1" />
+              <circle class="x-dot" r="4.5" fill="#f4bd5d" stroke="#242921" stroke-width="1" />
               <!-- pin A -->
               <g transform="translate(46 106)">
                 <g class="x-pin x-pin-a">
-                  <path d="M0 0 C-7 -12 -11 -17 -11 -23 a11 11 0 1 1 22 0 c0 6 -4 11 -11 23z" fill="#34483a" />
-                  <circle cx="0" cy="-23" r="5.5" fill="#fcfaf6" />
+                  <path d="M0 0 C-7 -12 -11 -17 -11 -23 a11 11 0 1 1 22 0 c0 6 -4 11 -11 23z" fill="#3a5744" />
+                  <circle cx="0" cy="-23" r="5.5" fill="#fffdf8" />
                   <text class="x-letter" y="-19.5">A</text>
                 </g>
               </g>
               <!-- pin B -->
               <g transform="translate(176 58)">
                 <g class="x-pin x-pin-b">
-                  <path d="M0 0 C-7 -12 -11 -17 -11 -23 a11 11 0 1 1 22 0 c0 6 -4 11 -11 23z" fill="#b95b3f" />
-                  <circle cx="0" cy="-23" r="5.5" fill="#fcfaf6" />
+                  <path d="M0 0 C-7 -12 -11 -17 -11 -23 a11 11 0 1 1 22 0 c0 6 -4 11 -11 23z" fill="#c25e3f" />
+                  <circle cx="0" cy="-23" r="5.5" fill="#fffdf8" />
                   <text class="x-letter" y="-19.5">B</text>
                 </g>
               </g>
@@ -75,7 +75,7 @@ const cards = [
             <svg viewBox="0 0 220 150" class="art">
               <!-- scanning halo -->
               <ellipse class="x-halo" cx="110" cy="78" rx="80" ry="36" fill="none"
-                stroke="#b95b3f" stroke-width="1.6" stroke-dasharray="5 6" />
+                stroke="#c25e3f" stroke-width="1.6" stroke-dasharray="5 6" />
               <!-- isometric zone blocks -->
               <g stroke-linejoin="round">
                 <g transform="translate(46 64)">
@@ -84,26 +84,26 @@ const cards = [
                   <polygon points="52,0 52,10 26,23 26,13" fill="#4d583e" />
                 </g>
                 <g transform="translate(100 38)">
-                  <polygon points="0,0 26,-13 52,0 26,13" fill="#f0bb66" />
+                  <polygon points="0,0 26,-13 52,0 26,13" fill="#f4bd5d" />
                   <polygon points="0,0 0,10 26,23 26,13" fill="#d69c4d" />
                   <polygon points="52,0 52,10 26,23 26,13" fill="#c28c40" />
                 </g>
                 <g transform="translate(100 90)">
-                  <polygon points="0,0 26,-13 52,0 26,13" fill="#b95b3f" />
-                  <polygon points="0,0 0,10 26,23 26,13" fill="#98432f" />
+                  <polygon points="0,0 26,-13 52,0 26,13" fill="#c25e3f" />
+                  <polygon points="0,0 0,10 26,23 26,13" fill="#a0482e" />
                   <polygon points="52,0 52,10 26,23 26,13" fill="#873a28" />
                 </g>
                 <g transform="translate(154 64)">
-                  <polygon points="0,0 26,-13 52,0 26,13" fill="#34483a" />
-                  <polygon points="0,0 0,10 26,23 26,13" fill="#22352b" />
+                  <polygon points="0,0 26,-13 52,0 26,13" fill="#3a5744" />
+                  <polygon points="0,0 0,10 26,23 26,13" fill="#26402f" />
                   <polygon points="52,0 52,10 26,23 26,13" fill="#1b2a22" />
                 </g>
               </g>
               <!-- bobbing pin -->
               <g transform="translate(126 30)">
                 <g class="x-bob">
-                  <path d="M0 0 C-6 -10 -9.5 -14 -9.5 -19 a9.5 9.5 0 1 1 19 0 c0 5 -3.5 9 -9.5 19z" fill="#34483a" />
-                  <circle cx="0" cy="-19" r="4" fill="#fcfaf6" />
+                  <path d="M0 0 C-6 -10 -9.5 -14 -9.5 -19 a9.5 9.5 0 1 1 19 0 c0 5 -3.5 9 -9.5 19z" fill="#3a5744" />
+                  <circle cx="0" cy="-19" r="4" fill="#fffdf8" />
                 </g>
               </g>
             </svg>
@@ -120,27 +120,27 @@ const cards = [
               <path d="M8 120 C 60 120, 84 98, 108 90 S 168 68, 206 64"
                 fill="none" stroke="#e4ddcb" stroke-width="15" stroke-linecap="round" />
               <path class="x-road" d="M8 120 C 60 120, 84 98, 108 90 S 168 68, 206 64"
-                fill="none" stroke="#fcfaf6" stroke-width="2.2" stroke-dasharray="7 9" />
+                fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-dasharray="7 9" />
               <!-- car drives to the souk -->
               <g class="x-car">
                 <g transform="translate(0 -8)">
-                  <rect x="-10" y="-6" width="19" height="10" rx="3.5" fill="#34483a" />
-                  <rect x="-4" y="-4.5" width="7" height="5" rx="1.5" fill="#f0bb66" />
+                  <rect x="-10" y="-6" width="19" height="10" rx="3.5" fill="#3a5744" />
+                  <rect x="-4" y="-4.5" width="7" height="5" rx="1.5" fill="#f4bd5d" />
                 </g>
               </g>
               <!-- gate arch -->
               <g transform="translate(176 128)">
                 <path d="M-14 0 L-14 -34 A14 15 0 0 1 14 -34 L14 0"
-                  fill="rgba(52,72,58,.10)" stroke="#34483a" stroke-width="3" stroke-linecap="round" />
+                  fill="rgba(52,72,58,.10)" stroke="#3a5744" stroke-width="3" stroke-linecap="round" />
                 <path d="M-6 0 L-6 -28 A6 7 0 0 1 6 -28 L6 0"
-                  fill="none" stroke="#34483a" stroke-width="2" />
+                  fill="none" stroke="#3a5744" stroke-width="2" />
               </g>
               <!-- arriving pin with halo -->
               <g transform="translate(176 62)">
-                <circle class="x-ping" r="12" fill="none" stroke="#b95b3f" stroke-width="1.4" />
+                <circle class="x-ping" r="12" fill="none" stroke="#c25e3f" stroke-width="1.4" />
                 <g class="x-pin x-pin-arrive">
-                  <path d="M0 0 C-6 -10 -9.5 -14 -9.5 -19 a9.5 9.5 0 1 1 19 0 c0 5 -3.5 9 -9.5 19z" fill="#b95b3f" />
-                  <circle cx="0" cy="-19" r="4" fill="#fcfaf6" />
+                  <path d="M0 0 C-6 -10 -9.5 -14 -9.5 -19 a9.5 9.5 0 1 1 19 0 c0 5 -3.5 9 -9.5 19z" fill="#c25e3f" />
+                  <circle cx="0" cy="-19" r="4" fill="#fffdf8" />
                 </g>
               </g>
             </svg>
@@ -181,7 +181,7 @@ const cards = [
   font-family: var(--sans);
   font-size: 9px;
   font-weight: 800;
-  fill: #fcfaf6;
+  fill: #fffdf8;
   text-anchor: middle;
 }
 

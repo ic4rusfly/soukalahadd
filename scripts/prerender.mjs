@@ -159,8 +159,8 @@ ${VERIFY_META}
   h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,6vw,3rem);margin:.2em 0}
   .tag{letter-spacing:.16em;font-size:.72rem;color:#777a55;text-transform:uppercase}
   nav{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-  a{padding:.65em 1.3em;border-radius:999px;background:#34483a;color:#fcfaf6;text-decoration:none;font-weight:600;font-size:.95rem}
-  a:hover{background:#22352b}
+  a{padding:.65em 1.3em;border-radius:999px;background:#3a5744;color:#fffdf8;text-decoration:none;font-weight:600;font-size:.95rem}
+  a:hover{background:#26402f}
   p{color:#55594f}
 </style>
 <script>
@@ -170,12 +170,12 @@ ${VERIFY_META}
 <body>
   <div class="card">
     <svg width="72" height="72" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display:block;margin:0 auto">
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="#34483a"/>
-      <rect x="2" y="2" width="60" height="60" rx="16" stroke="#22352b" stroke-width="2.5"/>
-      <rect x="18" y="18" width="28" height="28" fill="#f0bb66"/>
-      <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" fill="#b95b3f"/>
-      <path d="M26.5 45 V37.5 A5.5 7 0 1 1 37.5 37.5 V45 Z" fill="#fcfaf6"/>
-      <circle cx="32" cy="41" r="2.1" fill="#f0bb66"/>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#3a5744"/>
+      <rect x="2" y="2" width="60" height="60" rx="16" stroke="#26402f" stroke-width="2.5"/>
+      <rect x="18" y="18" width="28" height="28" fill="#f4bd5d"/>
+      <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" fill="#c25e3f"/>
+      <path d="M26.5 45 V37.5 A5.5 7 0 1 1 37.5 37.5 V45 Z" fill="#fffdf8"/>
+      <circle cx="32" cy="41" r="2.1" fill="#f4bd5d"/>
     </svg>
     <p class="tag">Agadir · Morocco</p>
     <h1>Souk El Had</h1>

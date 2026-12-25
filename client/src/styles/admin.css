@@ -86,7 +86,7 @@
   font-weight: 700;
 }
 .admin-lang-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-.admin-lang-btn.active { background: var(--saffron); border-color: var(--saffron); color: #22352b; }
+.admin-lang-btn.active { background: var(--saffron); border-color: var(--saffron); color: #26402f; }
 .admin-side-user {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 0.9rem;
@@ -188,7 +188,7 @@
 .admin-loading { color: var(--ink-soft); padding: 1rem 0; }
 .admin-error {
   color: var(--terracotta-deep);
-  background: rgba(185, 91, 63, 0.08);
+  background: rgba(194, 94, 63, 0.08);
   border-radius: 10px;
   padding: 0.6rem 0.9rem;
   font-size: 0.9rem;
@@ -344,8 +344,8 @@
   max-width: 560px;
 }
 .callout {
-  border: 1px solid rgba(240, 187, 102, 0.5);
-  background: rgba(240, 187, 102, 0.12);
+  border: 1px solid rgba(244, 189, 93, 0.5);
+  background: rgba(244, 189, 93, 0.12);
   border-radius: 12px;
   padding: 0.8rem 1rem;
   font-size: 0.88rem;

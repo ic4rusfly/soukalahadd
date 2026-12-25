@@ -77,10 +77,10 @@ const maxDay = computed(() => Math.max(1, ...(stats.value?.series || []).map((s)
           :aria-label="t('admin.visitsOverTime')">
           <polyline
             :points="(stats.series || []).map((s, i) => `${(i / Math.max(1, (stats.series || []).length - 1)) * 700 + 10},${150 - (s.count / maxDay) * 130}`).join(' ')"
-            fill="none" stroke="#b95b3f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+            fill="none" stroke="#c25e3f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
           <polygon
             :points="`10,150 ${(stats.series || []).map((s, i) => `${(i / Math.max(1, (stats.series || []).length - 1)) * 700 + 10},${150 - (s.count / maxDay) * 130}`).join(' ')} 710,150`"
-            fill="rgba(185,91,63,.10)" />
+            fill="rgba(194,94,63,.10)" />
         </svg>
         <div class="chart-axis">
           <span>{{ stats.series?.[0]?.day }}</span>
