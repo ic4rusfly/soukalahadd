@@ -9,8 +9,8 @@
   "orientation": "portrait-primary",
   "lang": "en",
   "dir": "auto",
-  "theme_color": "#3a5744",
-  "background_color": "#faf6ee",
+  "theme_color": "#2e6e4e",
+  "background_color": "#f6f8f5",
   "categories": ["travel", "maps", "shopping"],
   "icons": [
     { "src": "/assets/images/pwa-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

@@ -49,7 +49,7 @@ function routeFor(entry) {
           <h2>{{ t('more.title') }}</h2>
           <p class="lede">{{ t('more.intro') }}</p>
         </header>
-        <div class="grid grid-2" role="list">
+        <div class="grid grid-2">
           <RouterLink
             v-for="topic in topics"
             :key="topic.to"
