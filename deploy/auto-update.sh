@@ -27,12 +27,47 @@ cd "$APP_DIR" || { echo "$(date -u +%FT%TZ) FATAL: cannot enter $APP_DIR" >> "$L
 
 log() { echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 
-# node environment (Setup Node.js App venv) — needed for npm/node
+# node environment (Setup Node.js App venv) — needed for npm/node.
+# A cron shell starts with a minimal PATH and NO venv pre-activated, so we
+# have to discover the cPanel venv ourselves and fall back gracefully.
 if ! command -v node >/dev/null 2>&1; then
-  # shellcheck disable=SC2086,SC1090
-  source $NVM_ACTIVATOR >/dev/null 2>&1 || { log "FATAL: cannot activate node venv"; exit 1; }
+  VENV_ACT=""
+  # explicit override wins (crontab may set NVM_ACTIVATOR=/full/path/bin/activate)
+  if [ -n "${NVM_ACTIVATOR:-}" ] && [ -f "$NVM_ACTIVATOR" ]; then
+    VENV_ACT="$NVM_ACTIVATOR"
+  else
+    # cPanel "Setup Node.js App" venvs live under ~/nodevenv/<app-name>/<hash>/bin/activate
+    # (the dir is named after the APP, not the domain — hence the wide globs).
+    for cand in \
+      /home/needkhcf/nodevenv/souk.com/*/bin/activate \
+      /home/needkhcf/nodevenv/*/*souk*/bin/activate \
+      /home/needkhcf/nodevenv/*/*/bin/activate \
+      /home/needkhcf/nodevenv/*/bin/activate; do
+      [ -f "$cand" ] || continue
+      VENV_ACT="$cand"
+      case "$cand" in *souk*) break ;; esac   # prefer an app dir named after the souk
+    done
+  fi
+  if [ -n "$VENV_ACT" ]; then
+    # shellcheck disable=SC1090
+    . "$VENV_ACT" >/dev/null 2>&1 || true
+    hash -r
+  fi
 fi
-command -v node >/dev/null 2>&1 || { log "FATAL: node not found even after activation"; exit 1; }
+if ! command -v node >/dev/null 2>&1; then
+  # last resort: CloudLinux alt-node installs directly on PATH
+  for nd in /opt/alt/nodejs*/bin; do
+    [ -d "$nd" ] && PATH="$nd:$PATH"
+  done
+  export PATH
+  hash -r
+fi
+command -v node >/dev/null 2>&1 || {
+  log "FATAL: node not found. venvs seen: $(ls -d /home/needkhcf/nodevenv/*/*/bin/activate /home/needkhcf/nodevenv/*/bin/activate 2>/dev/null | tr '\n' ' ')"
+  exit 1
+}
+command -v npm >/dev/null 2>&1 || { log "FATAL: npm not found after activation"; exit 1; }
+log "env: node $(node -v) npm $(npm -v 2>/dev/null | cut -d' ' -f1)"
 
 # only one updater at a time
 LOCK="/tmp/souk-update.lock"
