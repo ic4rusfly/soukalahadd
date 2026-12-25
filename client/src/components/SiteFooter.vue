@@ -25,7 +25,13 @@ async function subscribe() {
       body: JSON.stringify({ email: email.value, lang: lang.value, website: website.value, captcha }),
     });
     state.value = res.ok ? 'done' : 'error';
-    if (res.ok) email.value = '';
+    if (res.ok) {
+      email.value = '';
+      // GA4 event (importable as a Google Ads conversion).
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'sign_up', { method: 'newsletter', transport_type: 'beacon' });
+      }
+    }
   } catch {
     state.value = 'error';
   }
