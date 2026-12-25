@@ -73,7 +73,7 @@ pulled and rebuilt automatically (full walkthrough in the repo):
    git clone git@github.com:ic4rusfly/soukalahadd.git ~/souk.com
    cp ~/souk.com.old/.env ~/souk.com/.env
    source /home/needkhcf/nodevenv/souk.com/*/bin/activate
-   cd ~/souk.com && npm ci && npm run build && touch tmp/restart.txt
+   cd ~/souk.com && npm ci --include=dev && npm run build && touch tmp/restart.txt
    ```
 3. **Automatic updates** — the repo ships `deploy/auto-update.sh`
    (pull → rebuild only when files changed → restart → log). Install the
